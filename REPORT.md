@@ -56,9 +56,11 @@ $$
 | 2∶1 | 1.038 cent | 严格 440 Hz 留下 0.264 Hz 的拍 |
 | 4∶2 | 4.138 cent | 消掉这一组拍会重新引入 2∶1 的拍 |
 
-**可听对照。** 分别合成两条待比较的纯音，保持同样的包络和振幅。严格八度的 2∶1 比较约每 3.79 s 拍一次；消去这组拍后，4∶2 比较出现约 1.58 Hz 的拍。再把 4∶2 调准，2∶1 又有约 0.79 Hz 的拍。每段 14 s，可由 `python -m scripts.octave_listening` 生成；只隔离拍频，不模拟整台琴的音色。
+**可听对照。** 分别合成两条待比较的纯音，保持同样的包络和振幅。严格八度的 2∶1 比较约每 3.79 s 拍一次；消去这组拍后，4∶2 比较出现约 1.58 Hz 的拍。再把 4∶2 调准，2∶1 又有约 0.79 Hz 的拍。每段 14 s，可由 `python -m scripts.octave_listening` 生成；只隔离拍频，不模拟整台琴的音色。组内可先用不标条件的版本听辨，再核对。
 
-因为分子 $(1+16B)(1+B)$ 比分母 $(1+4B)^2$ 大 $9B$，同 $B>0$ 时两种要求必定冲突，不是舍入误差。沿一条以中音为锚的 2∶1 无拍八度链，每上一层加一个正的 $a_2(B_i)$，每下一层减一个。因此高音向上、低音向下偏移。但只用八度会留下 12 条独立的音级链，不能决定全部 88 个键。真实 Railsback 曲线的具体形状还取决于琴、分音强弱和所听音程；实测参数模型与基于听觉不协和的解释分别见 [2,3]。
+两根弦的刚度不同时，4∶2 不一定比 2∶1 要求更宽的八度。式 (2) 给出的 $2k\!:\!k$ 无拍目标 $d_k$，随 $k^2$ 的变化只取决于比值 $(1+4k^2 B_i)/(1+k^2 B_j)$；它对 $k^2$ 的导数与 $4B_i-B_j$ 同号。若 $B_j=4B_i$，所有这类分音可在同一个伸展量上同时无拍；若 $B_j>4B_i$，目标次序反过来。两琴键的 $B$ 必须分别估计。
+
+沿一条以中音为锚的 2∶1 无拍八度链，每上一层加一个正的 $a_2(B_i)$，每下一层减一个。因此高音向上、低音向下偏移。但只用八度会留下 12 条独立的音级链，不能决定全部 88 个键。真实 Railsback 曲线的具体形状还取决于琴、分音强弱和所听音程；实测与听觉模型见 [2,3]；15 位调律师听调由同台琴构造的有、无明显非谐性的合成声音，所得两种曲线不同，保留非谐性的声音更接近典型伸展 [8]。
 
 <div class="pagebreak"></div>
 
@@ -106,7 +108,9 @@ $$
 
 A3–A5 主声道明显改善，但 A1、A6 反而恶化，且 A4 的另一声道也未复现优势。弱分音、峰归属、同音多弦以及话筒位置都可能改变结果；零填充不能补回频率分辨率。报告保留全部七音与失败值。**因此，这批数据支持部分键的刚弦谱预测，不足以用来验证整琴 Railsback 曲线，也不能把 A7 的拟合触边解解释成钢弦无刚度。**
 
-**峰的复核。** 每声道分别取起音后 0.08–0.43 s、0.43–0.78 s。只保留四窗频差不超过 6 cent、每窗峰高至少为基频峰高 0.3% 的阶次；拟合预测不参与筛峰。A2、A3、A4 筛后刚性/谐波留出 RMS 为 0.95/2.36、0.83/8.08、0.33/2.46 cent；其余四音不足以判。把频差门槛改为 4、6、8 cent、峰高门槛改为 0.2%、0.3%、0.4%，九种设定中这三音分别有 9、6、6 次可评，均优于谐波模型。A5 只有两次可评。两声道的完整候选峰、源文件链接、哈希及拟合标记见 [Iowa 实录记录](docs/IOWA_PILOT.md)。
+**峰的复核。** 每声道分别取起音后 0.08–0.43 s、0.43–0.78 s。只保留四窗频差不超过 6 cent、每窗峰高至少为基频峰高 0.3% 的阶次；拟合预测不参与筛峰。A2、A3、A4 筛后刚性/谐波留出 RMS 为 0.95/2.36、0.83/8.08、0.33/2.46 cent；其余四音不足以判。把频差门槛改为 4、6、8 cent、峰高门槛改为 0.2%、0.3%、0.4%，九种设定中这三音分别有 9、6、6 次可评，均优于谐波模型。A5 只有两次可评。见 [Iowa 实录记录](docs/IOWA_PILOT.md)。
+
+**换一台实琴。** 不改筛查和拟合规则，对 Yamaha 立式 A2–A4 三种力度的 9 条 MAPS 录音 [9] 复算。两条 A2 不可评；其余 7 条在九组门槛下均由刚弦模型胜出。再用四个没参加拟合的偶阶分音，直接比较 8∶4 和 4∶2 的伸展差：A3–A4 中强奏实录为 **2.39 cent**，模型预测 **2.51 cent**；四窗口读数皆为正，但幅度散布在 0.27–4.21 cent。弱奏有窗口反号，A2–A3 强奏也严重偏离预测，见 [完整结果](docs/MAPS_CROSSCHECK.md)。
 
 <div class="pagebreak"></div>
 
@@ -144,9 +148,9 @@ $$
 
 - 谱与激励：[推导及边界检验](docs/MATHEMATICS.md)；程序 `scripts/inharmonicity_study.py`。
 - 调律与环：[完整模型及证明](docs/TUNING.md)；程序 `scripts/tuning_graph.py`；[逐键数值](data/synthetic-tuning.csv)和[分音约束](data/synthetic-tuning-edges.csv)。
-- 录音留出：[完整协议与按声道结果](docs/IOWA_PILOT.md)；程序 `scripts/iowa_pilot.py`；[峰与残差 CSV](data/iowa-pilot-partials.csv)。
+- 录音留出：[Iowa 协议与数据](docs/IOWA_PILOT.md)、[MAPS 协议与数据](docs/MAPS_CROSSCHECK.md)。实录的两种伸展之差直接用 $1200\log_2(f_{i,8} f_{j,2}/(f_{i,4} f_{j,4}))$，与录音当下的拍频差不是一回事。
 - 非线性：[PDE 与截断界](docs/NONLINEAR_PDE.md)、[双偏振](docs/VECTOR_POLARIZATION.md)、[纵向惯性](docs/AXIAL_INERTIA.md)。模型数据与声学测量分开标注。
-- PDF 内的相对路径对应[项目仓库审阅分支](https://github.com/lbotao399-stack/music-and-math-homework-piano-string-inharmonicity-and-tuning/tree/research/stiff-string-and-tuning)。不重新分发 Iowa 原录音；录音可由出处下载。复算前安装 `requirements.txt`。
+- PDF 内的相对路径对应[项目仓库审阅分支](https://github.com/lbotao399-stack/music-and-math-homework-piano-string-inharmonicity-and-tuning/tree/research/stiff-string-and-tuning)。两套原录音均可由出处下载，本项目不再分发。复算前安装 `requirements.txt`。
 
 ### 参考文献与数据
 
@@ -157,3 +161,6 @@ $$
 5. M. E. McIntyre, R. T. Schumacher, J. Woodhouse, [On the oscillations of musical instruments](https://www.damtp.cam.ac.uk/user/mem2/papers/MUS-ACOUST/mci-schu-woodh-jasa83.pdf), *J. Acoust. Soc. Am.* **74**, 1325–1345 (1983)。
 6. J. J. Tan, C. Touzé, B. Cotté, [Double polarisation in nonlinear vibrating piano strings](https://viennatalk2015.mdw.ac.at/proceedings/ViennaTalk2015_submission_58.pdf), *Vienna Talk on Music Acoustics* (2015)，式 (22)、(25)，图 4。
 7. B. Bank, L. Sujbert, [Generation of longitudinal vibrations in piano strings: From physics to sound synthesis](https://doi.org/10.1121/1.1868212), *J. Acoust. Soc. Am.* **117**, 2268–2278 (2005)，§II 与附录。
+
+8. J. Jaatinen, J. Pätynen, [Effect of inharmonicity on pitch perception and subjective tuning of piano tones](https://doi.org/10.1121/10.0013572), *J. Acoust. Soc. Am.* **152**, 1146–1157 (2022)，§IV A。
+9. V. Emiya, N. Bertin, R. Badeau, [MAPS v0.4, ENSTDkCl](https://doi.org/10.5281/zenodo.18160555)，Yamaha Disklavier Mark III 立式琴。
