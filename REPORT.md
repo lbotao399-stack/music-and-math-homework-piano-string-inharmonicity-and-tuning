@@ -148,7 +148,10 @@ $$
 
 - 谱与激励：[推导及边界检验](docs/MATHEMATICS.md)；程序 `scripts/inharmonicity_study.py`。
 - 调律与环：[完整模型及证明](docs/TUNING.md)；程序 `scripts/tuning_graph.py`；[逐键数值](data/synthetic-tuning.csv)和[分音约束](data/synthetic-tuning-edges.csv)。
-- 录音留出：[Iowa 协议与数据](docs/IOWA_PILOT.md)、[MAPS 协议与数据](docs/MAPS_CROSSCHECK.md)。实录的两种伸展之差直接用 $1200\log_2(f_{i,8} f_{j,2}/(f_{i,4} f_{j,4}))$，与录音当下的拍频差不是一回事。
+- 录音留出：[Iowa 协议与数据](docs/IOWA_PILOT.md)、[MAPS 协议与数据](docs/MAPS_CROSSCHECK.md)。下式由四个实录分音直接给出两种无拍伸展之差，不是录音当下的拍频差：
+  $$
+  \Delta = 1200\log_2\frac{f_{i,8} f_{j,2}}{f_{i,4} f_{j,4}}.
+  $$
 - 非线性：[PDE 与截断界](docs/NONLINEAR_PDE.md)、[双偏振](docs/VECTOR_POLARIZATION.md)、[纵向惯性](docs/AXIAL_INERTIA.md)。模型数据与声学测量分开标注。
 - PDF 内的相对路径对应[项目仓库审阅分支](https://github.com/lbotao399-stack/music-and-math-homework-piano-string-inharmonicity-and-tuning/tree/research/stiff-string-and-tuning)。两套原录音均可由出处下载，本项目不再分发。复算前安装 `requirements.txt`。
 
