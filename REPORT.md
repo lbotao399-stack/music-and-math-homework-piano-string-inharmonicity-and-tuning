@@ -68,6 +68,31 @@ $$
 
 <div class="pagebreak"></div>
 
+
+### 1.3　同音弦为何会改变余音？
+
+一个琴键常击中两根或三根弦。以同一偏振的两根弦为例，把上一节的端点位移与剪力记成 $P_i A_i$ 和 $G_i A_i$。两端共享 $q$，所以 $P_i A_i=q$，且 $Z_b q+G_1 A_1+G_2 A_2=0$。消元时保留未约分的行列式：
+$$
+P_1P_2 Z_b+G_1P_2+G_2P_1=0.
+$$
+两根弦完全相同时，该式成为 $P(PZ_b+2G)=0$。$P=0$ 的一支由两根弦反相振动组成：剪力抵消，琴桥不动；只测琴桥的传感器看不到它。把方程先除以 $P_1P_2$ 就会漏掉这一支。Weinreich 曾用同一根弦的局部位移，对比邻弦被制音与释放，测得释放后出现慢衰减 [11]。
+
+在两根裸频率接近且不靠近琴桥共振时，设 $\Delta$ 为裸角频差的一半；对纯阻性载荷和近似相同的弦端留数，令 $\Gamma$ 为一根弦对该负载的一阶振幅衰减率。两根弦自由振动的复频率近似为
+$$
+z_\pm=\bar\omega-i(\gamma_0+\Gamma)\pm\sqrt{\Delta^2-\Gamma^2},
+\qquad
+\Gamma=\frac{T+Dk^2}{L}\operatorname{Re}Y_{\rm eff} .
+$$
+$\gamma_0$ 是共同弦内耗，$Y_{\rm eff}$ 是吸收了弦端正则响应的点速度导纳。$|\Delta|<\Gamma$ 时，两频率相同，但衰减率不同；慢支的额外衰减从 $\Delta^2/(2\Gamma)$ 起。这是同一键内的锁频，不是第 2 节两个键之间的八度无拍条件。
+
+![双弦模型对照。横轴是两弦各自固定端频率之差；实线来自完整边界方程，虚线是窄频带近似。此图并非实琴测量。](figures/unison-bridge.svg){width=88%}
+
+图中扫过 81 个裸频差。另用每弦 30 个正弦函数独立组装质量、刚度和阻尼矩阵；两种数值法所得复角频率最多相差 $8.92\times10^{-7}$ rad/s。这检验的是方程求解，不是实琴的预测误差。
+
+**怎样区分这些机制？** 单弦本来也有两个横向分量，琴桥不同方向的阻抗可令它们分裂；仅凭麦克风的双峰或两段衰减，不能认定是同音弦耦合。校准时可先同时测频率和衰减：Ege 与 Chaigne 的薄钢梁加载实验中，第一分音由 810 降至 807 Hz，振幅衰减率则由 0.43 升至 $3.36\,\mathrm{s}^{-1}$ [10]。这不是本报告钢琴的标定。若要区分同音弦与偏振，可改变同音邻弦是否参与，同时测一根弦的定向位移与桥端速度。[完整推导、不同接触点与数值交叉核算](docs/UNISON_BRIDGE.md)另附。
+
+<div class="pagebreak"></div>
+
 ## 2　为什么调律师要拉伸八度？
 
 两条邻近频率的叠加可写成一个高频振荡乘一个慢包络。耳朵每秒听到的响度起伏次数是两频率之差的绝对值。对低键 $i$ 的第 $p$ 分音和高键 $j$ 的第 $q$ 分音，无拍条件为 $f_{i,p}=f_{j,q}$；由式 (1) 得
@@ -204,4 +229,5 @@ $$
 8. J. Jaatinen, J. Pätynen, [Effect of inharmonicity on pitch perception and subjective tuning of piano tones](https://doi.org/10.1121/10.0013572), *J. Acoust. Soc. Am.* **152**, 1146–1157 (2022)，§IV A。
 9. V. Emiya, N. Bertin, R. Badeau, [MAPS v0.4, ENSTDkCl](https://doi.org/10.5281/zenodo.18160555)，Yamaha Disklavier Mark III 立式琴。
 
-10. K. Ege, A. Chaigne, [End conditions of piano strings](https://arxiv.org/abs/1101.4511), ISMA (2007)，琴桥输入导纳。
+10. K. Ege, A. Chaigne, [End conditions of piano strings](https://arxiv.org/abs/1101.4511), ISMA (2007)，图 6 下表与图 7：钢梁加载的频移、衰减及导纳对照。
+11. G. Weinreich, [The coupled motion of piano strings](https://www.speech.kth.se/music/5_lectures/weinreic/strings.html), *Five Lectures on the Acoustics of the Piano* (1990)，双弦的局部位移实验及[失谐锁频](https://www.speech.kth.se/music/5_lectures/weinreic/mistuned.html)。
