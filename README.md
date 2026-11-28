@@ -25,6 +25,7 @@
 ---
 
 ## 研究进展
+**组内审阅正文：** [报告全文](REPORT.md)。排版为 PDF：`bash report/build_pdf.sh`。下列笔记保留详细推导和复算材料。
 
 - [100 分评分与验收表](SCORE.md)
 - [第一、三问：刚性弦、边界条件、参数反演与激励](docs/MATHEMATICS.md)
