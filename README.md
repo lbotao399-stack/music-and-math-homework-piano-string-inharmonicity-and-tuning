@@ -33,3 +33,11 @@
 - [独立实录：Iowa Steinway B 的七个 A 音及失败案例](docs/IOWA_PILOT.md)
 
 复算：安装 `requirements.txt`，在仓库根目录运行 `python -m unittest discover -s tests -v`。合成图由 `python scripts/tuning_graph.py` 与 `python scripts/inharmonicity_study.py` 生成。实录另由 `python scripts/iowa_pilot.py` 生成，需要 ffmpeg 和源录音下载权限。SVG 和数值表已纳入仓库，不必联网也可以查看结果。
+
+### 周一审阅：非线性扩展
+
+- [PDE 推导与定理](docs/NONLINEAR_PDE.md)：轴向准静态消元、全局能量解、可估计的 Galerkin 误差、单模精确周期。
+- [物理模型与数值](docs/NONLINEAR_MODEL.md)：钢丝参数、振幅变调、有限时激励与能量收支。激励是可复算的替代模型，不是标定过的真实琴槌。
+- [跨模态稳定性](docs/FLOQUET_OCTAVE.md)：二次模态的 Floquet 失稳窗口在二阶才打开；解析边界与数值复核一致。示例窗口太窄、增长太慢，不足以解释普通琴音的可闻第二泛音。
+
+复算扩展：`python scripts/nonlinear_string.py`、`python scripts/floquet_octave.py`。两篇推导的结论都依赖铰支、几何伸长及所列简化假设；尚未验证实琴的大振幅变调或跨模态增长。
