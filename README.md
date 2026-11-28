@@ -40,5 +40,6 @@
 - [物理模型与数值](docs/NONLINEAR_MODEL.md)：钢丝参数、振幅变调、有限时激励与能量收支。激励是可复算的替代模型，不是标定过的真实琴槌。
 - [跨模态稳定性](docs/FLOQUET_OCTAVE.md)：二次模态的 Floquet 失稳窗口在二阶才打开；解析边界与数值复核一致。示例窗口太窄、增长太慢，不足以解释普通琴音的可闻第二泛音。
 - [两个横向偏振](docs/VECTOR_POLARIZATION.md)：向量弦 PDE；同阶正交偏振另有一阶失稳窗，并与真实琴马测振区分。
+- [纵向惯性与适用范围](docs/AXIAL_INERTIA.md)：单模变调的误差量级、轴向共振失效判据与第三空间模态强迫。
 
 复算扩展：`python scripts/nonlinear_string.py`、`python scripts/floquet_octave.py`。两篇推导的结论都依赖铰支、几何伸长及所列简化假设；尚未验证实琴的大振幅变调或跨模态增长。
