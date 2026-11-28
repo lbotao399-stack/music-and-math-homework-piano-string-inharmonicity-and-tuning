@@ -40,3 +40,6 @@ a_3=k_2c_1+k_1c_2,\quad a_4=k_1k_2.
 **与听到的倍频分开。** 以上预测静态滑动失稳之初的频率。若后续非线性最终吸引到周期 \(2\pi/\Omega_{\rm p}\) 的轨道，则稳态的谱线位于 \(m\Omega_{\rm p}\)，但这里没有证明存在性、吸引域、频率 \(\Omega_{\rm p}\) 或是否走到 Helmholtz 运动。
 
 复算：`python scripts/bow_onset.py`；`python -m unittest discover -s tests -p test_bow_onset.py`。
+
+续问：
+[双起振之后的振幅选择、二次摩擦项反例与四维积分](BOW_SATURATION.md)。
