@@ -99,3 +99,30 @@ class ReportChecks(unittest.TestCase):
         self.assertTrue(all(u > 0 for u in m[2:]))
         self.assertLess(min(d[("A3","A4","P")][2:]), 0.)
         self.assertIsNone(d[("A2","A3","M")])
+
+    def test_octave_view_recombination_and_late_failure(self):
+        import csv
+        from scripts.maps_octave_contrast import VIEWS
+        from scripts.maps_octave_sensitivity import bounds, case_rows
+        report = Path(__file__).resolve().parents[1]
+        with (report/"data/maps-crosscheck.csv").open() as f:
+            cases = {(i,j,d): np.array([[float(r[v]) for v in VIEWS] for r in rr])
+                     for i,j,d,rr in case_rows(csv.DictReader(f))}
+        mf = cases[("A3","A4","M")]
+        a,b,c = bounds(mf)
+        self.assertGreater(a[0],0)
+        self.assertGreater(b[0],0)
+        self.assertLess(c[0],0)
+        self.assertAlmostEqual(b[1],4.367,places=3)
+        np.testing.assert_allclose(bounds(mf*np.array([1.02,1.02,.99,.99])[:,None]),
+                                   bounds(mf), atol=1.e-10)
+        a,b,_ = bounds(cases[("A3","A4","F")])
+        self.assertGreater(a[0],0)
+        self.assertLess(b[0],0)
+        with (report/"data/maps-late-octaves.csv").open() as f:
+            late = list(csv.DictReader(f))
+        self.assertEqual(len(late),16)
+        mf2 = next(r for r in late if (r["pair"],r["dynamic"],r["note"],r["partial"])
+                   == ("A3-A4","M","A4","2"))
+        self.assertEqual(mf2["accepted"],"0")
+        self.assertGreater(float(mf2["spread_cent"]),6.)
