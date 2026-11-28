@@ -7,7 +7,7 @@ lang: zh-CN
 
 ## 摘要
 
-先听 A3 与 A4。如果 A3 的第一分音是 220 Hz、非谐性系数为 $B=4.0\times10^{-4}$，把 A4 调到 440 Hz，A3 的第二分音仍会和它约每四秒拍一次。把 A4 调高到 440.264 Hz 可以消去这一组拍；换听 A3 的第四分音与 A4 的第二分音，会发现另一组分音开始拍振。我们从受拉 Euler–Bernoulli 弦的能量推出分音频率，证明不同无拍条件形成的环可以给出一个不可消除的残差下界，再用合成整琴与公开钢琴录音分别检验调律算法和频率模型。最后比较击、拨、拉三种激励：同一根弦的自由模态不会因击拨动作改变，持续弓擦却可能把实际振动锁到一个共同周期。
+先听 A3 与 A4。如果 A3 的第一分音是 220 Hz、非谐性系数为 $B=4.0\times10^{-4}$，把 A4 调到 440 Hz，A3 的第二分音仍会和它约每四秒拍一次。把 A4 调高到 440.264 Hz 可以消去这一组拍；换听 A3 的第四分音与 A4 的第二分音，会发现另一组分音开始拍振。我们从受拉 Euler–Bernoulli 弦的能量推出分音频率，证明不同无拍条件形成的环可以给出一个不可消除的残差下界，再问：固定 A4 后，不论怎么调，最坏的一组拍至少有多快？用合成整琴比较两种优化目标，用公开录音检验频率模型。最后比较击、拨、拉三种激励：同一根弦的自由模态不会因击拨动作改变，持续弓擦却可能把实际振动锁到一个共同周期。
 
 **组员分工（提交前填写）：** 按实际完成情况记录每位组员的姓名、工作与复核范围。本审阅稿不预填未确认的署名或贡献。
 
@@ -89,7 +89,12 @@ $\gamma_0$ 是共同弦内耗，$Y_{\rm eff}$ 是吸收了弦端正则响应的�
 
 图中扫过 81 个裸频差。另用每弦 30 个正弦函数独立组装质量、刚度和阻尼矩阵；两种数值法所得复角频率最多相差 $8.92\times10^{-7}$ rad/s。这检验的是方程求解，不是实琴的预测误差。
 
-**怎样区分这些机制？** 单弦本来也有两个横向分量，琴桥不同方向的阻抗可令它们分裂；仅凭麦克风的双峰或两段衰减，不能认定是同音弦耦合。校准时可先同时测频率和衰减：Ege 与 Chaigne 的薄钢梁加载实验中，第一分音由 810 降至 807 Hz，振幅衰减率则由 0.43 升至 $3.36\,\mathrm{s}^{-1}$ [10]。这不是本报告钢琴的标定。若要区分同音弦与偏振，可改变同音邻弦是否参与，同时测一根弦的定向位移与桥端速度。[完整推导、不同接触点与数值交叉核算](docs/UNISON_BRIDGE.md)另附。
+**录音能识别哪一个模态？** 单弦有两个横向偏振，两者也可能因琴桥阻抗不同而分裂。Weinreich 图 3、4 的关键是只制音或释放邻弦，探头始终测同一根弦。普通录音没有这个对照。设等间距采到的复包络为 $s_n=c_1z_1^n+c_2z_2^n$，直接相乘可得
+$$
+ s_ns_{n+2}-s_{n+1}^2
+ =c_1c_2(z_1z_2)^n(z_1-z_2)^2 .
+$$
+因此一个模态即使存在，若传感器对它的留数为零，也完全读不到；两根靠近时，单路判据的信号对根距二次变小。两个方向独立观测时，相应的双路行列式可对根距一次变小，前提是两方向的模态留数不平行。[可观测性推导和干预设计](docs/OBSERVABILITY.md)给出完整条件。§2.3 用这一思路检查窗间不稳的实录分音。
 
 <div class="pagebreak"></div>
 
@@ -110,7 +115,9 @@ $$
 
 两根弦的刚度不同时，4∶2 不一定比 2∶1 要求更宽的八度。式 (2) 给出的 $2k\!:\!k$ 无拍目标 $d_k$，随 $k^2$ 的变化只取决于比值 $(1+4k^2 B_i)/(1+k^2 B_j)$；它对 $k^2$ 的导数与 $4B_i-B_j$ 同号。若 $B_j=4B_i$，所有这类分音可在同一个伸展量上同时无拍；若 $B_j>4B_i$，目标次序反过来。两琴键的 $B$ 必须分别估计。
 
-沿一条以中音为锚的 2∶1 无拍八度链，每上一层加一个正的 $a_2(B_i)$，每下一层减一个。因此高音向上、低音向下偏移。但只用八度会留下 12 条独立的音级链，不能决定全部 88 个键。真实 Railsback 曲线的具体形状还取决于琴、分音强弱和所听音程；实测与听觉模型见 [2,3]；15 位调律师听调由同台琴构造的有、无明显非谐性的合成声音，所得两种曲线不同，保留非谐性的声音更接近典型伸展 [8]。
+沿一条以中音为锚的 2∶1 无拍八度链，每上一层加一个正的 $a_2(B_i)$，每下一层减一个。但只用八度会留下 12 条独立的音级链。Rigaud 等 [2, §II B.3–4] 先沿 A 音链递推，再插值到全琴；其非整数分音阶 $\rho$ 是表征折衷的拟合参数。我们想保留真正发声的整数分音，看看不用插值先验能把哪些冲突定位出来。
+
+听觉也不能由拍频公式代替。Jaatinen 与 Pätynen [8, §V] 比较了调律师逐键调律与先后聆听八度：谐波化以后，前者的伸展减弱，后者仍有伸展。先后播放不会产生同时拍。这正是下文把最坏拍频当成物理量、而不当成好听程度的原因。
 
 **琴桥会如何改动调律？** 用可动端的谱，只需把每键的 $a_n$ 换成 $a_n+\delta a_n$。例如，4∶2 与 2∶1 的目标差将多出
 $$
@@ -170,6 +177,28 @@ A3–A5 主声道明显改善，但 A1、A6 反而恶化，且 A4 的另一声�
 
 <div class="pagebreak"></div>
 
+### 2.3　最坏的一拍：从调律算法反过来看模型
+
+加权音分平方小，是否也意味着最突出的拍慢？固定分音形状，记 $H$ 的边 $(i,j,p,q)$ 行在 $i,j$ 列为 $-p2^{a_p(B_i)/1200}$、$q2^{a_q(B_j)/1200}$。于是 $|(HF)_e|$ 就是这条边的拍频，单位 Hz，没有小量近似。固定 A4，把 $HF=AF_{\rm free}+b$，求所有边都满足 $|(HF)_e|\le t$ 的最小 $t$。这是线性规划。任取 $A^\top y=0$、$\|y\|_1\le1$，便有
+$$
+ t\ge y^\top HF=y^\top b .
+$$
+因此给出一套调律与一组带符号的边权 $y$ 就可以双向核算：前者给上界，后者给下界。这里不必相信优化器说自己找到了极小值。
+
+先只算 A3–A4 的 2∶1 和 4∶2：低键固定为 220 Hz，两键取 $B=0.0004$。移动高键直到两组拍同速，得到 440.790 Hz，**至少留 0.526 Hz**；等分两个无拍目标的音分差并不是这个答案。
+
+| 同一合成整琴，A4 = 440 Hz | 最坏拍频（Hz） | 加权 RMS（cent） |
+|:--|--:|--:|
+| 十二平均律 | 24.619 | 1.795 |
+| 最小化加权音分平方 | 10.419 | 1.166 |
+| 最小化最坏拍频，所有键限于平均律 ±10 cent | 6.253 | 2.169 |
+
+不加音高限制，优化器甚至可给出某键偏低超过 200 cent 的同样最优解；加上 ±10 cent 仍达到同一个 6.253 Hz 对偶下界。**所以最大拍能说明什么不可避免，却不能单凭它选出调律。** 高声部相同音分对应更快的赫兹拍，而分音振幅与听觉随音区也会变。若调弦时让张力改变、不再冻结谱形，附录用刚弦色散和同一对偶证书把最优值夹在 5.53–6.39 Hz。[推导与复算](docs/TUNING.md)。
+
+**反过来检验分音。** 之前 A4 第二分音在晚窗不稳，我们把三种力度录音都拿来问：一个早窗拟合的双衰减模型，能否预测后面的复包络？强奏的双极点模型使训练相对误差从 0.362 降到 0.164，第一次留出却从 0.873 升到 1.049；中强、弱奏也未在两个留出窗同时改善。两个已知极点的合成对照通过了同一流程；单条缓慢变频的合成线也能让双极点训练误差下降。故不把实录中的拟合双根当成琴弦分裂的证据。[三个力度、两个声道及反例](docs/OBSERVABILITY.md)。
+
+<div class="pagebreak"></div>
+
 ## 3　击弦、拨弦、拉弦，改变的究竟是什么？
 
 先在同一根理想弦上做对照。点力 $F(t)$ 施于 $x=a$，则第 $n$ 个正弦模态满足
@@ -203,7 +232,7 @@ $$
 
 ## 结论
 
-抗弯刚度令高阶分音高于严格倍频；端点运动可修正频移，低阶谱不能单独分辨琴桥与弦的贡献。消除某组八度拍会拉开基频之比，但其它分音可能要求不同的拉伸量；调律是在不可同时满足的条件中作折衷。图模型把这个不可能性量成一个环残差下界，录音留出检验则同时显示刚弦律的预测力和挑峰协议的边界。三种激励之间最重要的区别是：击拨主要选取自由模态的权重，弓弦的持续反馈则可能改变实际谱线的组织方式。
+抗弯刚度令高阶分音高于严格倍频；端点运动可修正频移，低阶谱不能单独分辨琴桥与弦的贡献。消除某组八度拍会拉开基频之比，但其它分音可能要求不同的拉伸量；调律是在不可同时满足的条件中作折衷。环差能定位冲突，最坏赫兹拍的对偶下界能量出它的代价；两种优化目标却选不出同一种调律。录音支持若干键的刚性弦频率规律，但不足以给不稳定的分音指认一个动力学机制。三种激励之间最重要的区别是：击拨主要选取自由模态的权重，弓弦的持续反馈则可能改变实际谱线的组织方式。
 
 ### 复算与证据定位
 
@@ -219,14 +248,14 @@ $$
 ### 参考文献与数据
 
 1. H. Fletcher, [Normal Vibration Frequencies of a Stiff Piano String](https://physics.byu.edu/download/publication/1501), *J. Acoust. Soc. Am.* **36**, 203–209 (1964)。题面指定教材另见 N. H. Fletcher、T. D. Rossing, *The Physics of Musical Instruments*, 第 1 版，Springer (1991)，第 2、5、10、12 章。
-2. F. Rigaud, B. David, L. Daudet, [A parametric model and estimation techniques for the inharmonicity and tuning of the piano](https://www.institut-langevin.espci.fr/biblio/2020/3/5/916/files/2013_a_parametric_model_and_estimation_techniques_for_the_inharmonicity_and_tuning_of_the_piano.pdf), *J. Acoust. Soc. Am.* **133**, 310–320 (2013)。
+2. F. Rigaud, B. David, L. Daudet, [A parametric model and estimation techniques for the inharmonicity and tuning of the piano](https://www.institut-langevin.espci.fr/biblio/2020/3/5/916/files/2013_a_parametric_model_and_estimation_techniques_for_the_inharmonicity_and_tuning_of_the_piano.pdf), *J. Acoust. Soc. Am.* **133**, 3107–3118 (2013)。
 3. N. Giordano, [Explaining the Railsback stretch in terms of the inharmonicity of piano tones and sensory dissonance](https://doi.org/10.1121/1.4931439), *J. Acoust. Soc. Am.* **138**, 2359–2366 (2015)。
 4. University of Iowa, [Musical Instrument Samples: Piano](https://theremin.music.uiowa.edu/MISpiano.html)，Evan Mazunik 演奏，Steinway & Sons Model B，2001 年。
 5. M. E. McIntyre, R. T. Schumacher, J. Woodhouse, [On the oscillations of musical instruments](https://www.damtp.cam.ac.uk/user/mem2/papers/MUS-ACOUST/mci-schu-woodh-jasa83.pdf), *J. Acoust. Soc. Am.* **74**, 1325–1345 (1983)。
 6. J. J. Tan, C. Touzé, B. Cotté, [Double polarisation in nonlinear vibrating piano strings](https://viennatalk2015.mdw.ac.at/proceedings/ViennaTalk2015_submission_58.pdf), *Vienna Talk on Music Acoustics* (2015)，式 (22)、(25)，图 4。
 7. B. Bank, L. Sujbert, [Generation of longitudinal vibrations in piano strings: From physics to sound synthesis](https://doi.org/10.1121/1.1868212), *J. Acoust. Soc. Am.* **117**, 2268–2278 (2005)，§II 与附录。
 
-8. J. Jaatinen, J. Pätynen, [Effect of inharmonicity on pitch perception and subjective tuning of piano tones](https://doi.org/10.1121/10.0013572), *J. Acoust. Soc. Am.* **152**, 1146–1157 (2022)，§IV A。
+8. J. Jaatinen, J. Pätynen, [Effect of inharmonicity on pitch perception and subjective tuning of piano tones](https://doi.org/10.1121/10.0013572), *J. Acoust. Soc. Am.* **152**, 1146–1157 (2022)，§III C、§V。
 9. V. Emiya, N. Bertin, R. Badeau, [MAPS v0.4, ENSTDkCl](https://doi.org/10.5281/zenodo.18160555)，Yamaha Disklavier Mark III 立式琴。
 
 10. K. Ege, A. Chaigne, [End conditions of piano strings](https://arxiv.org/abs/1101.4511), ISMA (2007)，图 6 下表与图 7：钢梁加载的频移、衰减及导纳对照。
