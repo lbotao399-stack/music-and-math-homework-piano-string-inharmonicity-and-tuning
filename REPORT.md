@@ -1,0 +1,149 @@
+---
+title: "为什么钢琴的八度不能只调成 2∶1"
+subtitle: "刚性弦的泛音、拍频与调律折衷"
+author: "《音乐与数学》研究报告 · 第 1 题 · 组内审阅稿"
+lang: zh-CN
+---
+
+## 摘要
+
+若 A3 的第一分音是 220 Hz，而且弦的非谐性系数为 $B=4.0\times10^{-4}$，把 A4 调到 440 Hz，A3 的第二分音和 A4 的第一分音仍会以 0.264 Hz 拍振。若改为消除这组拍，A4 应调到 440.264 Hz；但改听两音的第四与第二分音，目标又变了。我们从受拉 Euler–Bernoulli 弦的能量推出分音频率，证明不同无拍条件形成的环可以给出一个不可消除的残差下界，再用合成整琴与公开钢琴录音分别检验调律算法和频率模型。最后比较击、拨、拉三种激励：同一根弦的自由模态不会因击拨动作改变，持续弓擦却可能把实际振动锁到一个共同周期。
+
+**组员分工（提交前填写）：** 按实际完成情况记录每位组员的姓名、工作与复核范围。本审阅稿不预填未确认的署名或贡献。
+
+## 1　刚性弦为什么把高阶分音抬高？
+
+设均匀弦长 $L$，预张力 $T$，线密度 $\mu$，抗弯刚度 $D=EI$。$y(x,t)$ 是沿一个固定横向偏振的位移；理想圆弦的另一个偏振在线性模型下满足同一方程。小斜率下，弧长增加给出张力势能，曲率给出弯曲势能：
+$$
+K=\frac12\int_0^L\mu y_t^2\,dx,\qquad
+V=\frac12\int_0^L(Ty_x^2+Dy_{xx}^2)\,dx.
+$$
+对 $V$ 分部积分，体项为 $-Ty_{xx}+Dy_{xxxx}$。固定端点位置使 $\delta y=0$，但铰支不限制转角，故边界项 $[Dy_{xx}\delta y_x]_0^L$ 要求 $y_{xx}=0$。于是
+$$
+\mu y_{tt}=Ty_{xx}-Dy_{xxxx},\qquad y=y_{xx}=0\quad(x=0,L).
+$$
+这给出题面的 $c^2=T/\mu$、$\kappa^2=D/\mu$。正弦基 $\sin(n\pi x/L)$ 同时满足两对边界条件且完备。令 $k_n=n\pi/L$，代入有 $\mu\omega_n^2=Tk_n^2+Dk_n^4$。记去掉弯曲后的理想基频为 $f_*=\sqrt{T/\mu}/(2L)$，则
+$$
+f_n=nf_*\sqrt{1+Bn^2},\qquad
+B=\frac{\pi^2EI}{TL^2},\qquad
+\frac{f_n}{nf_1}=\sqrt{\frac{1+Bn^2}{1+B}}.\tag{1}
+$$
+最后一个式子用的 $f_1=f_*\sqrt{1+B}$ 才是实际第一分音。弯曲项增长为 $k^4$，比张力项的 $k^2$ 快，因此短波受影响更强。刚性钢琴弦的经典理论与测量见 [1]。
+
+<div class="pagebreak"></div>
+
+### 1.1　直径、张力和边界条件
+
+实心圆截面有 $I=\pi d^4/64$，所以 $B=\pi^3Ed^4/(64TL^2)$。在其他参数固定时，直径翻倍使 $B$ 乘 16；若固定的是应力 $T/(\pi d^2/4)$，则只乘 4。改变一台琴的键别时，$L,d,T$ 通常同时改变；绕弦的外径也不能直接当作实心钢丝直径。若端点固支，则还须令 $y_x=0$，正弦解不再适用。可用端点转动弹簧与 Rayleigh 商研究铰支到固支的变化，但各阶频率一起升高，并不能保证分音比一同升高。
+
+用音分表示离开整数谐波的程度：
+$$
+a_n(B)=1200\log_2\frac{f_n}{nf_1}
+=600\log_2\frac{1+Bn^2}{1+B}.
+$$
+在 $Bn^2\ll1$ 时，$a_n\simeq 600B(n^2-1)/\ln 2$；下文数值均用精确式。把式 (1) 改写成 $(f_n/n)^2=f_*^2+(Bf_*^2)n^2$，还给出一种检验：如果峰的分音编号正确，这些点应近似落在同一直线上。仅由频谱可识别两个系数，不能单独反推出 $E,T,L,\mu$。
+
+## 2　为什么调律师要拉伸八度？
+
+两条邻近频率的叠加可写成一个高频振荡乘一个慢包络。耳朵每秒听到的响度起伏次数是两频率之差的绝对值。对低键 $i$ 的第 $p$ 分音和高键 $j$ 的第 $q$ 分音，无拍条件为 $f_{i,p}=f_{j,q}$；由式 (1) 得
+$$
+\frac{F_j}{F_i}=\frac pq\,2^{[a_p(B_i)-a_q(B_j)]/1200},\tag{2}
+$$
+其中 $F_i$ 是键 $i$ 的第一分音。以 $F_i=220$ Hz、$B_i=B_j=0.0004$ 为例：
+
+| 比较的分音（低音∶高音） | 相对严格八度的无拍伸展 | 听觉含义 |
+|:---|---:|:---|
+| 2∶1 | 1.038 cent | 严格 440 Hz 留下 0.264 Hz 的拍 |
+| 4∶2 | 4.138 cent | 消掉这一组拍会重新引入 2∶1 的拍 |
+
+因为分子 $(1+16B)(1+B)$ 比分母 $(1+4B)^2$ 大 $9B$，同 $B>0$ 时两种要求必定冲突，不是舍入误差。沿一条以中音为锚的 2∶1 无拍八度链，每上一层加一个正的 $a_2(B_i)$，每下一层减一个。因此高音向上、低音向下偏移。但只用八度会留下 12 条独立的音级链，不能决定全部 88 个键。真实 Railsback 曲线的具体形状还取决于琴、分音强弱和所听音程；实测参数模型与基于听觉不协和的解释分别见 [2,3]。
+
+<div class="pagebreak"></div>
+
+### 2.1　环冲突：把「不能同时无拍」变成可计算的量
+
+以 $x_i=1200\log_2(F_i/F_i^{\mathrm{ET}})$ 表示偏离十二平均律的音分。每个分音比较是一条有向边 $e=(i,j,p,q)$；它要求 $x_j-x_i=d_e$，其中
+$$
+d_e=1200\log_2(p/q)-100(j-i)+a_p(B_i)-a_q(B_j).
+$$
+对连接全部键的边集，在固定 A4 后最小化 $\sum_e w_e[(x_j-x_i)-d_e]^2$。令 $D$ 为入射矩阵、$W=\operatorname{diag}(w_e)$。连通性使锚定后的 $D$ 满列秩，因此唯一解由加权图拉普拉斯方程给出。这里的平方音分残差不是物理拍频平方：记 $r=(Dx)_e-d_e$，实际拍频为 $f_{i,p}|2^{r/1200}-1|$ Hz。
+
+**环冲突命题。** 若 $z$ 是一个有向环（含同键对两种分音比较构成的平行边环），则最小平方残差满足
+$$
+E_{\min}\ge\frac{(z^\top d)^2}{z^\top W^{-1}z}.
+$$
+证明：$z^\top Dx=0$，故对任意 $x$，$z^\top(d-Dx)=z^\top d$，对左右因子 $W^{-1/2}z$ 与 $W^{1/2}(d-Dx)$ 用 Cauchy–Schwarz 即得。反过来，如果所有环差都为零，沿任意生成树累加 $d$ 所得的键偏移也满足非树边，故可同时无拍。这个检验能定位冲突；若两个环共享边，不能把各自下界直接相加。
+
+**数值对照。** 用指定的合成 $B_i$、88 键、316 条边，A4 固定为 440 Hz；2∶1、4∶2、五度、四度的权重分别为 4、2、1、1。同一目标下，加权 RMS 从平均律的 **1.795** 降到 **1.166 cent**；A0/C8 的偏移为 **−5.80 / +6.16 cent**。把 4∶2 的权重单独提高到 20，两端变为 −9.05 / +8.66 cent。伸展方向有明确机制，伸展量仍是折衷的结果。
+
+![图 1　整琴合成调律。曲线来自 88 键加权优化，不是任何一台琴的测量。](figures/tuning-compromise.svg){width=91%}
+
+<div class="pagebreak"></div>
+
+### 2.2　公开录音：留出偶数分音检验式 (1)
+
+取 Iowa MIS 的 Steinway & Sons Model B 弱奏 A1–A7 样本 [4]。根据麦克风位置预先固定主声道（A1–A4 左，A5–A7 右），另一声道作敏感性对照。跳过起音，对时窗做 Hann 加窗频谱；在事先固定的阶次频带取最强局部峰，奇数分音拟合 $F,B$，偶数分音**不参加拟合**。下表比较留出峰的 RMS 误差（cent）：
+
+| 音 | 拟合 $B$ | 理想谐波 | 刚性弦 |
+|:---|---:|---:|---:|
+| A1 | 0.000287 | 17.04 | 22.19 |
+| A2 | 0.000265 | 3.99 | 2.94 |
+| A3 | 0.000229 | 4.70 | 0.54 |
+| A4 | 0.000754 | 15.49 | 0.42 |
+| A5 | 0.001852 | 22.14 | 1.02 |
+| A6 | 0.005996 | 50.23 | 98.19 |
+| A7 | 约 0，触到约束边界 | 104.94 | 104.94 |
+
+![图 2　同一批公开钢琴录音的留出误差。高音有较少可用分音；失配样本没有删除。](figures/iowa-pilot.svg){width=94%}
+
+A3–A5 主声道明显改善，但 A1、A6 反而恶化，且 A4 的另一声道也未复现优势。弱分音、峰归属、同音多弦以及话筒位置都可能改变结果；零填充不能补回频率分辨率。报告保留全部七音与失败值。**因此，这批数据支持部分键的刚弦谱预测，不足以用来验证整琴 Railsback 曲线，也不能把 A7 的拟合触边解解释成钢弦无刚度。** 两声道的完整候选峰、源文件链接、哈希及拟合标记见 [Iowa 实录记录](docs/IOWA_PILOT.md)。
+
+<div class="pagebreak"></div>
+
+## 3　击弦、拨弦、拉弦，改变的究竟是什么？
+
+先在同一根理想弦上做对照。点力 $F(t)$ 施于 $x=a$，则第 $n$ 个正弦模态满足
+$$
+\ddot q_n+\omega_n^2q_n=\frac{2}{\mu L}\sin(k_na)F(t).
+$$
+这使激励的作用和自由模态的作用可以分开比较。
+
+| 激励 | 数学控制量 | 对声音频谱的影响 |
+|:---|:---|:---|
+| 击弦 | 短时力；理想冲量 $J$ 给初速度 $2J\sin(k_na)/(\mu L)$ | 位移振幅还要除以 $\omega_n$；有限接触时间和槌毡改变高分音的权重 |
+| 拨弦 | 释放前弦形；理想三角形的低阶系数正比于 $\sin(k_na)/n^2$ | 某阶节点靠近拨点时该阶受到抑制；刚弦的尖角要平滑，不能把理想高频尾延伸至无穷 |
+| 拉弦 | 弓向弦持续供能；粘着和滑移提供依赖弦速的反馈 | 稳定单周期的 Helmholtz 运动可把实际谱线锁在同一个频率的整数倍附近；并非所有拉弦状态都锁定 [5] |
+
+击、拨结束后，线性自由响应的频率由同一个刚弦谱决定，所以不能单凭「击」或「拨」判定哪个乐器更谐和。相同的节点因子也解释了同一根弦换一个击点或拨点，音色就能显著变化。持续拉弦时，即使被动自然频率 $\omega_n$ 并非整数倍，若稳定运动的周期为 $2\pi/\Omega$，其傅里叶谱仍在 $m\Omega$ 的格点上。线性受迫振子的对照给出相同区分：稳态受迫频率由周期力决定，$\omega_n$ 只通过响应分母影响每条谱线的振幅与相位。实际弓擦是自激反馈，不能用一个外加周期力替代其锁频机制。
+
+## 4　延伸：加大振幅时，线性解释的适用范围
+
+一维坐标 $x$ 上有两种横向偏振。固定纵向端点并忽略轴向惯性时，两个偏振共享
+$$
+\Delta T(t)=\frac{EA}{2L}\int_0^L(y_x^2+z_x^2)\,dx.
+$$
+这给出硬化型 Duffing 单模振动，能把「振幅也会变调」定量化。在明确指定的一组示例钢丝参数下，峰位移约 1.09 mm 时，基频上升约 1 cent；它不是实琴校准值。两个近简并横向偏振还可出现 1∶1 内共振，已有文献给出领先阶阈值 [6]。我们的可复算扩展检验了理想模型的精确带边和自由衰减的有限时间增益。恢复[轴向惯性](docs/AXIAL_INERTIA.md)后，单基模变调修正在另一个 440 Hz 示例约 −0.005 cent，但靠近轴向共振的多模态强迫没有这个小量保证 [7]。这些效应说明模型在何处需要补充，不取代三问的基本结论。
+
+<div class="pagebreak"></div>
+
+## 结论
+
+抗弯刚度令高阶分音高于严格倍频。消除某组八度拍会拉开基频之比，但其它分音可能要求不同的拉伸量；调律是在不可同时满足的条件中作折衷。图模型把这个不可能性量成一个环残差下界，录音留出检验则同时显示刚弦律的预测力和挑峰协议的边界。三种激励之间最重要的区别是：击拨主要选取自由模态的权重，弓弦的持续反馈则可能改变实际谱线的组织方式。
+
+### 复算与证据定位
+
+- 谱与激励：[推导及边界检验](docs/MATHEMATICS.md)；程序 `scripts/inharmonicity_study.py`。
+- 调律与环：[完整模型及证明](docs/TUNING.md)；程序 `scripts/tuning_graph.py`；[逐键数值](data/synthetic-tuning.csv)和[分音约束](data/synthetic-tuning-edges.csv)。
+- 录音留出：[完整协议与按声道结果](docs/IOWA_PILOT.md)；程序 `scripts/iowa_pilot.py`；[峰与残差 CSV](data/iowa-pilot-partials.csv)。
+- 非线性：[PDE 与截断界](docs/NONLINEAR_PDE.md)、[双偏振](docs/VECTOR_POLARIZATION.md)、[纵向惯性](docs/AXIAL_INERTIA.md)。模型数据与声学测量分开标注。
+- PDF 内的相对路径对应[项目仓库审阅分支](https://github.com/lbotao399-stack/music-and-math-homework-piano-string-inharmonicity-and-tuning/tree/research/stiff-string-and-tuning)。不重新分发 Iowa 原录音；录音可由出处下载。复算前安装 `requirements.txt`。
+
+### 参考文献与数据
+
+1. H. Fletcher, [Normal Vibration Frequencies of a Stiff Piano String](https://physics.byu.edu/download/publication/1501), *J. Acoust. Soc. Am.* **36**, 203–209 (1964)。题面指定教材另见 N. H. Fletcher、T. D. Rossing, *The Physics of Musical Instruments*, 第 1 版，Springer (1991)，第 2、5、10、12 章。
+2. F. Rigaud, B. David, L. Daudet, [A parametric model and estimation techniques for the inharmonicity and tuning of the piano](https://www.institut-langevin.espci.fr/biblio/2020/3/5/916/files/2013_a_parametric_model_and_estimation_techniques_for_the_inharmonicity_and_tuning_of_the_piano.pdf), *J. Acoust. Soc. Am.* **133**, 310–320 (2013)。
+3. N. Giordano, [Explaining the Railsback stretch in terms of the inharmonicity of piano tones and sensory dissonance](https://doi.org/10.1121/1.4931439), *J. Acoust. Soc. Am.* **138**, 2359–2366 (2015)。
+4. University of Iowa, [Musical Instrument Samples: Piano](https://theremin.music.uiowa.edu/MISpiano.html)，Evan Mazunik 演奏，Steinway & Sons Model B，2001 年。
+5. M. E. McIntyre, R. T. Schumacher, J. Woodhouse, [On the oscillations of musical instruments](https://www.damtp.cam.ac.uk/user/mem2/papers/MUS-ACOUST/mci-schu-woodh-jasa83.pdf), *J. Acoust. Soc. Am.* **74**, 1325–1345 (1983)。
+6. J. J. Tan, C. Touzé, B. Cotté, [Double polarisation in nonlinear vibrating piano strings](https://viennatalk2015.mdw.ac.at/proceedings/ViennaTalk2015_submission_58.pdf), *Vienna Talk on Music Acoustics* (2015)，式 (22)、(25)，图 4。
+7. B. Bank, L. Sujbert, [Generation of longitudinal vibrations in piano strings: From physics to sound synthesis](https://doi.org/10.1121/1.1868212), *J. Acoust. Soc. Am.* **117**, 2268–2278 (2005)，§II 与附录。
