@@ -195,6 +195,13 @@ $$
 
 不加音高限制，优化器甚至可给出某键偏低超过 200 cent 的同样最优解；加上 ±10 cent 仍达到同一个 6.253 Hz 对偶下界。**所以最大拍能说明什么不可避免，却不能单凭它选出调律。** 高声部相同音分对应更快的赫兹拍，而分音振幅与听觉随音区也会变。若调弦时允许张力改变，直接对基频平方传播每条拍频容差。一个跨五度、四度和八度的 13 边环就能证明 6.226082 Hz 不可行，另一套调律逐边核验后低于 6.226083 Hz。精密的是合成模型的求值，不是对实琴的测量。[具体哪 13 条边与证书](docs/TUNING.md)。
 
+**拍得快，不见得起伏大。** 把同一 A3–A4 模型的 4∶2 振幅比从 1∶1 改成 1∶4，频率模型完全不动。扣除自然衰减和静态干涉后，随机初相的相对强度起伏为
+$$
+J_\infty(b)=\Lambda\,\frac{2\pi b}{\sqrt{a^2+(2\pi b)^2}},
+\qquad a=2(\gamma_1+\gamma_2),
+$$
+这里 $b$ 是拍频，$\gamma_1,\gamma_2$ 为振幅衰减率，$\Lambda$ 由两分音的强弱和衰减比决定。以这个指标替代拍频，最优 A4 从 440.790 移到 440.541 Hz，最大起伏指标从 0.451 降至 0.283，最坏拍反从 0.526 增至 1.024 Hz。Viemeister [12] 的慢调幅实验也提醒我们注意听音时长，但其载波是噪声。这里是[可复算的两分音反例](docs/BEAT_ENVELOPE.md)，还没用它测人耳。
+
 **反过来检验分音。** 之前 A4 第二分音在晚窗不稳，我们把三种力度录音都拿来问：一个早窗拟合的双衰减模型，能否预测后面的复包络？强奏的双极点模型使训练相对误差从 0.362 降到 0.164，第一次留出却从 0.873 升到 1.049；中强、弱奏也未在两个留出窗同时改善。两个已知极点的合成对照通过了同一流程；单条缓慢变频的合成线也能让双极点训练误差下降。故不把实录中的拟合双根当成琴弦分裂的证据。[三个力度、两个声道及反例](docs/OBSERVABILITY.md)。
 
 <div class="pagebreak"></div>
@@ -260,3 +267,5 @@ $$
 
 10. K. Ege, A. Chaigne, [End conditions of piano strings](https://arxiv.org/abs/1101.4511), ISMA (2007)，图 6 下表与图 7：钢梁加载的频移、衰减及导纳对照。
 11. G. Weinreich, [The coupled motion of piano strings](https://www.speech.kth.se/music/5_lectures/weinreic/strings.html), *Five Lectures on the Acoustics of the Piano* (1990)，双弦的局部位移实验及[失谐锁频](https://www.speech.kth.se/music/5_lectures/weinreic/mistuned.html)。
+
+12. N. F. Viemeister, [Temporal modulation transfer functions based upon modulation thresholds](https://doi.org/10.1121/1.383531), *J. Acoust. Soc. Am.* **66**, 1364–1380 (1979)，时长实验用正弦调幅噪声。
