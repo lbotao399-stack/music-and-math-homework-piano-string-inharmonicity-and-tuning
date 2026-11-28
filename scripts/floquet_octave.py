@@ -13,12 +13,12 @@ def elliptic_parameter(eta):
     return eta / (2*(1+eta))
 
 
-def propagate(h, eps, quarter=False):
+def propagate(h, eps, quarter=False, strength=8):
     """Lamé equation in elliptic time; vector columns are fundamental solutions."""
     K=ellipk(eps)
     def rhs(t, u):
         sn=ellipj(t,eps)[0]
-        c=-(h-8*eps*sn**2)
+        c=-(h-strength*eps*sn**2)
         return np.array([u[2],u[3],c*u[0],c*u[1]])
     sol=solve_ivp(rhs,(0,K if quarter else 2*K),[1.,0.,0.,1.],
                   method="DOP853",rtol=2e-13,atol=2e-14)
@@ -44,6 +44,23 @@ def discriminant(eta,b):
     eps=elliptic_parameter(eta)
     R=4*(1+4*b)/(1+b)
     return propagate(R*(1-2*eps)+8*eps,eps)
+
+
+def polarization_floquet(eta, delta, gamma_ratio=0.):
+    """Cross-polarization Hill trace and growth divided by base linear omega.
+
+    delta is the squared-frequency split divided by omega squared.
+    gamma_ratio is amplitude damping / omega, for the transverse perturbation
+    only; the base periodic pump amplitude is held fixed.
+    """
+    if eta <= 0 or gamma_ratio < 0 or delta <= -1:
+        raise ValueError("expected eta > 0, gamma_ratio >= 0, delta > -1")
+    eps = elliptic_parameter(eta)
+    h = 1 + (delta - gamma_ratio**2)/(1+eta)
+    M = propagate(h, eps, strength=2)
+    growth = (np.log(max(abs(np.linalg.eigvals(M)))) *
+              np.sqrt(1+eta)/(2*ellipk(eps)) - gamma_ratio)
+    return float(np.trace(M)), float(growth)
 
 
 def physical_example(L=.4, diameter=.001, E=200e9, density=7850, f=440):
