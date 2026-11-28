@@ -21,3 +21,15 @@
 ## 参考文献
 
 [1] Neville H. Fletcher, Thomas D. Rossing, *The physics of musical instruments*, Springer-Verlag, New York, 1991, 第 2 章、第 5 章、第 10 章、第 12 章.
+
+---
+
+## 研究进展
+
+- [100 分评分与验收表](SCORE.md)
+- [第一、三问：刚性弦、边界条件、参数反演与激励](docs/MATHEMATICS.md)
+- [第二问：拍频、Railsback 伸展与整琴环冲突定理](docs/TUNING.md)
+- [合成数值实验：频谱、估计和激励](docs/NUMERICS.md)
+- [独立实录：Iowa Steinway B 的七个 A 音及失败案例](docs/IOWA_PILOT.md)
+
+复算：安装 `requirements.txt`，在仓库根目录运行 `python -m unittest discover -s tests -v`。合成图由 `python scripts/tuning_graph.py` 与 `python scripts/inharmonicity_study.py` 生成。实录另由 `python scripts/iowa_pilot.py` 生成，需要 ffmpeg 和源录音下载权限。SVG 和数值表已纳入仓库，不必联网也可以查看结果。
