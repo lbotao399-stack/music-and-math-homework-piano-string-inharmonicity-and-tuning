@@ -8,7 +8,7 @@ out="$(realpath "$out")"
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 mkdir "$tmp/figures"
-for f in tuning-compromise iowa-pilot; do
+for f in tuning-compromise iowa-pilot unison-bridge; do
   inkscape "figures/$f.svg" --export-filename="$tmp/figures/$f.pdf" >/dev/null 2>&1
 done
 python - "$tmp/print.md" <<'PY'
