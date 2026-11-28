@@ -81,8 +81,8 @@ class Pair:
             if s >= L:
                 return math.inf
             return (self.a/(2*math.pi)) * s / math.sqrt((L-s)*(L+s))
-        if max_hz is None or not 0 <= max_hz <= 1/(2*T):
-            raise ValueError("finite inversion requires a hard cap <= 1/(2T)")
+        if max_hz is None or not 0 <= max_hz <= 1/T:
+            raise ValueError("finite inversion requires a hard cap <= 1/T")
         if s >= self.score(max_hz,T):
             return max_hz
         return brentq(lambda u: self.score(u,T)-s, 0, max_hz, xtol=1e-14)

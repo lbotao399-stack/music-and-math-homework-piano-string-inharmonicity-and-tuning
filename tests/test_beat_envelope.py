@@ -37,13 +37,13 @@ class BeatEnvelopeTest(unittest.TestCase):
     def test_monotone_inversion_and_finite_nonmonotonicity(self):
         p=Pair(1,2,.1,.2)
         for T in [.1,1.3,3.]:
-            U=1/(2*T)
+            U=1/T
             values=[p.score(x,T) for x in np.linspace(0,U,52)]
             self.assertTrue(all(a<b for a,b in zip(values,values[1:])))
             self.assertAlmostEqual(p.budget(p.score(U*.62,T),T,U),U*.62,12)
         self.assertAlmostEqual(p.budget(p.score(.4)),.4)
         self.assertTrue(math.isinf(p.budget(p.ceiling())))
-        with self.assertRaises(ValueError): p.budget(.1,1,1)
+        with self.assertRaises(ValueError): p.budget(.1,1,1.00001)
         q=Pair(1,1,.015,.02)
         self.assertGreater(q.score(1,1),q.score(1.4303,1))
 
