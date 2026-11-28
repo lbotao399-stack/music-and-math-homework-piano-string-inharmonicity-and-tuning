@@ -54,7 +54,7 @@ $$
 
 对假设的钢丝 $L=0.40\,\mathrm m,d=1.0\,\mathrm{mm},E=200\,\mathrm{GPa},\rho=7850\,\mathrm{kg/m^3}$，令线性基频为 $440\,\mathrm{Hz}$，得 $T\simeq763.3\,\mathrm N$。数值解给出约 $1.7289$ 至 $1.7320\,\mathrm{mm}$ 的区间，只有 $3.05\,\mu\mathrm m$ 宽；中心无耗增长率约 $0.0116\,\mathrm s^{-1}$，对应约 86 秒的 e-folding 时间。这里用 Neumann/Neumann 与 Dirichlet/Dirichlet 两个半周期边值问题求边界，并用完整单值矩阵复核窗口内外。两个数值方法共用同一 ODE 积分器，不是严格区间认证。
 
-因此**在这组参数下**，即使理想模型允许失稳，也不应把它解释为普通琴音衰减时间内明显的第二泛音来源。没有实测支持；弦端阻抗、耗散、弦槌接触和纵向模态都未计入。尤其要与轴向动态产生的 phantom partials 区分。
+因此**在这组参数下**，即使理想模型允许失稳，也不应把它解释为普通琴音衰减时间内明显的第二泛音来源。没有实测支持；弦端阻抗、耗散、弦槌接触和纵向模态都未计入。尤其要与轴向动态产生的 phantom partials 区分。[纵向惯性检查](AXIAL_INERTIA.md)表明，仅基频修正就已与这个极窄窗口的失谐宽度同量级；它没有给出耦合模型的窗口。
 
 - 复算：`python scripts/floquet_octave.py`。[窗口数据](../data/octave-instability-band.csv) · [钢丝参数](../data/octave-instability-wire.json)
 - 方法对照：[Gasparetto–Gazzola, *Resonance tongues for the Hill equation with Duffing coefficients and instabilities in a nonlinear beam equation*](https://arxiv.org/abs/1703.06362)。这里保留受拉刚性弦的独立失谐参数 $b$，不把梁的线性色散直接搬用到琴弦。
