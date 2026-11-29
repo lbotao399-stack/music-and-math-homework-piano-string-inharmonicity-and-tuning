@@ -59,3 +59,26 @@ class TestDampingProbes(unittest.TestCase):
         ps[-1]=poles(M,C+.17*np.outer(b,b),K+np.eye(2)*.005)
         _,r=recover(poles(M,C,K),ps,a,.17)
         self.assertGreater(r["static_residual"],.02)
+
+    def test_strong_rank_one_damping_keeps_only_one_oscillatory_pair(self):
+        M,C,K=fixture()
+        for theta in [0,np.pi/6,np.pi/3,np.pi/2]:
+            b=np.array([np.cos(theta),np.sin(theta)])
+            v=np.array([-b[1],b[0]])
+            fast=-b@np.linalg.solve(M,b)
+            slow=-np.linalg.det(K)/(v@K@v)
+            constrained=max(np.roots([v@M@v,v@C@v,v@K@v]),key=lambda z:z.imag)
+            base=poles(M,C+.17*np.outer(b,b),K)
+            self.assertEqual(np.count_nonzero(abs(base.imag)>1e-9),4)
+            errors=[]
+            for eta in [1000.,2000.,4000.]:
+                z=poles(M,C+eta*np.outer(b,b),K)
+                re=np.sort(z[np.abs(z.imag)<1e-9].real)
+                self.assertEqual(len(re),2)
+                self.assertLess(re[1],0)
+                root=max(z,key=lambda q:q.imag)
+                errors.append(np.array([abs(re[0]/eta-fast),abs(eta*re[1]-slow),
+                                        abs(root-constrained)]))
+            for p,q in zip(errors,errors[1:]):
+                self.assertTrue(np.all(q<.55*p))
+            np.testing.assert_array_less(errors[-1],[1e-4,3e-3,1e-4])
