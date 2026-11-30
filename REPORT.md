@@ -117,7 +117,7 @@ $$
 
 沿一条以中音为锚的 2∶1 无拍八度链，每上一层加一个正的 $a_2(B_i)$，每下一层减一个。但只用八度会留下 12 条独立的音级链。Rigaud 等 [2, §II B.3–4] 先沿 A 音链递推，再插值到全琴；其非整数分音阶 $\rho$ 是表征折衷的拟合参数。我们想保留真正发声的整数分音，看看不用插值先验能把哪些冲突定位出来。
 
-听觉实验还给出另一条线索。Jaatinen 与 Pätynen [8, §V] 比较了调律师逐键调律与先后聆听八度：谐波化以后，前者的伸展减弱，后者仍有伸展。先后聆听比较的是两个依次发声的音。下文分别计算拍的速度和强度起伏，把它们作为两个可比较的声学量。
+从律制问题 [14] 回到实琴，Giordano [3, §§II–IV] 用实琴分音的频率和强度估计感觉不协和度，所得调律曲线与该琴实测伸展相符。低音有多组强分音参与，高音常由少数峰主导。Jaatinen 与 Pätynen [8, §V] 则改变合成音的非谐性，分别测逐键调律和先后听出的八度；谐波化后，后一任务仍可出现伸展。因此我们把同时发声的拍、琴的实际调律和先后听出的八度分开比较。
 
 **琴桥会如何改动调律？** 用可动端的谱，只需把每键的 $a_n$ 换成 $a_n+\delta a_n$。例如，4∶2 与 2∶1 的目标差将多出
 $$
@@ -176,6 +176,8 @@ A3–A5 的主声道误差下降，A1、A6 的误差上升；A4 的优势随声�
 **换一台实琴。** 不改筛查和拟合规则，对 Yamaha 立式 A2–A4 三种力度的 9 条 MAPS 录音 [9] 复算。两条 A2 不可评；其余 7 条在九组门槛下均由刚弦模型胜出。再用四个没参加拟合的偶阶分音，直接比较 8∶4 和 4∶2 的伸展差：A3–A4 中强奏实录为 **2.39 cent**，模型预测 **2.51 cent**；两键的窗口独立重配仍为正（0.27–4.37 cent），逐峰极值则给出跨零区间；另取不重叠的衰减末段，高键第二分音未过筛。点估计相差 0.12 cent；误差尺度还需看窗口重配和逐峰敏感性，见 [完整结果](docs/MAPS_CROSSCHECK.md)。
 
 <div class="pagebreak"></div>
+
+**校园实测。** 同一键先看分音比例，再用留出的独立击键预测八度两端的无拍目标；最后把这些目标与这台琴的实际八度宽度放在一起。B2 预先列为诊断键，同时报告保留与去掉它的结果。若能独立量到振动段长和裸钢丝直径，再用拟合斜率估计 $E/\rho$；绕弦单列。采集、分音筛选和画图步骤见[校园实测方案](docs/CAMPUS_PIANO_PROTOCOL.md)。
 
 ### 2.3　最坏的一拍：从调律算法反过来看模型
 
@@ -273,3 +275,4 @@ $$
 11. G. Weinreich, [The coupled motion of piano strings](https://www.speech.kth.se/music/5_lectures/weinreic/strings.html), *Five Lectures on the Acoustics of the Piano* (1990)，双弦的局部位移实验及[失谐锁频](https://www.speech.kth.se/music/5_lectures/weinreic/mistuned.html)。
 12. N. F. Viemeister, [Temporal modulation transfer functions based upon modulation thresholds](https://doi.org/10.1121/1.383531), *J. Acoust. Soc. Am.* **66**, 1364–1380 (1979)，时长实验用正弦调幅噪声。
 13. V. Debut, J. Antunes, O. Inácio, [Linear modal stability analysis of bowed-strings](https://doi.org/10.1121/1.4976092), *J. Acoust. Soc. Am.* **141**, 2107 (2017)，从稳态滑动做模态稳定性分析。
+14. A. D. Bernstein, [Tuning the ill-tempered clavier](https://pubs.aip.org/aapt/ajp/article/46/8/792/1050961/Tuning-the-ill-tempered-clavier), *Am. J. Phys.* **46**, 792–795 (1978)，调律与律制的历史阅读。
