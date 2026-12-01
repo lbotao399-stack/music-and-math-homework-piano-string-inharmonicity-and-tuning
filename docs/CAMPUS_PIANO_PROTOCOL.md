@@ -45,6 +45,12 @@ r=\left|\frac{\sin(\pi\Delta f T)}{\pi\Delta f T}\right|.
 \]
 在白噪声、两个频率已给定的拟合中，每个复振幅的方差膨胀因子为 \(1/(1-r^2)\)，来自两列 Gram 矩阵的逆。对 \(T=0.35\,\mathrm s,\ \Delta f=0.40\,\mathrm{Hz}\)，得到 \(r=0.96807\)、方差因子 \(15.91\)；按 \(48\) kHz 离散采样独立重算也得到 \(15.91\)。实录的窗权重和衰减会改变 \(r\)，待估频率也会带来额外不确定度。把这个数字用作短窗为何容易混峰的校准，最终以留出击键为准。
 
+钢琴音在衰减，后半段每一秒提供的频率信息也随之减少。若两个分量的幅度都按 \(e^{-\gamma t}\) 衰减，已知频率的振幅拟合应把上式换成
+\[
+r_\gamma(T)=\left|\frac{\int_0^T e^{-2\gamma t}e^{2\pi i\Delta f t}\,dt}{\int_0^T e^{-2\gamma t}\,dt}\right|.
+\]
+分子来自两列的内积，分母是各列的能量。仍取 \(\Delta f=0.40\,\mathrm{Hz}\)，设 \(\gamma=2\,\mathrm{s}^{-1}\)，同一方差因子从 0.35 s 的 17.49 降到 5 s 的 3.53。若 \(\gamma=5\,\mathrm{s}^{-1}\)，即使理想记录延长到无穷，因子也趋向 \(1+(2\gamma/(2\pi\Delta f))^2=16.83\)。上面两组有限窗结果都与 48 kHz 的离散内积核对。实录先保留完整击键，再让两分量拟合在留出击键上接受检验；重复出现的峰才能用于后续分音比较。下文的实录检验仍按预先规定的筛选执行。
+
 ## 三篇文献分别解决什么
 
 - A. D. Bernstein，[Tuning the ill-tempered clavier](https://pubs.aip.org/aapt/ajp/article/46/8/792/1050961/Tuning-the-ill-tempered-clavier)，*American Journal of Physics* **46**, 792–795 (1978)。作为调律与律制的历史阅读线索，作者、期刊、页码见 [Iowa 物理系书目](https://instructional-resources.physics.uiowa.edu/3d2240-piano)。
