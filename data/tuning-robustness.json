@@ -1,0 +1,23 @@
+{
+  "model": "changing-tension; all 88 independent stiffness perturbations",
+  "relative_B_radius": "0.01",
+  "uniform_interval_hz": [
+    "5.5",
+    "7.839"
+  ],
+  "original_anchor_and_cycle_under_uncertainty": {
+    "forced_MIDI100_F_hz_lower": "2632.898732456744696716396403894977399733532127615310870",
+    "cycle_drift_hz2_lower": "249.539531831655169069040774561509013691047286899390",
+    "min_cycle_source_partial_hz_lower": "4187.799761221350558504159687899421340131593412799070229",
+    "cycle_derivative_lower": "1.009698059318623780765985897174942586252657700046835304"
+  },
+  "uniform_upper_Hz_from_original_fixed_candidate": "7.83887123310008255888429262501519542582668040744540",
+  "tradeoff": {
+    "octave_midi": [
+      96,
+      108
+    ],
+    "nominal_cap_hz": "6.226083",
+    "necessarily_at_least_2_to_1_beat_hz": "4.738225732882306119450535584331523656348883380145071104"
+  }
+}
