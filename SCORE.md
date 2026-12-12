@@ -67,3 +67,7 @@
 **91 → 93（P1：3 → 5 / 6，+2）**。在现有 [报告正文](REPORT.md) 上整理三问、关键证据和局限，并实际构建 10 页 A4 PDF，逐页检查图表、公式、排版及可搜索中文。报告不填写未确认的组员及实际分工，也明确校园实测尚未采集、未有听辨结果。仍留最后 1 分给正式课程提交资料与封面要求核对；此处没有代交作业。
 
 [离线复算与 PDF 入口](report/SUBMISSION.md) 在锁定的 Python 依赖中通过 81 项自动测试、五张数据表及两张独立再生成图的检查。托管工作流已配置，**未确认运行成功前不调整 N3**。另附经复算的[合成二模态弓弦稳定性](docs/BOW_FINITE_STABILITY.md)；它不是实测弓弦，不调整 A2。
+
+## 2026-12-12 托管复现验收：94/106 原始分（折算 88.68/100）
+
+**93 → 94（N3：4 → 5 / 5，+1）**。源码快照 `01361d39d7358d0a504f97ea7ccb1b27117fc0dc` 的 [PR 工作流](https://github.com/lbotao399-stack/music-and-math-homework-piano-string-inharmonicity-and-tuning/actions/runs/48987594644) 和 [push 工作流](https://github.com/lbotao399-stack/music-and-math-homework-piano-string-inharmonicity-and-tuning/actions/runs/48987590668) 均完整成功：安装锁定 Python 依赖，离线复算通过 82 项测试并验证数据与图，构建并上传十页 PDF。先前暴露的两个问题分开修复：显式安装 PDF 所需字体包，以及对双弦 Ritz 本征问题进行质量白化和时间无量纲化，并以更高截断阶数做近重极点的收敛检查。没有放宽原测试误差门槛。这一分只计复现，不重复计入 P1 或物理推断。
