@@ -3,7 +3,7 @@ import csv
 from pathlib import Path
 
 import numpy as np
-from scipy.linalg import eigvals
+from scipy.linalg import cholesky, eigvals, solve_triangular
 from scipy.optimize import linear_sum_assignment, root
 
 L, T, MU = .65, 700., 700./(2*.65*220.)**2
@@ -66,9 +66,18 @@ def ritz_roots(delta_hz, count):
         mm[0,sl]=mm[sl,0]=mu*L*(-1.)**(n+1)/(np.pi*n)
         mm[sl,sl]=np.diag(np.full(count,.5*mu*L))
         kk[sl,sl]=np.diag(.5*L*(T*k*k+D*k**4))
-    # s is the time-generator eigenvalue. With exp(-izt), z=i*s.
-    I=np.eye(c);Z=np.zeros((c,c))
-    z=1j*eigvals(np.block([[Z,I],[-kk,-cc]]),np.block([[I,Z],[Z,mm]]))
+    # Separate numerical conditioning from modal truncation.  Congruence
+    # by the mass Cholesky factor and time scale w0 leaves the pencil
+    # roots unchanged.  With exp(-izt), z=i*w0*s_dimensionless.
+    factor = cholesky(mm, lower=True)
+    def whiten(matrix):
+        left = solve_triangular(factor, matrix, lower=True)
+        return solve_triangular(factor, left.T, lower=True).T
+
+    w0 = 2 * np.pi * F0
+    I, Z = np.eye(c), np.zeros((c,c))
+    generator = np.block([[Z, I], [-whiten(kk)/w0**2, -whiten(cc)/w0]])
+    z = 1j * w0 * eigvals(generator)
     return z[np.argsort(abs(z-2*np.pi*F0))[:2]]
 
 
@@ -82,7 +91,7 @@ def build(output):
     for detuning in np.linspace(0,1.6,81):
         exact=exact_roots(detuning)
         approx=weak_roots(detuning)
-        ritz=ordered(exact,ritz_roots(detuning,30))
+        ritz=ordered(exact,ritz_roots(detuning,40))
         for i,z in enumerate(exact):
             rows.append((detuning,i,z.real/(2*np.pi)-F0,-z.imag,
                          (approx[i].real/(2*np.pi)-F0),-approx[i].imag,abs(z-ritz[i])))

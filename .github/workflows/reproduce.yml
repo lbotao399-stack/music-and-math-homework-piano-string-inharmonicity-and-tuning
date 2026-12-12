@@ -33,7 +33,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --no-install-recommends -y \
-            pandoc texlive-xetex texlive-latex-extra lmodern inkscape fonts-noto-cjk poppler-utils
+            pandoc texlive-xetex texlive-latex-extra texlive-fonts-recommended lmodern inkscape fonts-noto-cjk poppler-utils
       - name: Build and check submission PDF
         env:
           REPORT_REF: ${{ github.event.pull_request.head.sha || github.sha }}

@@ -17,7 +17,7 @@ bash report/replay_offline.sh
 
 ## 构建提交 PDF
 
-在 Ubuntu 上安装 `pandoc texlive-xetex texlive-latex-extra lmodern inkscape fonts-noto-cjk poppler-utils`。在仓库根目录运行：
+在 Ubuntu 上安装 `pandoc texlive-xetex texlive-latex-extra texlive-fonts-recommended lmodern inkscape fonts-noto-cjk poppler-utils`。在仓库根目录运行：
 
 ```sh
 bash report/verify_pdf.sh /tmp/music-report
