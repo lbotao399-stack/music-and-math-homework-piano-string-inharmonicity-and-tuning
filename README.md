@@ -25,7 +25,7 @@
 ---
 
 ## 研究进展
-**周一先看：** [报告正文](REPORT.md)和[听辨说明](report/LISTENING_REVIEW.md)。正文可用 `bash report/build_pdf.sh` 排版成 PDF。听辨音频另发，先独立记录，再核对条件。
+**课程报告：** [报告正文](REPORT.md)与[复算和 PDF 构建说明](report/SUBMISSION.md)。[组内听辨说明](report/LISTENING_REVIEW.md)与正文分开；听辨材料是演示，不是已完成的感知实验。
 
 - **调律：** [整琴拍频的 13 边证书](docs/TUNING.md)与[考虑分音幅度、衰减和时窗后的听辨对照](docs/BEAT_ENVELOPE.md)。
 - **实录：** [Iowa Steinway B](docs/IOWA_PILOT.md)与 [MAPS Yamaha 跨琴复核](docs/MAPS_CROSSCHECK.md)。留出比较也保留了两极点模型没有胜出的一例。
@@ -33,7 +33,7 @@
 
 下面是原始推导和复算材料。
 
-- [首轮验收记录（100 分制）](SCORE.md)
+- [研究验收表（原始分与百分制折算）](SCORE.md)
 - [第一、三问：刚性弦、边界条件、参数反演与激励](docs/MATHEMATICS.md)
 - [第二问：拍频、Railsback 伸展与整琴环冲突定理](docs/TUNING.md)
 - [合成数值实验：频谱、估计和激励](docs/NUMERICS.md)
