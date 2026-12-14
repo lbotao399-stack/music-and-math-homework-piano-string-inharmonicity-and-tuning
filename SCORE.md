@@ -93,3 +93,7 @@ No credit is added for T3, M4, N2, or final course packaging on the strength of 
 | M3 | 5 → 6 / 6 | [Direct driving-point measurements on an external upright F3](docs/CHAIGNE_F3_BRIDGE.md) constrain the endpoint model. Two coherence-screened frequency readings give disjoint real-mobility bands, rejecting a constant-mobility dashpot, and bound the leading load-induced decay and magnitude of the frequency shift. Two independent graph reads were reconciled with a conservative widening. This is local, not a fit of the project recordings or a measurement of shifted poles. |
 
 Neither result changes the course packaging, listening-calibration, or cross-instrument prediction rows.
+
+## 2026-12-14: 99/106 raw (93.40/100 normalized)
+
+**98 → 99 (N2: 6 → 7 / 7, +1)**. An [independent concert-grand recording set](docs/PLATH_CROSSCHECK.md) provides a fixed four-key-by-five-strike test. All 20 strikes improve on held-out even partials when stiffness is transferred from the other strikes of the same key and only scale is fitted to the test strike's odd partials. Pooled RMS decreases from 15.045905 to 1.846125 cents. The raw-source roster, hashes, frozen extracted peaks and offline fold replay are retained; an independent scalar fit rechecked all 20 folds. This is one additional instrument, not 20 independent instruments, not training on another piano, and not a Railsback measurement. No duplicate R1 credit.
