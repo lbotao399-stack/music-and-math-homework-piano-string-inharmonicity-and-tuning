@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 770 330" role="img" aria-label="Held-out attack scores and observed short-duration shares">
+<rect width="770" height="330" fill="#fff"/>
+<g font-family="sans-serif" font-size="13" fill="#1d2630">
+<text x="201" y="22" text-anchor="middle" font-weight="bold">Held-out Brier loss (lower is better)</text>
+<path d="M49 256h300" stroke="#dde3ea"/><text x="44" y="260" text-anchor="end">0.00</text>
+<path d="M49 202.75h300" stroke="#dde3ea"/><text x="44" y="206.75" text-anchor="end">0.07</text>
+<path d="M49 149.5h300" stroke="#dde3ea"/><text x="44" y="153.5" text-anchor="end">0.14</text>
+<path d="M49 96.25h300" stroke="#dde3ea"/><text x="44" y="100.25" text-anchor="end">0.21</text>
+<path d="M49 43h300" stroke="#dde3ea"/><text x="44" y="47" text-anchor="end">0.28</text>
+<rect x="53.5" y="163.23" width="7" height="92.77" fill="#007c91"/>
+<rect x="62.5" y="130.88" width="7" height="125.12" fill="#c26726"/>
+<rect x="71.5" y="103.39" width="7" height="152.61" fill="#808b9b"/>
+<text x="66" y="275" text-anchor="middle">S1</text>
+<rect x="90.5" y="151.25" width="7" height="104.75" fill="#007c91"/>
+<rect x="99.5" y="111.44" width="7" height="144.56" fill="#c26726"/>
+<rect x="108.5" y="107.94" width="7" height="148.06" fill="#808b9b"/>
+<text x="103" y="275" text-anchor="middle">S2</text>
+<rect x="127.5" y="168.92" width="7" height="87.08" fill="#007c91"/>
+<rect x="136.5" y="142.14" width="7" height="113.86" fill="#c26726"/>
+<rect x="145.5" y="120.55" width="7" height="135.45" fill="#808b9b"/>
+<text x="140" y="275" text-anchor="middle">S3</text>
+<rect x="164.5" y="142.13" width="7" height="113.87" fill="#007c91"/>
+<rect x="173.5" y="101.83" width="7" height="154.17" fill="#c26726"/>
+<rect x="182.5" y="104.54" width="7" height="151.46" fill="#808b9b"/>
+<text x="177" y="275" text-anchor="middle">S4</text>
+<rect x="201.5" y="200.56" width="7" height="55.44" fill="#007c91"/>
+<rect x="210.5" y="135.89" width="7" height="120.11" fill="#c26726"/>
+<rect x="219.5" y="66.84" width="7" height="189.16" fill="#808b9b"/>
+<text x="214" y="275" text-anchor="middle">S1</text>
+<rect x="238.5" y="189.74" width="7" height="66.26" fill="#007c91"/>
+<rect x="247.5" y="95.24" width="7" height="160.76" fill="#c26726"/>
+<rect x="256.5" y="65.90" width="7" height="190.10" fill="#808b9b"/>
+<text x="251" y="275" text-anchor="middle">S2</text>
+<rect x="275.5" y="196.26" width="7" height="59.74" fill="#007c91"/>
+<rect x="284.5" y="129.58" width="7" height="126.42" fill="#c26726"/>
+<rect x="293.5" y="66.88" width="7" height="189.12" fill="#808b9b"/>
+<text x="288" y="275" text-anchor="middle">S3</text>
+<rect x="312.5" y="186.18" width="7" height="69.82" fill="#007c91"/>
+<rect x="321.5" y="86.54" width="7" height="169.46" fill="#c26726"/>
+<rect x="330.5" y="62.52" width="7" height="193.48" fill="#808b9b"/>
+<text x="325" y="275" text-anchor="middle">S4</text>
+<text x="121" y="295" text-anchor="middle">≤10 cycles</text><text x="267" y="295" text-anchor="middle">≤29 cycles</text>
+<rect x="49" y="306" width="9" height="9" fill="#007c91"/><text x="62" y="315">Joint</text>
+<rect x="146" y="306" width="9" height="9" fill="#c26726"/><text x="159" y="315">Force only</text>
+<rect x="243" y="306" width="9" height="9" fill="#808b9b"/><text x="256" y="315">Constant</text>
+<text x="581" y="22" text-anchor="middle" font-weight="bold">Observed share meeting the time threshold</text>
+<path d="M429 256h300" stroke="#dde3ea"/><text x="424" y="260" text-anchor="end">0.00</text>
+<path d="M429 202.75h300" stroke="#dde3ea"/><text x="424" y="206.75" text-anchor="end">0.15</text>
+<path d="M429 149.5h300" stroke="#dde3ea"/><text x="424" y="153.5" text-anchor="end">0.30</text>
+<path d="M429 96.25h300" stroke="#dde3ea"/><text x="424" y="100.25" text-anchor="end">0.45</text>
+<path d="M429 43h300" stroke="#dde3ea"/><text x="424" y="47" text-anchor="end">0.60</text>
+<rect x="436.5" y="157.75" width="19" height="98.25" fill="#007c91"/>
+<text x="446" y="275" text-anchor="middle">S1</text>
+<rect x="473.5" y="162.05" width="19" height="93.95" fill="#007c91"/>
+<text x="483" y="275" text-anchor="middle">S2</text>
+<rect x="510.5" y="174.96" width="19" height="81.04" fill="#007c91"/>
+<text x="520" y="275" text-anchor="middle">S3</text>
+<rect x="547.5" y="158.82" width="19" height="97.18" fill="#007c91"/>
+<text x="557" y="275" text-anchor="middle">S4</text>
+<rect x="584.5" y="94.28" width="19" height="161.72" fill="#007c91"/>
+<text x="594" y="275" text-anchor="middle">S1</text>
+<rect x="621.5" y="84.24" width="19" height="171.76" fill="#007c91"/>
+<text x="631" y="275" text-anchor="middle">S2</text>
+<rect x="658.5" y="103.24" width="19" height="152.76" fill="#007c91"/>
+<text x="668" y="275" text-anchor="middle">S3</text>
+<rect x="695.5" y="68.46" width="19" height="187.54" fill="#007c91"/>
+<text x="705" y="275" text-anchor="middle">S4</text>
+<text x="501" y="295" text-anchor="middle">≤10 cycles</text><text x="647" y="295" text-anchor="middle">≤29 cycles</text>
+<rect x="429" y="306" width="9" height="9" fill="#007c91"/><text x="442" y="315">Measured</text>
+</g></svg>

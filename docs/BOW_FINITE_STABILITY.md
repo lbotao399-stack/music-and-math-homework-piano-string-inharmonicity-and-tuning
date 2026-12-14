@@ -22,3 +22,5 @@
 OPENBLAS_NUM_THREADS=1 python -m scripts.bow_finite_stability --csv data/bow-finite-stability.csv
 OPENBLAS_NUM_THREADS=1 python -m scripts.bow_finite_stability_check
 ```
+
+See also the [external real-attacks supplement](BOW_EMPIRICAL_PLAYABILITY.md). Its held-out playability result is not a validation of the periodic-orbit stability calculation above.
