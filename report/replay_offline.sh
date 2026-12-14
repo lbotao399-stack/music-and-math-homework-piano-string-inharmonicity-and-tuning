@@ -8,6 +8,7 @@ export MPLCONFIGDIR="$scratch/mpl"
 python -m unittest discover -s tests -v
 python scripts/tuning_graph.py --out "$scratch"
 python scripts/inharmonicity_study.py --out "$scratch"
+python -m scripts.peak_error_propagation > "$scratch/data/peak-error-propagation.json"
 python - "$scratch" <<'PY'
 import csv
 import json
@@ -40,7 +41,7 @@ def compare(old, new, label):
 
 for name in ("synthetic-tuning.csv","synthetic-tuning-edges.csv",
              "synthetic-inharmonicity-study.csv","synthetic-inharmonicity-summary.csv",
-             "synthetic-tuning-summary.json"):
+             "synthetic-tuning-summary.json","peak-error-propagation.json"):
     def read(path):
         with path.open(encoding="utf-8", newline="") as f:
             return json.load(f) if path.suffix==".json" else list(csv.reader(f))

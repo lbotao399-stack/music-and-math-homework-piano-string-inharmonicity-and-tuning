@@ -33,3 +33,8 @@
 ```sh
 python scripts/rigaud_baseline.py --output data/rigaud-baseline.json
 ```
+
+## Additional benchmarks
+
+- [Same-input entropy objective](HINRICHSEN_BASELINE.md): nine audited discrete local optima on a shared 88-key synthetic input.
+- [Published perceptual benchmarks](PERCEPTUAL_BENCHMARKS.md): measured tuning, sequential octave matching, and modeled dissonance are separate outcomes.

@@ -1,0 +1,1986 @@
+{
+  "iowa-crosscheck.csv": {
+    "results": {
+      "A1": {
+        "0.0": {
+          "status": "not_evaluable"
+        },
+        "0.25": {
+          "status": "not_evaluable"
+        },
+        "0.5": {
+          "status": "not_evaluable"
+        },
+        "1.0": {
+          "status": "not_evaluable"
+        }
+      },
+      "A2": {
+        "0.0": {
+          "B_bounds": [
+            3.892096660308699e-05,
+            0.00023078560475332693
+          ],
+          "advantage_cent2_bounds": [
+            -16.969053583612734,
+            22.700551055550296
+          ],
+          "partials": {
+            "2": {
+              "advantage_cent2_bounds": [
+                -29.293193850291203,
+                25.24484140035001
+              ],
+              "harmonic_width_cent": 3.2958504760936194,
+              "stiff_width_cent": 5.858968431482936
+            },
+            "4": {
+              "advantage_cent2_bounds": [
+                -12.193658620579026,
+                22.210514639607638
+              ],
+              "harmonic_width_cent": 3.2958504760936194,
+              "stiff_width_cent": 4.420367496339168
+            },
+            "6": {
+              "advantage_cent2_bounds": [
+                -9.701999652842497,
+                19.302811800734684
+              ],
+              "harmonic_width_cent": 3.2958504760954384,
+              "stiff_width_cent": 2.684816559911269
+            },
+            "8": {
+              "advantage_cent2_bounds": [
+                -16.687362210738204,
+                24.044036381508842
+              ],
+              "harmonic_width_cent": 3.2958504760936194,
+              "stiff_width_cent": 4.015446139745109
+            }
+          },
+          "status": "undecided",
+          "test": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "train": [
+            3,
+            7
+          ]
+        },
+        "0.25": {
+          "B_bounds": [
+            2.4453854801607265e-05,
+            0.00024542595748677266
+          ],
+          "advantage_cent2_bounds": [
+            -22.014502988320483,
+            27.720444818657846
+          ],
+          "partials": {
+            "2": {
+              "advantage_cent2_bounds": [
+                -35.70645379244417,
+                30.519265884820648
+              ],
+              "harmonic_width_cent": 3.7958504760936194,
+              "stiff_width_cent": 6.484726570221028
+            },
+            "4": {
+              "advantage_cent2_bounds": [
+                -16.212134948498438,
+                27.173317907261364
+              ],
+              "harmonic_width_cent": 3.7958504760936194,
+              "stiff_width_cent": 4.920367496337349
+            },
+            "6": {
+              "advantage_cent2_bounds": [
+                -13.269906477696205,
+                23.99168723087457
+              ],
+              "harmonic_width_cent": 3.7958504760954384,
+              "stiff_width_cent": 3.184816559911269
+            },
+            "8": {
+              "advantage_cent2_bounds": [
+                -22.869516734643113,
+                29.1975082516748
+              ],
+              "harmonic_width_cent": 3.7958504760936194,
+              "stiff_width_cent": 4.887701458788797
+            }
+          },
+          "status": "undecided",
+          "test": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "train": [
+            3,
+            7
+          ]
+        },
+        "0.5": {
+          "B_bounds": [
+            9.998859400380414e-06,
+            0.0002600786232286623
+          ],
+          "advantage_cent2_bounds": [
+            -27.678162795382377,
+            33.24033858175965
+          ],
+          "partials": {
+            "2": {
+              "advantage_cent2_bounds": [
+                -42.75457009562719,
+                36.293690369309566
+              ],
+              "harmonic_width_cent": 4.295850476093619,
+              "stiff_width_cent": 7.110485157745643
+            },
+            "4": {
+              "advantage_cent2_bounds": [
+                -20.730611276417854,
+                32.63612117491509
+              ],
+              "harmonic_width_cent": 4.295850476093619,
+              "stiff_width_cent": 5.420367496337349
+            },
+            "6": {
+              "advantage_cent2_bounds": [
+                -17.33781330254991,
+                29.180562660994674
+              ],
+              "harmonic_width_cent": 4.295850476093619,
+              "stiff_width_cent": 3.684816559911269
+            },
+            "8": {
+              "advantage_cent2_bounds": [
+                -29.889656506934557,
+                34.85098012181928
+              ],
+              "harmonic_width_cent": 4.295850476093619,
+              "stiff_width_cent": 5.759959035043721
+            }
+          },
+          "status": "undecided",
+          "test": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "train": [
+            3,
+            7
+          ]
+        },
+        "1.0": {
+          "status": "physical_fit_not_certified",
+          "test": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "train": [
+            3,
+            7
+          ]
+        }
+      },
+      "A3": {
+        "0.0": {
+          "B_bounds": [
+            0.00013615179775081128,
+            0.0003365659211557478
+          ],
+          "advantage_cent2_bounds": [
+            11.095098888061102,
+            133.26471200570316
+          ],
+          "partials": {
+            "8": {
+              "advantage_cent2_bounds": [
+                11.095098888061102,
+                133.26471200570316
+              ],
+              "harmonic_width_cent": 3.422665770704043,
+              "stiff_width_cent": 5.2971243191859685
+            }
+          },
+          "status": "stiff_certified",
+          "test": [
+            8
+          ],
+          "train": [
+            3,
+            7
+          ]
+        },
+        "0.25": {
+          "B_bounds": [
+            0.00012160318474790939,
+            0.0003512953000171614
+          ],
+          "advantage_cent2_bounds": [
+            1.6385152313535656,
+            145.07003151435913
+          ],
+          "partials": {
+            "8": {
+              "advantage_cent2_bounds": [
+                1.6385152313535656,
+                145.07003151435913
+              ],
+              "harmonic_width_cent": 3.922665770704043,
+              "stiff_width_cent": 6.167335790045399
+            }
+          },
+          "status": "stiff_certified",
+          "test": [
+            8
+          ],
+          "train": [
+            3,
+            7
+          ]
+        },
+        "0.5": {
+          "B_bounds": [
+            0.00010706677439021862,
+            0.0003660370866388804
+          ],
+          "advantage_cent2_bounds": [
+            -8.252499540866578,
+            157.36453364248212
+          ],
+          "partials": {
+            "8": {
+              "advantage_cent2_bounds": [
+                -8.252499540866578,
+                157.36453364248212
+              ],
+              "harmonic_width_cent": 4.422665770704043,
+              "stiff_width_cent": 7.037549571834461
+            }
+          },
+          "status": "undecided",
+          "test": [
+            8
+          ],
+          "train": [
+            3,
+            7
+          ]
+        },
+        "1.0": {
+          "B_bounds": [
+            7.803050993201427e-05,
+            0.0003955579360706476
+          ],
+          "advantage_cent2_bounds": [
+            -29.335443923384858,
+            183.4535378987281
+          ],
+          "partials": {
+            "8": {
+              "advantage_cent2_bounds": [
+                -29.335443923384858,
+                183.4535378987281
+              ],
+              "harmonic_width_cent": 5.422665770704043,
+              "stiff_width_cent": 8.777985246522803
+            }
+          },
+          "status": "undecided",
+          "test": [
+            8
+          ],
+          "train": [
+            3,
+            7
+          ]
+        }
+      },
+      "A4": {
+        "0.0": {
+          "B_bounds": [
+            0.0006315846620773082,
+            0.0009711448397801523
+          ],
+          "advantage_cent2_bounds": [
+            -5.283941262157448,
+            30.113480048580357
+          ],
+          "partials": {
+            "4": {
+              "advantage_cent2_bounds": [
+                -5.283941262157448,
+                30.113480048580357
+              ],
+              "harmonic_width_cent": 3.455125390755711,
+              "stiff_width_cent": 2.8046918591808208
+            }
+          },
+          "status": "undecided",
+          "test": [
+            4
+          ],
+          "train": [
+            1,
+            5
+          ]
+        },
+        "0.25": {
+          "B_bounds": [
+            0.0006071292541092047,
+            0.0009958284559320406
+          ],
+          "advantage_cent2_bounds": [
+            -8.60663081171652,
+            35.85759533774461
+          ],
+          "partials": {
+            "4": {
+              "advantage_cent2_bounds": [
+                -8.60663081171652,
+                35.85759533774461
+              ],
+              "harmonic_width_cent": 3.955125390755711,
+              "stiff_width_cent": 3.3046918591808208
+            }
+          },
+          "status": "undecided",
+          "test": [
+            4
+          ],
+          "train": [
+            1,
+            5
+          ]
+        },
+        "0.5": {
+          "B_bounds": [
+            0.0005826891623743,
+            0.001020527552483228
+          ],
+          "advantage_cent2_bounds": [
+            -12.429320361275593,
+            42.101710626932494
+          ],
+          "partials": {
+            "4": {
+              "advantage_cent2_bounds": [
+                -12.429320361275593,
+                42.101710626932494
+              ],
+              "harmonic_width_cent": 4.45512539075753,
+              "stiff_width_cent": 3.8046918591808208
+            }
+          },
+          "status": "undecided",
+          "test": [
+            4
+          ],
+          "train": [
+            1,
+            5
+          ]
+        },
+        "1.0": {
+          "B_bounds": [
+            0.000533854886368702,
+            0.0010699722285641537
+          ],
+          "advantage_cent2_bounds": [
+            -21.574699460393738,
+            56.08994120526562
+          ],
+          "partials": {
+            "4": {
+              "advantage_cent2_bounds": [
+                -21.574699460393738,
+                56.08994120526562
+              ],
+              "harmonic_width_cent": 5.45512539075753,
+              "stiff_width_cent": 4.80469185918264
+            }
+          },
+          "status": "undecided",
+          "test": [
+            4
+          ],
+          "train": [
+            1,
+            5
+          ]
+        }
+      },
+      "A5": {
+        "0.0": {
+          "status": "not_evaluable"
+        },
+        "0.25": {
+          "status": "not_evaluable"
+        },
+        "0.5": {
+          "status": "not_evaluable"
+        },
+        "1.0": {
+          "status": "not_evaluable"
+        }
+      },
+      "A6": {
+        "0.0": {
+          "status": "not_evaluable"
+        },
+        "0.25": {
+          "status": "not_evaluable"
+        },
+        "0.5": {
+          "status": "not_evaluable"
+        },
+        "1.0": {
+          "status": "not_evaluable"
+        }
+      },
+      "A7": {
+        "0.0": {
+          "status": "not_evaluable"
+        },
+        "0.25": {
+          "status": "not_evaluable"
+        },
+        "0.5": {
+          "status": "not_evaluable"
+        },
+        "1.0": {
+          "status": "not_evaluable"
+        }
+      }
+    },
+    "sha256": "1d643f7c4452c33060d48f4278ebd146e13b055a0a8a35d46136aa1b0a8f60cd"
+  },
+  "maps-crosscheck.csv": {
+    "results": {
+      "A2/F/1": {
+        "0.0": {
+          "B_bounds": [
+            0.0002584404092844508,
+            0.0003618813963640093
+          ],
+          "advantage_cent2_bounds": [
+            -14.140382719513722,
+            53.077152883051724
+          ],
+          "partials": {
+            "4": {
+              "advantage_cent2_bounds": [
+                -82.19060902617846,
+                0.8599884216469889
+              ],
+              "harmonic_width_cent": 2.116144032961529,
+              "stiff_width_cent": 2.741409181482595
+            },
+            "6": {
+              "advantage_cent2_bounds": [
+                6.832401098217597,
+                37.21720019137415
+              ],
+              "harmonic_width_cent": 2.116144032963348,
+              "stiff_width_cent": 1.328876235149437
+            },
+            "8": {
+              "advantage_cent2_bounds": [
+                32.9370597694197,
+                121.15427003613402
+              ],
+              "harmonic_width_cent": 2.116144032961529,
+              "stiff_width_cent": 1.717241726051725
+            }
+          },
+          "status": "undecided",
+          "test": [
+            4,
+            6,
+            8
+          ],
+          "train": [
+            1,
+            7
+          ]
+        },
+        "0.25": {
+          "B_bounds": [
+            0.000246254731802635,
+            0.00037413670853951705
+          ],
+          "advantage_cent2_bounds": [
+            -22.71804213371011,
+            61.85769866788949
+          ],
+          "partials": {
+            "4": {
+              "advantage_cent2_bounds": [
+                -93.39525443179653,
+                9.37541265123727
+              ],
+              "harmonic_width_cent": 2.616144032961529,
+              "stiff_width_cent": 3.241409181482595
+            },
+            "6": {
+              "advantage_cent2_bounds": [
+                3.683682112148526,
+                43.78640327559428
+              ],
+              "harmonic_width_cent": 2.616144032963348,
+              "stiff_width_cent": 1.828876235149437
+            },
+            "8": {
+              "advantage_cent2_bounds": [
+                21.557445918517676,
+                132.4112800768369
+              ],
+              "harmonic_width_cent": 2.616144032961529,
+              "stiff_width_cent": 2.5237579552940588
+            }
+          },
+          "status": "undecided",
+          "test": [
+            4,
+            6,
+            8
+          ],
+          "train": [
+            1,
+            7
+          ]
+        },
+        "0.5": {
+          "B_bounds": [
+            0.00023407638765566823,
+            0.0003863994022464816
+          ],
+          "advantage_cent2_bounds": [
+            -31.412690753382616,
+            71.13824445271966
+          ],
+          "partials": {
+            "4": {
+              "advantage_cent2_bounds": [
+                -105.09989983741335,
+                18.390836880831387
+              ],
+              "harmonic_width_cent": 3.11614403295971,
+              "stiff_width_cent": 3.741409181482595
+            },
+            "6": {
+              "advantage_cent2_bounds": [
+                1.0349631260890053,
+                50.85560635978779
+              ],
+              "harmonic_width_cent": 3.11614403295971,
+              "stiff_width_cent": 2.328876235149437
+            },
+            "8": {
+              "advantage_cent2_bounds": [
+                9.826864451176483,
+                144.16829011753978
+              ],
+              "harmonic_width_cent": 3.11614403295971,
+              "stiff_width_cent": 3.3302753122279682
+            }
+          },
+          "status": "undecided",
+          "test": [
+            4,
+            6,
+            8
+          ],
+          "train": [
+            1,
+            7
+          ]
+        },
+        "1.0": {
+          "B_bounds": [
+            0.00020974168101738387,
+            0.00041094695275157173
+          ],
+          "advantage_cent2_bounds": [
+            -50.59861364119803,
+            91.19933602242105
+          ],
+          "partials": {
+            "4": {
+              "advantage_cent2_bounds": [
+                -130.00919064872264,
+                37.921685340015586
+              ],
+              "harmonic_width_cent": 4.116144032961529,
+              "stiff_width_cent": 4.741409181484414
+            },
+            "6": {
+              "advantage_cent2_bounds": [
+                -7.10124635226164,
+                66.49401252825469
+              ],
+              "harmonic_width_cent": 4.116144032963348,
+              "stiff_width_cent": 3.328876235149437
+            },
+            "8": {
+              "advantage_cent2_bounds": [
+                -14.685403922609794,
+                169.18231019899287
+              ],
+              "harmonic_width_cent": 4.116144032961529,
+              "stiff_width_cent": 4.943314271287818
+            }
+          },
+          "status": "undecided",
+          "test": [
+            4,
+            6,
+            8
+          ],
+          "train": [
+            1,
+            7
+          ]
+        }
+      },
+      "A2/M/1": {
+        "0.0": {
+          "status": "not_evaluable"
+        },
+        "0.25": {
+          "status": "not_evaluable"
+        },
+        "0.5": {
+          "status": "not_evaluable"
+        },
+        "1.0": {
+          "status": "not_evaluable"
+        }
+      },
+      "A2/P/0": {
+        "0.0": {
+          "status": "not_evaluable"
+        },
+        "0.25": {
+          "status": "not_evaluable"
+        },
+        "0.5": {
+          "status": "not_evaluable"
+        },
+        "1.0": {
+          "status": "not_evaluable"
+        }
+      },
+      "A3/F/0": {
+        "0.0": {
+          "B_bounds": [
+            0.000158364219872556,
+            0.00021156094752320973
+          ],
+          "advantage_cent2_bounds": [
+            11.083079652704694,
+            23.400578614556736
+          ],
+          "partials": {
+            "2": {
+              "advantage_cent2_bounds": [
+                9.798489379271066,
+                24.82672799459761
+              ],
+              "harmonic_width_cent": 1.0950237056422338,
+              "stiff_width_cent": 1.4403980975112063
+            },
+            "4": {
+              "advantage_cent2_bounds": [
+                0.6428273961247502,
+                6.58689374539393
+              ],
+              "harmonic_width_cent": 1.0950237056422338,
+              "stiff_width_cent": 1.2417143874372414
+            },
+            "6": {
+              "advantage_cent2_bounds": [
+                -0.17273664732308414,
+                5.372207610195999
+              ],
+              "harmonic_width_cent": 1.0950237056422338,
+              "stiff_width_cent": 0.9125216784650547
+            },
+            "8": {
+              "advantage_cent2_bounds": [
+                34.06373848274604,
+                56.816485108039394
+              ],
+              "harmonic_width_cent": 1.0950237056422338,
+              "stiff_width_cent": 1.3763499008437066
+            }
+          },
+          "status": "stiff_certified",
+          "test": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "train": [
+            1,
+            7
+          ]
+        },
+        "0.25": {
+          "B_bounds": [
+            0.00014623876301167165,
+            0.0002237257341909796
+          ],
+          "advantage_cent2_bounds": [
+            8.031157233158432,
+            28.008217060537696
+          ],
+          "partials": {
+            "2": {
+              "advantage_cent2_bounds": [
+                6.651035415347158,
+                30.074247892489446
+              ],
+              "harmonic_width_cent": 1.5950237056422338,
+              "stiff_width_cent": 1.9403980975112063
+            },
+            "4": {
+              "advantage_cent2_bounds": [
+                -0.7688880296473597,
+                9.40338819217083
+              ],
+              "harmonic_width_cent": 1.5950237056422338,
+              "stiff_width_cent": 1.7417143874354224
+            },
+            "6": {
+              "advantage_cent2_bounds": [
+                -1.841082525958063,
+                7.940009933560957
+              ],
+              "harmonic_width_cent": 1.5950237056422338,
+              "stiff_width_cent": 1.4125216784650547
+            },
+            "8": {
+              "advantage_cent2_bounds": [
+                28.083564072891992,
+                64.61522222392955
+              ],
+              "harmonic_width_cent": 1.5950237056422338,
+              "stiff_width_cent": 2.1852521875844104
+            }
+          },
+          "status": "stiff_certified",
+          "test": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "train": [
+            1,
+            7
+          ]
+        },
+        "0.5": {
+          "B_bounds": [
+            0.00013412060181556372,
+            0.0002358978457064022
+          ],
+          "advantage_cent2_bounds": [
+            4.708725704155194,
+            33.113261083463236
+          ],
+          "partials": {
+            "2": {
+              "advantage_cent2_bounds": [
+                4.003581451428053,
+                35.82176779038127
+              ],
+              "harmonic_width_cent": 2.095023705642234,
+              "stiff_width_cent": 2.4403980975093873
+            },
+            "4": {
+              "advantage_cent2_bounds": [
+                -2.7318136473151737,
+                12.719882638957067
+              ],
+              "harmonic_width_cent": 2.095023705642234,
+              "stiff_width_cent": 2.2417143874336034
+            },
+            "6": {
+              "advantage_cent2_bounds": [
+                -3.556776378714134,
+                11.007812256925915
+              ],
+              "harmonic_width_cent": 2.095023705642234,
+              "stiff_width_cent": 1.9125216784650547
+            },
+            "8": {
+              "advantage_cent2_bounds": [
+                21.119911391222033,
+                72.90358164758868
+              ],
+              "harmonic_width_cent": 2.095023705642234,
+              "stiff_width_cent": 2.9941551705378515
+            }
+          },
+          "status": "stiff_certified",
+          "test": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "train": [
+            1,
+            7
+          ]
+        },
+        "1.0": {
+          "B_bounds": [
+            0.00010990614816974907,
+            0.00026026406162485335
+          ],
+          "advantage_cent2_bounds": [
+            -3.246201330520686,
+            44.823349129299274
+          ],
+          "partials": {
+            "2": {
+              "advantage_cent2_bounds": [
+                -2.5403137569991996,
+                48.81680758613949
+              ],
+              "harmonic_width_cent": 3.095023705640415,
+              "stiff_width_cent": 3.4403980975112063
+            },
+            "4": {
+              "advantage_cent2_bounds": [
+                -8.1576648826696,
+                20.85287153252954
+              ],
+              "harmonic_width_cent": 3.095023705640415,
+              "stiff_width_cent": 3.2417143874336034
+            },
+            "6": {
+              "advantage_cent2_bounds": [
+                -8.32865992873735,
+                18.643416903655833
+              ],
+              "harmonic_width_cent": 3.095023705640415,
+              "stiff_width_cent": 2.9125216784668737
+            },
+            "8": {
+              "advantage_cent2_bounds": [
+                6.041833246323405,
+                90.98030049487224
+              ],
+              "harmonic_width_cent": 3.095023705640415,
+              "stiff_width_cent": 4.61196409805234
+            }
+          },
+          "status": "undecided",
+          "test": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "train": [
+            1,
+            7
+          ]
+        }
+      },
+      "A3/M/0": {
+        "0.0": {
+          "B_bounds": [
+            0.00017032911902534832,
+            0.00021933829986503815
+          ],
+          "advantage_cent2_bounds": [
+            13.653810454785798,
+            29.996033331394997
+          ],
+          "partials": {
+            "2": {
+              "advantage_cent2_bounds": [
+                10.128641436077947,
+                21.18047814713145
+              ],
+              "harmonic_width_cent": 1.0083321113997954,
+              "stiff_width_cent": 1.4046613535138022
+            },
+            "4": {
+              "advantage_cent2_bounds": [
+                0.7926073771642986,
+                5.57625108438195
+              ],
+              "harmonic_width_cent": 1.0083321113997954,
+              "stiff_width_cent": 1.17658370272693
+            },
+            "6": {
+              "advantage_cent2_bounds": [
+                0.9454100961739753,
+                6.062113939666626
+              ],
+              "harmonic_width_cent": 1.0083321113997954,
+              "stiff_width_cent": 0.7988075928515173
+            },
+            "8": {
+              "advantage_cent2_bounds": [
+                42.74858290972697,
+                87.16529015439997
+              ],
+              "harmonic_width_cent": 1.0083321113997954,
+              "stiff_width_cent": 1.1773850750541897
+            }
+          },
+          "status": "stiff_certified",
+          "test": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "train": [
+            1,
+            7
+          ]
+        },
+        "0.25": {
+          "B_bounds": [
+            0.0001581964629345041,
+            0.00023150776953117532
+          ],
+          "advantage_cent2_bounds": [
+            10.448760583914588,
+            35.12562985354264
+          ],
+          "partials": {
+            "2": {
+              "advantage_cent2_bounds": [
+                7.033780415707502,
+                26.032703494409812
+              ],
+              "harmonic_width_cent": 1.5083321113997954,
+              "stiff_width_cent": 1.9046613535119832
+            },
+            "4": {
+              "advantage_cent2_bounds": [
+                -0.38504925806914975,
+                8.187659791982732
+              ],
+              "harmonic_width_cent": 1.5083321113997954,
+              "stiff_width_cent": 1.67658370272693
+            },
+            "6": {
+              "advantage_cent2_bounds": [
+                -0.8032883707982253,
+                8.77424999189173
+              ],
+              "harmonic_width_cent": 1.5083321113997954,
+              "stiff_width_cent": 1.2988075928515173
+            },
+            "8": {
+              "advantage_cent2_bounds": [
+                35.94959954881823,
+                97.50790613588629
+              ],
+              "harmonic_width_cent": 1.5083321113997954,
+              "stiff_width_cent": 1.9860975123265234
+            }
+          },
+          "status": "stiff_certified",
+          "test": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "train": [
+            1,
+            7
+          ]
+        },
+        "0.5": {
+          "B_bounds": [
+            0.0001460711070110726,
+            0.00024368456697651606
+          ],
+          "advantage_cent2_bounds": [
+            7.171424903725997,
+            40.74326574481592
+          ],
+          "partials": {
+            "2": {
+              "advantage_cent2_bounds": [
+                3.606748098008074,
+                31.384928841688176
+              ],
+              "harmonic_width_cent": 2.0083321113997954,
+              "stiff_width_cent": 2.404661353513802
+            },
+            "4": {
+              "advantage_cent2_bounds": [
+                -1.9714883566135104,
+                11.299068499592103
+              ],
+              "harmonic_width_cent": 2.0083321113997954,
+              "stiff_width_cent": 2.17658370272693
+            },
+            "6": {
+              "advantage_cent2_bounds": [
+                -2.551986837764064,
+                11.986386044116836
+              ],
+              "harmonic_width_cent": 2.0083321113997954,
+              "stiff_width_cent": 1.7988075928515173
+            },
+            "8": {
+              "advantage_cent2_bounds": [
+                29.602426711273488,
+                108.30267959386659
+              ],
+              "harmonic_width_cent": 2.0083321113997954,
+              "stiff_width_cent": 2.7948106073145027
+            }
+          },
+          "status": "stiff_certified",
+          "test": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "train": [
+            1,
+            7
+          ]
+        },
+        "1.0": {
+          "B_bounds": [
+            0.000121842277406441,
+            0.0002680601635573402
+          ],
+          "advantage_cent2_bounds": [
+            -0.6201722517557631,
+            53.44276336976733
+          ],
+          "partials": {
+            "2": {
+              "advantage_cent2_bounds": [
+                -3.833701197033891,
+                43.589379536244905
+              ],
+              "harmonic_width_cent": 3.0083321113997954,
+              "stiff_width_cent": 3.404661353515621
+            },
+            "4": {
+              "advantage_cent2_bounds": [
+                -6.831734759238395,
+                19.021885914810845
+              ],
+              "harmonic_width_cent": 3.0083321113997954,
+              "stiff_width_cent": 3.176583702728749
+            },
+            "6": {
+              "advantage_cent2_bounds": [
+                -6.780977545461106,
+                19.910658148550812
+              ],
+              "harmonic_width_cent": 3.0083321113997954,
+              "stiff_width_cent": 2.7988075928496983
+            },
+            "8": {
+              "advantage_cent2_bounds": [
+                14.96572449471034,
+                131.24912987946274
+              ],
+              "harmonic_width_cent": 3.0083321113997954,
+              "stiff_width_cent": 4.412239642555505
+            }
+          },
+          "status": "undecided",
+          "test": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "train": [
+            1,
+            7
+          ]
+        }
+      },
+      "A3/P/1": {
+        "0.0": {
+          "B_bounds": [
+            0.00011217022343787295,
+            0.0002693306474111905
+          ],
+          "advantage_cent2_bounds": [
+            -8.106319515920278,
+            44.17561415116841
+          ],
+          "partials": {
+            "2": {
+              "advantage_cent2_bounds": [
+                -40.67679959748794,
+                49.44553561467611
+              ],
+              "harmonic_width_cent": 3.234142426726976,
+              "stiff_width_cent": 5.229443689237087
+            },
+            "4": {
+              "advantage_cent2_bounds": [
+                -9.495267902834403,
+                18.5722387634422
+              ],
+              "harmonic_width_cent": 3.234142426726976,
+              "stiff_width_cent": 4.081371579741244
+            },
+            "6": {
+              "advantage_cent2_bounds": [
+                -3.1493431806214245,
+                8.384300369751456
+              ],
+              "harmonic_width_cent": 3.234142426726976,
+              "stiff_width_cent": 2.179510067066076
+            },
+            "8": {
+              "advantage_cent2_bounds": [
+                20.89613261726265,
+                100.30038185680388
+              ],
+              "harmonic_width_cent": 3.234142426726976,
+              "stiff_width_cent": 2.948372328613914
+            }
+          },
+          "status": "undecided",
+          "test": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "train": [
+            1,
+            7
+          ]
+        },
+        "0.25": {
+          "B_bounds": [
+            0.00010007255972940513,
+            0.00028153022081033323
+          ],
+          "advantage_cent2_bounds": [
+            -12.791356252578861,
+            50.52888738259291
+          ],
+          "partials": {
+            "2": {
+              "advantage_cent2_bounds": [
+                -47.30463618974146,
+                56.72728757380238
+              ],
+              "harmonic_width_cent": 3.734142426726976,
+              "stiff_width_cent": 5.729443689237087
+            },
+            "4": {
+              "advantage_cent2_bounds": [
+                -13.008973424730957,
+                23.13179080088672
+              ],
+              "harmonic_width_cent": 3.734142426726976,
+              "stiff_width_cent": 4.581371579739425
+            },
+            "6": {
+              "advantage_cent2_bounds": [
+                -5.173982068007088,
+                11.529866008750416
+              ],
+              "harmonic_width_cent": 3.734142426726976,
+              "stiff_width_cent": 2.679510067064257
+            },
+            "8": {
+              "advantage_cent2_bounds": [
+                14.322166672164059,
+                110.72660514693214
+              ],
+              "harmonic_width_cent": 3.734142426726976,
+              "stiff_width_cent": 3.757170466653406
+            }
+          },
+          "status": "undecided",
+          "test": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "train": [
+            1,
+            7
+          ]
+        },
+        "0.5": {
+          "B_bounds": [
+            8.798217430483329e-05,
+            0.00029373714083560476
+          ],
+          "advantage_cent2_bounds": [
+            -18.011105010861097,
+            57.370352129157574
+          ],
+          "partials": {
+            "2": {
+              "advantage_cent2_bounds": [
+                -54.432472781994974,
+                64.50903953289942
+              ],
+              "harmonic_width_cent": 4.234142426725157,
+              "stiff_width_cent": 6.229443689237087
+            },
+            "4": {
+              "advantage_cent2_bounds": [
+                -17.0226789466236,
+                28.191342838331238
+              ],
+              "harmonic_width_cent": 4.234142426725157,
+              "stiff_width_cent": 5.081371579739425
+            },
+            "6": {
+              "advantage_cent2_bounds": [
+                -7.698620955392751,
+                15.175431647735202
+              ],
+              "harmonic_width_cent": 4.234142426725157,
+              "stiff_width_cent": 3.179510067064257
+            },
+            "8": {
+              "advantage_cent2_bounds": [
+                7.109352640566938,
+                121.60559449766444
+              ],
+              "harmonic_width_cent": 4.234142426725157,
+              "stiff_width_cent": 4.5659702336997725
+            }
+          },
+          "status": "undecided",
+          "test": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "train": [
+            1,
+            7
+          ]
+        },
+        "1.0": {
+          "B_bounds": [
+            6.382322010600158e-05,
+            0.0003181730391675972
+          ],
+          "advantage_cent2_bounds": [
+            -29.84043520572088,
+            72.51890919125309
+          ],
+          "partials": {
+            "2": {
+              "advantage_cent2_bounds": [
+                -70.188145966502,
+                81.57254345118118
+              ],
+              "harmonic_width_cent": 5.234142426725157,
+              "stiff_width_cent": 7.229443689237087
+            },
+            "4": {
+              "advantage_cent2_bounds": [
+                -26.55008999038232,
+                39.810446913197325
+              ],
+              "harmonic_width_cent": 5.234142426725157,
+              "stiff_width_cent": 6.081371579737606
+            },
+            "6": {
+              "advantage_cent2_bounds": [
+                -14.247898730164076,
+                23.966562925729484
+              ],
+              "harmonic_width_cent": 5.234142426725157,
+              "stiff_width_cent": 4.179510067064257
+            },
+            "8": {
+              "advantage_cent2_bounds": [
+                -8.375606135835117,
+                144.72608347490436
+              ],
+              "harmonic_width_cent": 5.234142426725157,
+              "stiff_width_cent": 6.183575527349603
+            }
+          },
+          "status": "undecided",
+          "test": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "train": [
+            1,
+            7
+          ]
+        }
+      },
+      "A4/F/1": {
+        "0.0": {
+          "B_bounds": [
+            0.00045497803647186126,
+            0.0006702239593707913
+          ],
+          "advantage_cent2_bounds": [
+            74.57456753635381,
+            202.97317606845922
+          ],
+          "partials": {
+            "2": {
+              "advantage_cent2_bounds": [
+                97.03163084188908,
+                227.94643744903752
+              ],
+              "harmonic_width_cent": 3.608208139807175,
+              "stiff_width_cent": 6.7181263642251
+            },
+            "4": {
+              "advantage_cent2_bounds": [
+                -23.30344286083879,
+                77.24232851635806
+              ],
+              "harmonic_width_cent": 3.608208139807175,
+              "stiff_width_cent": 5.0144519654568285
+            },
+            "6": {
+              "advantage_cent2_bounds": [
+                -5.693921194259763,
+                24.882225128826686
+              ],
+              "harmonic_width_cent": 3.608208139807175,
+              "stiff_width_cent": 2.8222927046172117
+            },
+            "8": {
+              "advantage_cent2_bounds": [
+                230.2640033586247,
+                481.82171317961456
+              ],
+              "harmonic_width_cent": 3.608208139807175,
+              "stiff_width_cent": 4.04851154987773
+            }
+          },
+          "status": "stiff_certified",
+          "test": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "train": [
+            3,
+            7
+          ]
+        },
+        "0.25": {
+          "B_bounds": [
+            0.0004401613320230926,
+            0.0006852350842098834
+          ],
+          "advantage_cent2_bounds": [
+            65.38641321540065,
+            216.07233752123346
+          ],
+          "partials": {
+            "2": {
+              "advantage_cent2_bounds": [
+                86.29706511077572,
+                243.29433258210284
+              ],
+              "harmonic_width_cent": 4.108208139808994,
+              "stiff_width_cent": 7.34628385904216
+            },
+            "4": {
+              "advantage_cent2_bounds": [
+                -30.20141645330873,
+                86.28109000572343
+              ],
+              "harmonic_width_cent": 4.108208139808994,
+              "stiff_width_cent": 5.5144519654568285
+            },
+            "6": {
+              "advantage_cent2_bounds": [
+                -8.7004118547946,
+                30.12043373801964
+              ],
+              "harmonic_width_cent": 4.108208139808994,
+              "stiff_width_cent": 3.3222927046172117
+            },
+            "8": {
+              "advantage_cent2_bounds": [
+                214.1504160589302,
+                504.59349375908795
+              ],
+              "harmonic_width_cent": 4.108208139808994,
+              "stiff_width_cent": 4.91232601968477
+            }
+          },
+          "status": "stiff_certified",
+          "test": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "train": [
+            3,
+            7
+          ]
+        },
+        "0.5": {
+          "B_bounds": [
+            0.000425357115147071,
+            0.0007002589180469584
+          ],
+          "advantage_cent2_bounds": [
+            55.62861495162001,
+            229.65507175838377
+          ],
+          "partials": {
+            "2": {
+              "advantage_cent2_bounds": [
+                73.04862218920566,
+                259.1422277151682
+              ],
+              "harmonic_width_cent": 4.608208139807175,
+              "stiff_width_cent": 7.974441851802112
+            },
+            "4": {
+              "advantage_cent2_bounds": [
+                -37.09939004578819,
+                95.81985149505684
+              ],
+              "harmonic_width_cent": 4.608208139807175,
+              "stiff_width_cent": 6.0144519654568285
+            },
+            "6": {
+              "advantage_cent2_bounds": [
+                -11.903765802057459,
+                35.85864234719081
+              ],
+              "harmonic_width_cent": 4.608208139807175,
+              "stiff_width_cent": 3.8222927046190307
+            },
+            "8": {
+              "advantage_cent2_bounds": [
+                198.46899346512,
+                527.7995654761191
+              ],
+              "harmonic_width_cent": 4.608208139807175,
+              "stiff_width_cent": 5.776142839398744
+            }
+          },
+          "status": "stiff_certified",
+          "test": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "train": [
+            3,
+            7
+          ]
+        },
+        "1.0": {
+          "B_bounds": [
+            0.00039578609087702343,
+            0.0007303447672827697
+          ],
+          "advantage_cent2_bounds": [
+            33.79879260339361,
+            258.27141284312313
+          ],
+          "partials": {
+            "2": {
+              "advantage_cent2_bounds": [
+                44.32038577454511,
+                292.33801798129883
+              ],
+              "harmonic_width_cent": 5.608208139805356,
+              "stiff_width_cent": 9.23075957356923
+            },
+            "4": {
+              "advantage_cent2_bounds": [
+                -50.9530162453372,
+                116.39737447372366
+              ],
+              "harmonic_width_cent": 5.608208139805356,
+              "stiff_width_cent": 7.0144519654568285
+            },
+            "6": {
+              "advantage_cent2_bounds": [
+                -19.804132691434166,
+                48.83505956554765
+              ],
+              "harmonic_width_cent": 5.608208139805356,
+              "stiff_width_cent": 4.822292704619031
+            },
+            "8": {
+              "advantage_cent2_bounds": [
+                161.6319335758007,
+                575.5151993519223
+              ],
+              "harmonic_width_cent": 5.608208139805356,
+              "stiff_width_cent": 7.503784672639085
+            }
+          },
+          "status": "stiff_certified",
+          "test": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "train": [
+            3,
+            7
+          ]
+        }
+      },
+      "A4/M/1": {
+        "0.0": {
+          "B_bounds": [
+            0.0004645331867749864,
+            0.0006721816496961936
+          ],
+          "advantage_cent2_bounds": [
+            95.4114056647588,
+            203.45158561042354
+          ],
+          "partials": {
+            "2": {
+              "advantage_cent2_bounds": [
+                103.54815094866048,
+                232.3051958905383
+              ],
+              "harmonic_width_cent": 3.4797132814946963,
+              "stiff_width_cent": 6.641071978188847
+            },
+            "4": {
+              "advantage_cent2_bounds": [
+                -18.320872096244525,
+                74.98878838803716
+              ],
+              "harmonic_width_cent": 3.4797132814946963,
+              "stiff_width_cent": 4.939964383203915
+            },
+            "6": {
+              "advantage_cent2_bounds": [
+                -5.5125891856922955,
+                25.606159094298242
+              ],
+              "harmonic_width_cent": 3.4797132814946963,
+              "stiff_width_cent": 2.66331028881541
+            },
+            "8": {
+              "advantage_cent2_bounds": [
+                301.93093299231157,
+                480.9061990688204
+              ],
+              "harmonic_width_cent": 3.4797132814946963,
+              "stiff_width_cent": 3.741597475784147
+            }
+          },
+          "status": "stiff_certified",
+          "test": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "train": [
+            3,
+            7
+          ]
+        },
+        "0.25": {
+          "B_bounds": [
+            0.0004497084277294135,
+            0.000687194431828573
+          ],
+          "advantage_cent2_bounds": [
+            85.23760339412033,
+            216.57056945930032
+          ],
+          "partials": {
+            "2": {
+              "advantage_cent2_bounds": [
+                92.44948304854759,
+                247.79675735551092
+              ],
+              "harmonic_width_cent": 3.9797132814946963,
+              "stiff_width_cent": 7.2692617171378515
+            },
+            "4": {
+              "advantage_cent2_bounds": [
+                -25.308152154222366,
+                83.89839509897024
+              ],
+              "harmonic_width_cent": 3.9797132814946963,
+              "stiff_width_cent": 5.439964383205734
+            },
+            "6": {
+              "advantage_cent2_bounds": [
+                -8.53872692938322,
+                30.916411962910466
+              ],
+              "harmonic_width_cent": 3.9797132814946963,
+              "stiff_width_cent": 3.16331028881541
+            },
+            "8": {
+              "advantage_cent2_bounds": [
+                282.3478096115393,
+                503.6707134198096
+              ],
+              "harmonic_width_cent": 3.9797132814946963,
+              "stiff_width_cent": 4.605300363476999
+            }
+          },
+          "status": "stiff_certified",
+          "test": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "train": [
+            3,
+            7
+          ]
+        },
+        "0.5": {
+          "B_bounds": [
+            0.0004348961648461655,
+            0.0007022199247370304
+          ],
+          "advantage_cent2_bounds": [
+            75.15170883499776,
+            230.17312721599183
+          ],
+          "partials": {
+            "2": {
+              "advantage_cent2_bounds": [
+                81.42907806070657,
+                263.7883188204245
+              ],
+              "harmonic_width_cent": 4.479713281492877,
+              "stiff_width_cent": 7.897451938617451
+            },
+            "4": {
+              "advantage_cent2_bounds": [
+                -32.29543221222563,
+                93.30800180986817
+              ],
+              "harmonic_width_cent": 4.479713281492877,
+              "stiff_width_cent": 5.939964383205734
+            },
+            "6": {
+              "advantage_cent2_bounds": [
+                -11.723077944543242,
+                36.72666483152269
+              ],
+              "harmonic_width_cent": 4.479713281492877,
+              "stiff_width_cent": 3.66331028881541
+            },
+            "8": {
+              "advantage_cent2_bounds": [
+                263.19626743605335,
+                526.869523402152
+              ],
+              "harmonic_width_cent": 4.479713281492877,
+              "stiff_width_cent": 5.469005526403635
+            }
+          },
+          "status": "stiff_certified",
+          "test": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "train": [
+            3,
+            7
+          ]
+        },
+        "1.0": {
+          "B_bounds": [
+            0.00040530907428323795,
+            0.0007323090974597148
+          ],
+          "advantage_cent2_bounds": [
+            53.20106351784745,
+            258.8291186832307
+          ],
+          "partials": {
+            "2": {
+              "advantage_cent2_bounds": [
+                52.45783468672468,
+                297.2714417504915
+              ],
+              "harmonic_width_cent": 5.479713281494696,
+              "stiff_width_cent": 9.15383407166155
+            },
+            "4": {
+              "advantage_cent2_bounds": [
+                -46.269992328206065,
+                113.62721523173069
+              ],
+              "harmonic_width_cent": 5.479713281494696,
+              "stiff_width_cent": 6.939964383207553
+            },
+            "6": {
+              "advantage_cent2_bounds": [
+                -19.570874070187855,
+                49.84717056874714
+              ],
+              "harmonic_width_cent": 5.479713281494696,
+              "stiff_width_cent": 4.663310288817229
+            },
+            "8": {
+              "advantage_cent2_bounds": [
+                226.18728578305905,
+                574.5706471819535
+              ],
+              "harmonic_width_cent": 5.479713281494696,
+              "stiff_width_cent": 7.196423821440476
+            }
+          },
+          "status": "stiff_certified",
+          "test": [
+            2,
+            4,
+            6,
+            8
+          ],
+          "train": [
+            3,
+            7
+          ]
+        }
+      },
+      "A4/P/1": {
+        "0.0": {
+          "B_bounds": [
+            0.00033824846908152095,
+            0.0006103042032056349
+          ],
+          "advantage_cent2_bounds": [
+            17.589708416149925,
+            69.27160740667155
+          ],
+          "partials": {
+            "2": {
+              "advantage_cent2_bounds": [
+                19.502053552941476,
+                86.22467973443254
+              ],
+              "harmonic_width_cent": 1.853989061091852,
+              "stiff_width_cent": 3.8372056639873335
+            },
+            "4": {
+              "advantage_cent2_bounds": [
+                -17.099789298442673,
+                11.001707730639485
+              ],
+              "harmonic_width_cent": 1.853989061091852,
+              "stiff_width_cent": 1.9525975487067626
+            },
+            "6": {
+              "advantage_cent2_bounds": [
+                50.36686099395097,
+                110.58843475494261
+              ],
+              "harmonic_width_cent": 1.853989061091852,
+              "stiff_width_cent": 3.558196172993121
+            }
+          },
+          "status": "stiff_certified",
+          "test": [
+            2,
+            4,
+            6
+          ],
+          "train": [
+            3,
+            5
+          ]
+        },
+        "0.25": {
+          "B_bounds": [
+            0.00030175344079069765,
+            0.0006471805748322441
+          ],
+          "advantage_cent2_bounds": [
+            10.894499057661655,
+            77.74382423746592
+          ],
+          "partials": {
+            "2": {
+              "advantage_cent2_bounds": [
+                13.666743187204279,
+                96.20043286382294
+              ],
+              "harmonic_width_cent": 2.353989061091852,
+              "stiff_width_cent": 4.652812182663183
+            },
+            "4": {
+              "advantage_cent2_bounds": [
+                -22.212498729197957,
+                15.664242024745237
+              ],
+              "harmonic_width_cent": 2.353989061091852,
+              "stiff_width_cent": 2.4525975487104006
+            },
+            "6": {
+              "advantage_cent2_bounds": [
+                41.22925271497864,
+                121.36679782382957
+              ],
+              "harmonic_width_cent": 2.353989061091852,
+              "stiff_width_cent": 4.737053774519154
+            }
+          },
+          "status": "stiff_certified",
+          "test": [
+            2,
+            4,
+            6
+          ],
+          "train": [
+            3,
+            5
+          ]
+        },
+        "0.5": {
+          "B_bounds": [
+            0.0002653033594628419,
+            0.000684102626279035
+          ],
+          "advantage_cent2_bounds": [
+            4.271556274688693,
+            86.69550482213475
+          ],
+          "partials": {
+            "2": {
+              "advantage_cent2_bounds": [
+                8.282676860323331,
+                106.62628031156046
+              ],
+              "harmonic_width_cent": 2.853989061091852,
+              "stiff_width_cent": 5.468419765245926
+            },
+            "4": {
+              "advantage_cent2_bounds": [
+                -27.825208159935556,
+                20.826776318840402
+              ],
+              "harmonic_width_cent": 2.853989061091852,
+              "stiff_width_cent": 2.9525975487104006
+            },
+            "6": {
+              "advantage_cent2_bounds": [
+                32.357200123678304,
+                132.6334578360034
+              ],
+              "harmonic_width_cent": 2.853989061091852,
+              "stiff_width_cent": 5.915915596942796
+            }
+          },
+          "status": "stiff_certified",
+          "test": [
+            2,
+            4,
+            6
+          ],
+          "train": [
+            3,
+            5
+          ]
+        },
+        "1.0": {
+          "B_bounds": [
+            0.0001925377302149416,
+            0.0007580840838493132
+          ],
+          "advantage_cent2_bounds": [
+            -10.87302740036001,
+            106.04880779507876
+          ],
+          "partials": {
+            "2": {
+              "advantage_cent2_bounds": [
+                -3.681061744715988,
+                128.82780061772735
+              ],
+              "harmonic_width_cent": 3.853989061093671,
+              "stiff_width_cent": 7.099639026077057
+            },
+            "4": {
+              "advantage_cent2_bounds": [
+                -40.5506270214264,
+                32.65184490706681
+              ],
+              "harmonic_width_cent": 3.853989061093671,
+              "stiff_width_cent": 3.9525975487104006
+            },
+            "6": {
+              "advantage_cent2_bounds": [
+                11.61260656506236,
+                156.6667778604421
+              ],
+              "harmonic_width_cent": 3.853989061093671,
+              "stiff_width_cent": 8.273655490836973
+            }
+          },
+          "status": "undecided",
+          "test": [
+            2,
+            4,
+            6
+          ],
+          "train": [
+            3,
+            5
+          ]
+        }
+      }
+    },
+    "sha256": "44247b53afefb1b2b64282a0b73a6e154ded66df7ad0680c50b909a6159ccb30"
+  }
+}

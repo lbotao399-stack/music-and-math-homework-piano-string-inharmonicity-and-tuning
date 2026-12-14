@@ -71,3 +71,14 @@
 ## 2026-12-12 托管复现验收：94/106 原始分（折算 88.68/100）
 
 **93 → 94（N3：4 → 5 / 5，+1）**。源码快照 `01361d39d7358d0a504f97ea7ccb1b27117fc0dc` 的 [PR 工作流](https://github.com/lbotao399-stack/music-and-math-homework-piano-string-inharmonicity-and-tuning/actions/runs/48987594644) 和 [push 工作流](https://github.com/lbotao399-stack/music-and-math-homework-piano-string-inharmonicity-and-tuning/actions/runs/48987590668) 均完整成功：安装锁定 Python 依赖，离线复算通过 82 项测试并验证数据与图，构建并上传十页 PDF。先前暴露的两个问题分开修复：显式安装 PDF 所需字体包，以及对双弦 Ritz 本征问题进行质量白化和时间无量纲化，并以更高截断阶数做近重极点的收敛检查。没有放宽原测试误差门槛。这一分只计复现，不重复计入 P1 或物理推断。
+
+## 2026-12-14: 96/106 raw (90.57/100 normalized)
+
+**94 → 96 (+2)** on the unchanged rubric. This is a repository evidence score, not a course grade.
+
+| Criterion | Before → after | Independently checked evidence |
+|---|---:|---|
+| R2 | 5 → 6 / 6 | [Conditional propagation of real peak uncertainty](docs/PEAK_ERROR_PROPAGATION.md) into held-out prediction error for competing models. The result certifies a stiff-string advantage for 6/10 evaluable takes at the observed box and for 2/10 after a one-cent expansion. The Iowa A4 ranking reverses between coherent early and late views. This is not a confidence interval or new instrument coverage. |
+| R3 | 4 → 5 / 6 | [Shared-input Hinrichsen entropy comparator](docs/HINRICHSEN_BASELINE.md), with 1,566 independent one-cent neighbor checks and all 316 physical beat edges replayed per solution, and a [primary-source comparison](docs/PERCEPTUAL_BENCHMARKS.md) separating realized tuning from pairwise perception and modeled dissonance. This is not a measured preference fit, a global entropy minimum, or a reproduction of the original recording. |
+
+No credit is added for T3, M4, N2, or final course packaging on the strength of these results.
