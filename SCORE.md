@@ -82,3 +82,14 @@
 | R3 | 4 → 5 / 6 | [Shared-input Hinrichsen entropy comparator](docs/HINRICHSEN_BASELINE.md), with 1,566 independent one-cent neighbor checks and all 316 physical beat edges replayed per solution, and a [primary-source comparison](docs/PERCEPTUAL_BENCHMARKS.md) separating realized tuning from pairwise perception and modeled dissonance. This is not a measured preference fit, a global entropy minimum, or a reproduction of the original recording. |
 
 No credit is added for T3, M4, N2, or final course packaging on the strength of these results.
+
+## 2026-12-14: 98/106 raw (92.45/100 normalized)
+
+**96 → 98 (+2)** on the unchanged rubric.
+
+| Criterion | Before → after | Independently checked evidence |
+|---|---:|---|
+| R3 | 5 → 6 / 6 | The [Giordano octave comparator](docs/GIORDANO_BASELINE.md) adds a different physical/perceptual objective to the [14-row shared-input comparison](docs/TUNING_COMPARISON.md) with Rigaud and Hinrichsen. Independent scalar code rechecked 21 octave minima and all 316 beat edges per power family. The comparison reports out-of-box solutions rather than clipping them, and does not infer listener preference. |
+| M3 | 5 → 6 / 6 | [Direct driving-point measurements on an external upright F3](docs/CHAIGNE_F3_BRIDGE.md) constrain the endpoint model. Two coherence-screened frequency readings give disjoint real-mobility bands, rejecting a constant-mobility dashpot, and bound the leading load-induced decay and magnitude of the frequency shift. Two independent graph reads were reconciled with a conservative widening. This is local, not a fit of the project recordings or a measurement of shifted poles. |
+
+Neither result changes the course packaging, listening-calibration, or cross-instrument prediction rows.

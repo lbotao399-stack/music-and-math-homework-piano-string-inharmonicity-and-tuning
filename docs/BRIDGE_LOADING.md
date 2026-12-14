@@ -69,3 +69,5 @@ $$
 \end{aligned}
 $$
 未列出的非对角元（除对称项）为零。100 个正弦函数的广义特征值与精确根在八个弦样频率上相差不到 $10^{-7}$ Hz，这是计算的交叉检查，不是实琴测量精度。运行 **python -m scripts.bridge_loading** 重建[逐阶数据](../data/bridge-loading.csv)。
+
+For measured driving-point constraints (not fits to the recordings in this repository), see [the external upright F3 case](CHAIGNE_F3_BRIDGE.md).

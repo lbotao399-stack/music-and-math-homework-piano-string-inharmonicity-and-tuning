@@ -1,0 +1,3 @@
+f_hz,mag_db_lo_re_1_s_per_kg,mag_db_hi_re_1_s_per_kg,re_lo_s_per_kg,re_hi_s_per_kg
+1000,-82,-68,0.00007,0.00030
+3400,-66,-58,0.00045,0.00100
