@@ -501,8 +501,9 @@ def fig5_excitation_and_bow() -> None:
 
 def copy_group1_phyphox_figures() -> None:
     src_dir = Path("/Users/libotao/.gemini/antigravity/brain/3f54f99a-ba4a-4140-8e40-2726c909c508/scratch/docx_media")
-    shutil.copy2(src_dir / "image1.png", FIG_DIR / "c3_phyphox_spectrum_fit.png")
-    shutil.copy2(src_dir / "image2.png", FIG_DIR / "c2_c6_phyphox_deviations.png")
+    if src_dir.exists():
+        shutil.copy2(src_dir / "image1.png", FIG_DIR / "c3_phyphox_spectrum_fit.png")
+        shutil.copy2(src_dir / "image2.png", FIG_DIR / "c2_c6_phyphox_deviations.png")
 
 
 def fig1_unison_bridge_split() -> None:
@@ -533,8 +534,8 @@ def fig1_unison_bridge_split() -> None:
     fdc0 = np.array([x[4] for x in rows0])
     fdc1 = np.array([x[4] for x in rows1])
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.4, 3.75))
-    fig.subplots_adjust(wspace=0.26, left=0.07, right=0.975, top=0.87, bottom=0.15)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.4, 3.30))
+    fig.subplots_adjust(wspace=0.26, left=0.07, right=0.975, top=0.86, bottom=0.16)
 
     df_split_exact = np.abs(sh1 - sh0)
     df_split_frozen = np.abs(fsh1 - fsh0)
@@ -574,11 +575,194 @@ def fig1_unison_bridge_split() -> None:
     plt.close(fig)
 
 
+def fig_railsback_mechanism() -> None:
+    """Explanatory 2-panel figure for §2:
+    (a) Single-octave beatless stretch Delta_{2k:k}(B_i, B_{i+12}) across registers;
+    (b) Resulting S-shaped Railsback curves from minimizing the global loss function L({x_i}).
+    """
+    from scripts.tuning_graph import Edge, problem, solve, shift
+
+    midi = np.arange(21, 109)
+    x = midi.astype(float)
+    # Realistic full-keyboard piano B(midi) calibrated directly to measured pianos (MAPS / Steinway / Group 1):
+    # copper-wound bass A0 ~5.5e-4 dipping to ~1.2e-4 near C3, climbing to ~2.2e-3 at C6, ~6.2e-3 at C7, ~1.7e-2 at C8
+    b_piano = 7.0e-5 + 4.8e-4 * np.exp(-(x - 21.0) / 9.5) + 1.68e-2 * np.exp((x - 108.0) / 11.2)
+
+    # Panel (a): single-octave beatless stretch Delta_{2k:k}(B_i, B_{i+12}) for i in [21, 96]
+    lo_m = midi[:-12]
+    b_lo = b_piano[:-12]
+    b_hi = b_piano[12:]
+    d_21 = shift(b_lo, 2) - shift(b_hi, 1)
+    d_42 = shift(b_lo, 4) - shift(b_hi, 2)
+    d_63 = shift(b_lo, 6) - shift(b_hi, 3)
+
+    # Solve loss function L({x_i}) under two clear physical listening regimes:
+    # Regime 1: Pure 2:1 octaves + midrange fifths/fourths (shows what happens WITHOUT bass higher-partial listening)
+    edges_21_only = []
+    # Regime 2: Realistic register-dependent listening weights (bass 6:3 & 4:2 dominant, mid 4:2 & 2:1 + P5/P4, treble 2:1 dominant)
+    edges_realistic = []
+    keys = set(midi.tolist())
+    for m in midi:
+        mi = int(m)
+        if mi + 12 in keys:
+            edges_21_only.append(Edge(mi, mi + 12, 2, 1, 5.0, "2:1"))
+            # Register-dependent weights reflecting soundboard radiation & partial audibility
+            s_bass = 1.0 / (1.0 + math.exp((mi - 46.0) / 5.5))
+            s_treb = 1.0 / (1.0 + math.exp(-(mi - 68.0) / 6.0))
+            w21 = 1.0 + 7.0 * s_treb
+            w42 = 0.4 + 3.5 * (1.0 - s_treb)
+            w63 = 0.05 + 5.5 * s_bass
+            edges_realistic.append(Edge(mi, mi + 12, 2, 1, w21, "2:1"))
+            if mi <= 76:
+                edges_realistic.append(Edge(mi, mi + 12, 4, 2, w42, "4:2"))
+            if mi <= 58:
+                edges_realistic.append(Edge(mi, mi + 12, 6, 3, w63, "6:3"))
+                edges_realistic.append(Edge(mi, mi + 12, 8, 4, 3.0 * s_bass, "8:4"))
+        if 48 <= mi <= 76:
+            if mi + 7 in keys:
+                edges_21_only.append(Edge(mi, mi + 7, 3, 2, 1.2, "3:2"))
+                edges_realistic.append(Edge(mi, mi + 7, 3, 2, 1.2, "3:2"))
+            if mi + 5 in keys:
+                edges_21_only.append(Edge(mi, mi + 5, 4, 3, 1.2, "4:3"))
+                edges_realistic.append(Edge(mi, mi + 5, 4, 3, 1.2, "4:3"))
+
+    anchor = 69 - 21
+    a1, d1, w1 = problem(midi, b_piano, edges_21_only)
+    x_21_only, _, _ = solve(a1, d1, w1, anchor)
+
+    a2, d2, w2 = problem(midi, b_piano, edges_realistic)
+    x_realistic, _, _ = solve(a2, d2, w2, anchor)
+
+    # Classic Railsback (1938) empirical mean envelope for visual reference
+    railsback_ref = (
+        -26.0 * (1.0 / (1.0 + np.exp((x - 31.0) / 5.2)))
+        + 28.0 * (1.0 / (1.0 + np.exp(-(x - 95.0) / 5.6)))
+    )
+    railsback_ref -= railsback_ref[anchor]
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.6, 3.55))
+    fig.subplots_adjust(wspace=0.25, left=0.065, right=0.975, top=0.86, bottom=0.16)
+
+    # Panel (a)
+    ax1.axvspan(21, 48, color="#FCEAE8", alpha=0.32)
+    ax1.axvspan(72, 96, color="#E6EEF6", alpha=0.45)
+    ax1.plot(lo_m, d_21, color=NAVY, lw=2.1, label="$2:1$ 八度无拍拉伸 $\\Delta_{2:1}$")
+    ax1.plot(lo_m[:58], d_42[:58], color=TEAL, lw=1.9, ls="--", label="$4:2$ 八度无拍拉伸 $\\Delta_{4:2}$")
+    ax1.plot(lo_m[:45], d_63[:45], color=CRIMSON, lw=1.9, ls="-.", label="$6:3$ 八度无拍拉伸 $\\Delta_{6:3}$（低音听辨）")
+    ax1.text(34.5, 19.3, "低音区：基频辐射弱\n调律听 $4:2,\\,6:3$ 高阶拍", fontsize=7.8, color=CRIMSON, ha="center")
+    ax1.text(84.0, 19.3, "高音区：$B\\propto L^{-2}$ 陡升\n仅 $2:1$ 即需大幅拉宽", fontsize=7.8, color=NAVY, ha="center")
+    xticks_a = [21, 36, 48, 60, 72, 84, 96]
+    ax1.set_xticks(xticks_a)
+    ax1.set_xticklabels(["A0", "C2", "C3", "C4", "C5", "C6", "C7"])
+    ax1.set_xlim(20, 97)
+    ax1.set_ylim(-0.8, 24.5)
+    ax1.set_xlabel("八度低音键位 $i$（对应八度 $i \\rightarrow i+12$）")
+    ax1.set_ylabel("单八度无拍目标拉伸量 (音分)")
+    ax1.grid(True)
+    ax1.set_title("(a) 不同分音对齐在各音区的单八度无拍拉伸量")
+    ax1.legend(loc="upper center", bbox_to_anchor=(0.50, 0.72), framealpha=0.94, fontsize=7.5)
+
+    # Panel (b)
+    ax2.axhline(0.0, color=SLATE, lw=0.85, ls=":")
+    ax2.fill_between(midi, railsback_ref - 4.5, railsback_ref + 4.5, color="#EAECEE", alpha=0.85,
+                     label="Railsback 实琴调律典型分布带")
+    ax2.plot(midi, x_21_only, color=TEAL, lw=1.7, ls="--",
+             label="仅按 $2:1$ 八度优化（低音几乎平直，缺下弯支）")
+    ax2.plot(midi, x_realistic, color=CRIMSON, lw=2.2,
+             label="分音区听辨权重优化 $\\min \\mathcal{L}(\\{x_i\\})$（完整 S 形）")
+    ax2.scatter([69], [0.0], color="black", zorder=6, s=28)
+    ax2.annotate("基准 $\\mathrm{A}_4=0$", xy=(69, 0.0), xytext=(55, 8.5),
+                 arrowprops=dict(arrowstyle="->", color="black", lw=0.8), fontsize=8.0)
+    xticks_b = [21, 36, 48, 60, 69, 84, 96, 108]
+    ax2.set_xticks(xticks_b)
+    ax2.set_xticklabels(["A0", "C2", "C3", "C4", "A4", "C6", "C7", "C8"])
+    ax2.set_xlim(20, 109)
+    ax2.set_ylim(-33, 34)
+    ax2.set_xlabel("钢琴键位 (MIDI 21–108)")
+    ax2.set_ylabel("相对十二平均律偏移 $x_i$ (音分)")
+    ax2.grid(True)
+    ax2.set_title("(b) 损失函数 $\\mathcal{L}$ 全局最小化复现的雷尔斯巴克曲线")
+    ax2.legend(loc="upper left", framealpha=0.93, fontsize=7.6)
+
+    fig.savefig(FIG_DIR / "fig_railsback_mechanism.pdf")
+    plt.close(fig)
+
+
+def fig_B_multisource_side() -> None:
+    """Compact side-panel version of cross-piano B scaling (aspect matched to c2_c6_phyphox_deviations.png)."""
+    g1_midi = np.array([36, 48, 60, 72, 84])
+    g1_names = ["C2", "C3", "C4", "C5", "C6"]
+    g1_B = np.array([1.042e-4, 1.215e-4, 3.305e-4, 6.500e-4, 46.83e-4])
+    g1_sig = np.array([0.020e-4, 0.106e-4, 0.161e-4, 0.408e-4, 1.03e-4])
+
+    maps_m, maps_b = [], []
+    with (ROOT / "data" / "maps-full-keyboard-holdout.csv").open(encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["B_odd_train"]:
+                bv = float(r["B_odd_train"])
+                if bv > 1e-6:
+                    maps_m.append(int(r["midi"]))
+                    maps_b.append(bv)
+
+    note_to_midi = {"A1": 33, "A2": 45, "A3": 57, "A4": 69, "A5": 81, "A6": 93}
+    iowa_m, iowa_b = [], []
+    with (ROOT / "data" / "iowa-pilot.csv").open(encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["primary"] == "1" and r["note"] in note_to_midi:
+                bv = float(r["B_fit"])
+                if bv > 1e-6:
+                    iowa_m.append(note_to_midi[r["note"]])
+                    iowa_b.append(bv)
+
+    plath_by_m = {}
+    with (ROOT / "data" / "plath-crosscheck.csv").open(encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r["partial"] == "1":
+                m = int(r["midi"])
+                plath_by_m.setdefault(m, []).append(float(r["B_odd_train"]))
+    plath_m = sorted(plath_by_m.keys())
+    plath_b = [float(np.median(plath_by_m[m])) for m in plath_m]
+
+    fig, ax = plt.subplots(figsize=(6.4, 3.65))
+    fig.subplots_adjust(left=0.12, right=0.97, top=0.88, bottom=0.15)
+
+    ax.scatter(maps_m, maps_b, color="#8DA0B2", alpha=0.58, s=18, marker="o", label="MAPS Yamaha 立式琴")
+    ax.plot(iowa_m, iowa_b, "s--", color=TEAL, lw=1.25, ms=4.8, alpha=0.9, label="Iowa Steinway B 三角琴")
+    ax.plot(plath_m, plath_b, "^-.", color=AMBER, lw=1.35, ms=5.4, alpha=0.95, label="Plath 音乐会三角琴")
+    ax.plot(g1_midi[:4], g1_B[:4], "-", color=CRIMSON, lw=1.8, zorder=6)
+    ax.plot(g1_midi[3:], g1_B[3:], "--", color=CRIMSON, lw=1.4, zorder=6)
+    ax.errorbar(g1_midi[:4], g1_B[:4], yerr=g1_sig[:4], fmt="o", color=CRIMSON, ms=6.0,
+                capsize=3.0, lw=1.3, zorder=7, label="本组实测 C2–C5")
+    ax.errorbar([g1_midi[4]], [g1_B[4]], yerr=[g1_sig[4]], fmt="o", mfc="white", mec=CRIMSON,
+                ecolor=CRIMSON, mew=1.6, ms=6.4, capsize=3.0, zorder=8, label="本组实测 C6（双分音）")
+
+    for m, name, bv, ofs in zip(g1_midi, g1_names, g1_B, [(-6, -14), (4, -13), (4, -13), (5, -12), (-32, 6)]):
+        ax.annotate(name, xy=(m, bv), xytext=ofs, textcoords="offset points",
+                    fontsize=8.0, color=CRIMSON, fontweight="bold")
+
+    ax.set_yscale("log")
+    xticks = [21, 36, 48, 60, 72, 84, 96, 108]
+    ax.set_xticks(xticks)
+    ax.set_xticklabels(["A0", "C2", "C3", "C4", "C5", "C6", "C7", "C8"])
+    ax.set_xlim(19, 109)
+    ax.set_ylim(4e-5, 2.8e-2)
+    ax.set_xlabel("钢琴键位（低音缠铜弦平滑区 $\\rightarrow$ 高音短弦 $B\\propto L^{-2}$ 陡升）")
+    ax.set_ylabel("非谐性系数 $B$（对数刻度）")
+    ax.grid(True, which="both", alpha=0.28)
+    ax.set_title("本组实测 $B$ 与三台公开实琴全音域标度律对照")
+    ax.legend(loc="upper left", framealpha=0.93, fontsize=7.5)
+
+    fig.savefig(FIG_DIR / "fig_B_multisource_side.pdf")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     fig1_unison_bridge_split()
     fig1_unison_and_nonlinear()
     fig2_tuning_optimization()
+    fig_railsback_mechanism()
     fig3_B_multisource()
+    fig_B_multisource_side()
     fig4_public_holdout()
     fig5_excitation_and_bow()
     copy_group1_phyphox_figures()

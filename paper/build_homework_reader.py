@@ -278,9 +278,9 @@ def parse_latex_table_to_md(tab_tex: str, label_map: dict[str, tuple[str, str]],
 
 def render_figure_png(fig_idx: int, fig_body: str, out_dir: Path) -> str:
     out_png = out_dir / f"fig{fig_idx:02d}.png"
-    m_inc = re.search(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", fig_body)
-    if m_inc:
-        rel_path = PAPER_DIR / m_inc.group(1).strip()
+    incs = re.findall(r"\\includegraphics(?:\[[^\]]*\])?\{([^}]+)\}", fig_body)
+    if len(incs) == 1:
+        rel_path = PAPER_DIR / incs[0].strip()
         if rel_path.suffix.lower() == ".png":
             shutil.copy2(rel_path, out_png)
         else:
@@ -288,6 +288,29 @@ def render_figure_png(fig_idx: int, fig_body: str, out_dir: Path) -> str:
                 ["pdftoppm", "-png", "-r", "300", "-singlefile", str(rel_path), str(out_dir / f"fig{fig_idx:02d}")],
                 check=True,
             )
+        return f"figures/fig{fig_idx:02d}.png"
+    if len(incs) >= 2:
+        from PIL import Image
+        sub_imgs = []
+        with tempfile.TemporaryDirectory() as td:
+            td_p = Path(td)
+            for k, raw_p in enumerate(incs):
+                rp = PAPER_DIR / raw_p.strip()
+                if rp.suffix.lower() == ".png":
+                    sub_imgs.append(Image.open(rp).convert("RGBA"))
+                else:
+                    stem = td_p / f"sub{k}"
+                    subprocess.run(["pdftoppm", "-png", "-r", "300", "-singlefile", str(rp), str(stem)], check=True)
+                    sub_imgs.append(Image.open(td_p / f"sub{k}.png").convert("RGBA"))
+            target_h = max(im.height for im in sub_imgs)
+            resized = [im.resize((int(round(im.width * target_h / im.height)), target_h), Image.Resampling.LANCZOS) for im in sub_imgs]
+            gap = 28
+            canvas = Image.new("RGBA", (sum(im.width for im in resized) + gap * (len(resized) - 1), target_h), (255, 255, 255, 255))
+            x_off = 0
+            for im in resized:
+                canvas.paste(im, (x_off, 0), im)
+                x_off += im.width + gap
+            canvas.convert("RGB").save(out_png)
         return f"figures/fig{fig_idx:02d}.png"
 
     m_tk = re.search(r"(\\begin\{tikzpicture\}.*?\\end\{tikzpicture\})", fig_body, flags=re.S)
@@ -847,31 +870,23 @@ def main() -> None:
         ),
         "figures/fig03.png": (
             "同音双弦阻性琴桥耦合的锁频平台与阻尼分岔",
-            "左图显示双弦裸频差低于零点六八六赫兹阈值时复本征频率实部发生阻性锁频；右图显示虚部分裂为快衰减同相明模支与慢衰减反相暗模余音支。",
+            "左图显示双弦裸频差低于耦合阈值时复本征频率实部发生阻性锁频；右图显示虚部分裂为快衰减同相明模支与慢衰减反相暗模余音支。",
         ),
         "figures/fig04.png": (
-            "八十八键整琴调律曲线与多方案权衡",
-            "左图展示固定 A 四等于四百四十赫兹下，不同权重最小二乘、感觉不协和度与最大拍频线性规划导出的 S 形雷尔斯巴克拉伸曲线；右图在加权音分残差与全琴最大赫兹拍频平面对比七种方案，底部红色阴影标出高音十三步回路给出的六点二二六赫兹理论下界。",
+            "单八度无拍拉伸音区分化与全局损失函数复现的雷尔斯巴克曲线",
+            "左图对比实琴刚度分布下二比一、四比二与六比三单八度无拍拉伸量：低音区由四比二与六比三主导，高音区因短弦 B 陡升使二比一本身即需大幅拉宽；右图对比仅按二比一优化的平直低音虚线与计入低音高阶分音权重后完整复现的 S 形雷尔斯巴克曲线。",
         ),
         "figures/fig05.png": (
-            "高音区十六边毕达哥拉斯与刚度叠加回路",
-            "顶部三条边从 A 四传播频率下界至高音 E 七；下方十三条有向边在最高八度 C 七到 C 八内由六个上五度、六个下四度与一个下八度首尾闭合，将毕达哥拉斯音差与高音短弦刚度频移同向叠加，锁定全琴最大拍频下界六点二二六赫兹。",
+            "击弦、拨弦与持续拉弦三类乐器的激励、时域演化与频谱对比",
+            "三行依次对比击弦短脉冲后自由非谐衰减、拨弦三角形初位移释放后按 n 平方反比快衰的近谐谱，以及小提琴持续运弓下粘着与滑移交替的锯齿波单周期锁频如何将全部稳态泛音严格锁入基频整数倍格点。",
         ),
         "figures/fig06.png": (
             "实琴 C 三快照频谱与泛音非谐性拟合",
-            "左图展示四十二点七毫秒快照的十四条泛音谱峰；右图展示约化频率 f n 除以 n 从一百三十点四八赫兹非线性抬升至一百三十二点零一赫兹，逆方差加权拟合给出非谐性系数一点二一五乘十的负四次方。",
+            "左图展示四十二点七毫秒快照的十四条泛音谱峰；右图展示约化频率 f n 除以 n 从一百三十点四八赫兹非线性抬升至一百三十二点零一赫兹，逆方差加权拟合给出非谐性系数一点二二乘十的负四次方。",
         ),
         "figures/fig07.png": (
-            "实琴 C 二至 C 六跨八度分音偏高曲线",
-            "横轴为泛音阶数 n，纵轴为相对无刚度截距的偏高音分数：随着音高从 C 二升至 C 六，非谐性曲线曲率逐级陡升，C 六在第二分音处偏高逾十六音分，C 二在第二十分音处达三十五音分。",
-        ),
-        "figures/fig08.png": (
-            "本组实测与三套公开实琴数据集的 B 跨琴对比",
-            "对数纵轴显示本组实测 C 二至 C 五的非谐性系数与 MAPS 立式琴、Iowa Steinway 三角琴及 Plath 消声室三角琴一致，呈现低音缠铜弦平缓区与中高音裸钢弦按弦长平方反比攀升的规律。",
-        ),
-        "figures/fig09.png": (
-            "击弦拨弦模态包络与持续弓擦负阻尼起振阈值",
-            "左图对比同一刚性弦七分之一弦长处冲量击弦、毡槌低通击弦与三角形拨弦的模态振幅包络及第七、十四阶节点消隐；右图展示持续弓擦速度弱化负阻尼下基模与二阶模起振临界增益随弓点位置在零点二九零二处发生切换。",
+            "实琴 C 二至 C 六分音偏高曲线簇与跨琴全音域 B 标度律对照",
+            "左图显示从 C 二到 C 六各阶分音偏高音分曲线随音高逐键变陡；右图显示本组实测 B 落在 Yamaha 立式琴、Steinway B 三角琴与 Plath 音乐会三角琴的共同分布带内，验证低音缠铜弦平台与高音短弦平方反比攀升规律。",
         ),
     }
 
@@ -917,10 +932,10 @@ def main() -> None:
                 cov = {"columns": ["调律准则", "盒状态", "音分RMS", "拍频RMS", "最坏拍频"], "workedRows": [1, 2, 3, 4, 5, 6], "remainingRows": "六行代表性调律对照全部覆盖。"}
             elif "Jackknife" in hdr:
                 segs = [
-                    ("表四汇总本组实琴 C 二至 C 六五键四十二点六七毫秒时域多正弦拟合参数，同时列出无刚度截距 f 星与实际基频 f 一：C 三信噪比最优，八条分音拟合得 B 为一点二一五加减零点一零六乘十的负四次方，刀切区间一点二零至一点二四。", [{"row": 1, "col": 5}, {"row": 2, "col": 2}, {"row": 2, "col": 5}, {"row": 2, "col": 9}]),
-                    ("从 C 二到 C 五，B 单调升至六点五零乘十的负四次方；C 六仅测得前两条分音，自由度为零，双分音代数反演得四十六点八三乘十的负四次方，且实际基频比截距高出四点零四音分。", [{"row": 3, "col": 5}, {"row": 4, "col": 5}, {"row": 5, "col": 2}, {"row": 5, "col": 5}]),
+                    ("表四汇总本组实琴 C 二至 C 六五键四十二点六七毫秒时域多正弦拟合参数，同时列出无刚度截距 f 星与实际基频 f 一：C 三信噪比最优，八条分音拟合得 B 为一点二一五加减零点一零六乘十的负四次方，刀切区间一点二零至一点二四。", [{"row": 1, "col": 4}, {"row": 2, "col": 2}, {"row": 2, "col": 4}, {"row": 2, "col": 7}]),
+                    ("从 C 二到 C 五，B 单调升至六点五零乘十的负四次方；C 六仅测得前两条分音，自由度为零，双分音代数反演得四十六点八三乘十的负四次方。", [{"row": 3, "col": 4}, {"row": 4, "col": 4}, {"row": 5, "col": 2}, {"row": 5, "col": 4}]),
                 ]
-                cov = {"columns": ["琴键", "f_*", "f_1", "截距偏差", "基频偏差", "B", "sigma_B", "分音数", "约化卡方", "Jackknife"], "workedRows": [1, 2, 3, 4, 5], "remainingRows": "五个实测琴键全部覆盖。"}
+                cov = {"columns": ["琴键", "f_*", "f_1", "平均律偏差", "B", "sigma_B", "采用分音", "Jackknife"], "workedRows": [1, 2, 3, 4, 5], "remainingRows": "五个实测琴键全部覆盖。"}
             elif "实琴数据集与" in hdr:
                 segs = [
                     ("表五汇总三套多秒公开实琴录音在未参与拟合的偶阶分音上的盲留出检验：Steinway 四窗筛查三键与 MAPS 三力度复核均显著优于谐波基线，其中 A 三至 A 四实测偶阶八度伸展差二点三九音分，与奇阶预测二点五一音分仅差零点一二音分。", [{"row": 1, "col": 3}, {"row": 2, "col": 3}, {"row": 2, "col": 4}]),
