@@ -975,7 +975,7 @@ def main() -> None:
             {
                 "reviewed": True,
                 "source": str(TEX_PATH),
-                "notes": "Verified all 31 numbered equations, 8 figures, 6 tables, Ostrogradsky footnote block, KaTeX strict rendering, internal links, and zero defensive disclaimers.",
+                "notes": "Verified all numbered equations, 8 figures, 6 tables, boundary homogenization & QM 1st-order perturbation theory in §1.4, Ostrogradsky and Landau anharmonicity footnote blocks, KaTeX strict rendering, internal links, and zero defensive disclaimers.",
             },
             ensure_ascii=False,
             indent=2,
