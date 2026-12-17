@@ -355,44 +355,45 @@
 \end{equation}
 由于前导比例因子 $1 + 2\sqrt{B}/\pi$ 与模态阶数 $n$ 无关，在以第一分音 $f_1$ 校准音高的调律中，这一整体频移直接被弦张力吸收，\texttt{DDDD} 与 \texttt{DNDN} 给出的分音相对偏移 $a_n(B)$ 在中低阶相差不足 $0.1$ 音分（Fletcher~\cite{Fletcher1964} 实测立式琴亦显示真实支承略偏近简支）。因此，我们偏向采取琴桥可动的建模（\texttt{DNNN}）。
 
-\subsection{可动琴桥（\texttt{DNNN}）的线性边界微扰与同音双弦锁频余音}
+\subsection{可动琴桥（\texttt{DNNN}）的边界齐次化与一阶微扰论}
 
-钢琴弦只有驱动琴桥运动才能向音板辐射声能~\cite{EgeChaigne2007,Weinreich1977}。保留右端横向坐标 $q(t) := y(L,t)$ 为耦合自由度（两端弯矩为零），在保守总作用量 $S = S_{\mathrm{bulk}}[y] + S_{\mathrm{bridge}}[q]$ 基础上引入琴桥向音板辐射能量的 Rayleigh 耗散函数 $\mathcal{R}[\dot{q}]$：
+钢琴弦只有驱动琴桥运动才能向音板辐射声能~\cite{EgeChaigne2007,Weinreich1977}。为便于直接代入实测琴桥机械阻抗参数，这里恢复有量纲坐标 $(x,t)$：保留右端横向位移 $q(t) := y(L,t)$ 为耦合自由度（两端弯矩为零），在保守总作用量 $S = S_{\mathrm{bulk}}[y] + S_{\mathrm{bridge}}[q]$ 基础上引入琴桥向音板辐射声能的 Rayleigh 耗散函数 $\mathcal{R}[\dot{q}]$：
 \begin{equation}\label{eq:bridge-action-rayleigh}
   S_{\mathrm{bridge}}[q] = \int_{t_1}^{t_2}\dd t\,\frac{1}{2}\Bigl(M_b\dot{q}^2 - K_b q^2\Bigr),\qquad
   \mathcal{R}[\dot{q}] = \frac{1}{2}R_b\dot{q}^2.
 \end{equation}
-由耗散拉格朗日变分关系 $\delta S = \int_{t_1}^{t_2}\dd t\,(-\partial_{\dot{q}}\mathcal{R})\,\delta q$ 及式~\eqref{eq:action-variation} 的右端位移边界项，得到边界运动方程与总机械能 $\mathcal{E}_{\mathrm{tot}}$ 耗散率：
+由耗散拉格朗日变分关系 $\delta S = \int_{t_1}^{t_2}\dd t\,(-\partial_{\dot{q}}\mathcal{R})\,\delta q$ 及式~\eqref{eq:action-variation} 的右端位移边界项，记弦端施于琴桥的横向驱动力（端剪力）为 $F_{\mathrm{bridge}}(t)$，得到琴桥运动方程与总机械能 $\mathcal{E}_{\mathrm{tot}}$ 耗散率：
 \begin{equation}\label{eq:bridge-eom}
-  M_b\ddot{q} + R_b\dot{q} + K_b q = -\bigl(T y_x - D y_{xxx}\bigr)\big|_{x=L},\qquad
-  \frac{\dd\mathcal{E}_{\mathrm{tot}}}{\dd t} = -2\mathcal{R}[\dot{q}] = -R_b\dot{q}^2 \le 0.
+  M_b\ddot{q} + R_b\dot{q} + K_b q = F_{\mathrm{bridge}}(t),\qquad
+  F_{\mathrm{bridge}}(t) := -\bigl(T y_x - D y_{xxx}\bigr)\big|_{x=L},\qquad
+  \frac{\dd\mathcal{E}_{\mathrm{tot}}}{\dd t} = -R_b\dot{q}^2 \le 0.
 \end{equation}
-对单频时间因子 $\ee^{-\ii\omega t}$，定义琴桥动态刚度 $Z_b(\omega)$ 与驱动点速度导纳 $Y_b(\omega) = \dot{q}/F_{\mathrm{bridge}}$：
+对单频振动 $\ee^{-\ii\omega t}$，定义琴桥动态刚度 $Z_b(\omega) := F_{\mathrm{bridge}}/q$ 与驱动点速度导纳 $Y_b(\omega) := \dot{q}/F_{\mathrm{bridge}}$：
 \begin{equation}\label{eq:bridge-impedance}
-  Z_b(\omega) := K_b - M_b\omega^2 - \ii R_b\omega,\qquad
-  Y_b(\omega) := \frac{-\ii\omega}{Z_b(\omega)},
+  Z_b(\omega) = K_b - M_b\omega^2 - \ii R_b\omega,\qquad
+  Y_b(\omega) = \frac{-\ii\omega}{Z_b(\omega)},
 \end{equation}
-此时右端边界条件简化为线性阻抗关系 $Y(L) = -\frac{(T\partial_x - D\partial_x^3)Y(L)}{Z_b(\omega)}$。由于钢琴琴桥刚度远大于弦的等效静刚度（$|Z_b| \gg T/L$），远离琴桥局部共振时只需作一阶线性边界微扰即可导出复频移，无需展开全阶超越行列式。
+右端边界条件即写为线性阻抗关系 $Y(L) = q = F_{\mathrm{bridge}}/Z_b(\omega)$。
 
-将含端位移微扰的本征方程 $\bigl(-\mu\omega^2 - T\partial_x^2 + D\partial_x^4\bigr)Y(x) = 0$ 与第 $n$ 阶固定端铰支本征模 $Y_n^{(0)}(x) = \sin(k_n x)$（本征值 $\mu(\omega_n^{(0)})^2 = (T + D k_n^2)k_n^2$，$k_n = n\pi/L$）在 $[0,L]$ 上作内积并分部积分两次，利用两函数在端点处的零弯矩条件及 $Y_n^{(0)}(0)=Y_n^{(0)}(L)=Y(0)=0$，所有内部算符项相消，仅存 $x=L$ 处的边界功项：
+由于钢琴琴桥刚度远大于弦的等效静刚度（$|Z_b| \gg T/L$），桥端位移 $q$ 很小，本质上这就是量子力学中的\textbf{一阶微扰论}问题。先按《数学物理方法》中非齐次边界条件的齐次化处理~\cite{WuChongshi}，从空间振型 $Y(x)$ 中减去承担右端位移的线性斜坡函数 $q\,\frac{x}{L}$，引入齐次化波函数 $\psi(x) := Y(x) - q\,\frac{x}{L}$。因线性函数的二阶与四阶导数恒为零，$\psi(x)$ 严格落在未微扰简支（\texttt{DNDN}）希尔伯特空间内（$\psi(0)=\psi''(0)=\psi(L)=\psi''(L)=0$）；记未微扰厄米算符为 $\hat{H}_0 := \frac{1}{\mu}(-T\partial_x^2 + D\partial_x^4)$，其标准正交本征态 $|n^{(0)}\rangle$ 为 $\phi_n(x) = \sqrt{\frac{2}{L}}\sin(k_n x)$（$k_n = n\pi/L$，本征值 $(\omega_n^{(0)})^2 = \frac{1}{\mu}(T + D k_n^2)k_n^2$），则原方程 $\hat{H}_0 Y = \omega^2 Y$ 转化为标准算符微扰形式：
 \begin{equation}\label{eq:greens-identity}
-  \mu\Bigl[\omega^2 - \bigl(\omega_n^{(0)}\bigr)^2\Bigr]\int_0^L Y(x) Y_n^{(0)}(x)\,\dd x
-  = Y(L)\,\bigl(T\partial_x - D\partial_x^3\bigr)Y_n^{(0)}(L)
-  = Y(L)\,(T + D k_n^2)k_n(-1)^n.
+  \bigl(\hat{H}_0 + \delta\hat{H}\bigr)\psi = \omega^2\psi,\qquad
+  \delta\hat{H}\psi := -\omega^2 q[\psi]\,\frac{x}{L}.
 \end{equation}
-在一阶线性微扰下，左端取 $Y(x) \simeq A Y_n^{(0)}(x)$（$\int_0^L \sin^2(k_n x)\,\dd x = L/2$，$\omega^2 - (\omega_n^{(0)})^2 \simeq 2\omega_n^{(0)}\delta\omega_n$），右端代入阻抗边界条件 $Y(L) \simeq -A\frac{(T+Dk_n^2)k_n(-1)^n}{Z_b(\omega_n^{(0)})}$，约去 $\mu(\omega_n^{(0)})^2 = (T+Dk_n^2)k_n^2$ 即得单弦复角频率的一阶微扰公式：
+在一阶微扰下，$q$ 由未微扰本征态 $\phi_n$ 施于琴桥的驱动力决定：$q \simeq \frac{F_{\mathrm{bridge}}[\phi_n]}{Z_b(\omega_n^{(0)})} = -\sqrt{\frac{2}{L}}\frac{(T + D k_n^2)k_n(-1)^n}{Z_b(\omega_n^{(0)})}$。套用量子力学非简并一阶微扰公式 $\delta(\omega_n^2) \simeq 2\omega_n^{(0)}\delta\omega_n = \langle n^{(0)}|\delta\hat{H}|n^{(0)}\rangle$，代入内积 $\bigl\langle n^{(0)}\big|\frac{x}{L}\bigr\rangle = \sqrt{\frac{2}{L}}\int_0^L \frac{x}{L}\sin(k_n x)\,\dd x = -\sqrt{\frac{2}{L}}\frac{(-1)^n}{k_n}$，即得单弦复角频率的一阶微扰：
 \begin{equation}\label{eq:linear-bridge-shift}
   \delta\omega_n
+  = \frac{\langle n^{(0)}|\delta\hat{H}|n^{(0)}\rangle}{2\omega_n^{(0)}}
   = -\frac{\omega_n^{(0)}(T + D k_n^2)}{L\,Z_b\bigl(\omega_n^{(0)}\bigr)}
   = -\ii\,\frac{T(1 + B n^2)}{L}\,Y_b\bigl(\omega_n^{(0)}\bigr).
 \end{equation}
-式~\eqref{eq:linear-bridge-shift} 的实部与虚部分别控制频移与桥端辐射衰减：
+上式的实部与虚部分别控制频移与桥端辐射衰减：
 \begin{enumerate}[label=（\arabic*）,leftmargin=2.3em,itemsep=2pt,topsep=2pt]
   \item \textbf{反应性频移与表观 $B$ 斜率修正}：记无量纲静柔度 $\varepsilon := T/(K_b L) \ll 1$，琴桥无阻尼共振比 $g := (f_*/f_b)^2$（$f_b = \frac{1}{2\pi}\sqrt{K_b/M_b}$），当 $R_b=0$ 时实部给出 $\frac{\delta f_n}{f_n^{(0)}} = -\varepsilon\frac{1+Bn^2}{1 - g n^2(1+Bn^2)}$。在低阶区 $B n^2, g n^2 \ll 1$ 展开并扣除基频共同偏移后，音分偏移化为 $a_n + \delta a_n \simeq \frac{1200}{\ln 2}\bigl[\frac{B}{2} - \varepsilon(B+g)\bigr](n^2-1)$，说明琴桥动柔度沿同一 $(n^2-1)$ 方向轻微压低表观非谐斜率（典型中音参数下对第 $8$ 分音修正约 $-0.27$ 音分）。
   \item \textbf{耗散衰减率}：虚部给出单弦经琴桥向音板辐射能量的振幅衰减率 $\Gamma_n := -\operatorname{Im}\delta\omega_n = \frac{T(1+Bn^2)}{L}\operatorname{Re}Y_b(\omega_n^{(0)}) \ge 0$。
 \end{enumerate}
 
-中高音区每个琴键同时敲击两至三根共享同一琴桥马钉的同音弦（unison strings）。设两根近全同刚性弦（裸本征角频率 $\omega_{1,2} = \bar{\omega} \pm \Delta$，共同弦内耗衰减率 $\gamma_0$）在 $x=L$ 处共享琴桥位移 $q = Y_1(L) = Y_2(L)$，总剪力平衡为 $Z_b(\bar{\omega})q = -(Q_1(L)+Q_2(L))$。对每根弦分别应用同一线性 Green 恒等式~\eqref{eq:greens-identity}，两组模态振幅 $(A_1,A_2)^\top$ 满足如下 $2\times 2$ 线性耦合特征值方程（在所考察的窄频带内取阻性琴桥导纳 $\operatorname{Re}Y_b > 0,\ \operatorname{Im}Y_b = 0$，记单弦桥端辐射衰减率 $\Gamma := \frac{T(1+Bn^2)}{L}\operatorname{Re}Y_b$）：
+中高音区每个琴键同时敲击两至三根共享同一琴桥马钉的同音弦（unison strings）。设两根近全同刚性弦（未微扰本征频率近简并：$\omega_{1,2} = \bar{\omega} \pm \Delta$，共同弦内耗衰减率 $\gamma_0$）在 $x=L$ 处共享桥位移 $q = (F_{\mathrm{bridge},1} + F_{\mathrm{bridge},2})/Z_b(\bar{\omega})$，问题便由非简并微扰自然过渡到\textbf{双能级近简并一阶微扰论}：在两根弦的第 $n$ 阶子空间 $\{|1\rangle,|2\rangle\}$ 内，共享阻性琴桥（窄频带内取 $\operatorname{Re}Y_b > 0,\ \operatorname{Im}Y_b = 0$，单弦桥端辐射衰减率 $\Gamma := \frac{T(1+Bn^2)}{L}\operatorname{Re}Y_b$）给出对称耦合 $-\ii\Gamma(|1\rangle+|2\rangle)(\langle 1|+\langle 2|)$，有效哈密顿矩阵的本征值方程为：
 \begin{equation}\label{eq:unison-2x2}
   \begin{pmatrix}
     \bar{\omega} + \Delta - \ii(\gamma_0 + \Gamma) & -\ii\Gamma \\
@@ -403,7 +404,7 @@
   \;\Longrightarrow\;
   z_\pm = \bar{\omega} - \ii(\gamma_0 + \Gamma) \pm \sqrt{\Delta^2 - \Gamma^2}.
 \end{equation}
-式~\eqref{eq:unison-2x2} 定量解释了钢琴同音弦的两个核心声学现象（图~\ref{fig:unison-bridge}）~\cite{Weinreich1977}：当双弦完全同频（$\Delta = 0$）时，反对称本征态 $(A_1,A_2)=(1,-1)$ 使两端剪力在琴桥处抵消、琴桥静止（$q=0$），形成逃逸桥端阻尼的\textbf{反相暗模}（$z_- = \bar{\omega}-\ii\gamma_0$），而同相明模 $(1,1)$ 以双倍桥阻尼 $\gamma_0 + 2\Gamma$ 快速辐射形成明亮起音；当调律师赋予双弦微小失谐 $0 < |\Delta| < \Gamma$ 时，$\operatorname{Re}z_+ = \operatorname{Re}z_- = \bar{\omega}$ 发生阻性\textbf{锁频}（无周期拍音起伏），同时慢支以 $\gamma_{\mathrm{slow}} \simeq \gamma_0 + \frac{\Delta^2}{2\Gamma} \ll \gamma_{\mathrm{fast}}$ 缓慢释放能量，构成钢琴特有的“先明快起音、后绵长歌唱余音（aftersound）”的双重衰减包络。
+这一双模耦合本征谱定量解释了钢琴同音弦的两个核心声学现象（图~\ref{fig:unison-bridge}）~\cite{Weinreich1977}：当双弦完全同频（$\Delta = 0$）时，反对称本征态 $(A_1,A_2)=(1,-1)$ 使两端剪力在琴桥处抵消、琴桥静止（$q=0$），形成逃逸桥端阻尼的\textbf{反相暗模}（$z_- = \bar{\omega}-\ii\gamma_0$），而同相明模 $(1,1)$ 以双倍桥阻尼 $\gamma_0 + 2\Gamma$ 快速辐射形成明亮起音；当调律师赋予双弦微小失谐 $0 < |\Delta| < \Gamma$ 时，$\operatorname{Re}z_+ = \operatorname{Re}z_- = \bar{\omega}$ 发生阻性\textbf{锁频}（无周期拍音起伏），同时慢支以 $\gamma_{\mathrm{slow}} \simeq \gamma_0 + \frac{\Delta^2}{2\Gamma} \ll \gamma_{\mathrm{fast}}$ 缓慢释放能量，构成钢琴特有的“先明快起音、后绵长歌唱余音（aftersound）”的双重衰减包络。
 
 \begin{figure}[H]
 \centering
@@ -412,7 +413,7 @@
 \label{fig:unison-bridge}
 \end{figure}
 
-\subsection{非谐性系数 \texorpdfstring{$B$}{B} 的物理标度律与强击非线性变调分界}
+\subsection{非谐性系数 \texorpdfstring{$B$}{B} 的物理标度律与大振幅非线性效应}
 
 将圆截面惯性矩 $I = \pi d^4/64$ 与截面积 $A = \pi d^2/4$ 代入式~\eqref{eq:geom-units}，引入轴向拉应力 $\sigma := T/A = 4T/(\pi d^2)$，可得非谐性系数在独立参数与恒定应力两种控制条件下的表达式（表~\ref{tab:B-scaling}）：
 \begin{equation}\label{eq:B-scaling}
@@ -437,7 +438,11 @@
 \end{tabularx}
 \end{table}
 
-需注意，重击起音瞬间的大振幅（$a_0 \sim 1\text{--}2\,\mathrm{mm}$）还会通过整体弧长伸长诱发空间均匀的动态张力增量 $\Delta T(t) = \frac{EA}{2L}\int_0^L y_x^2\,\dd x$（Kirchhoff 近似~\cite{Woinowsky1950,BankSujbert2005}），将第 $n$ 模态投影为硬化 Duffing 振子 $\ddot{q} + \omega_n^2 q + \beta_n q^3 = 0$（$\beta_n = EA k_n^4/(4\mu)$），产生随峰值振幅平方变化的瞬态非线性频移 $\frac{\Omega_n - \omega_n}{\omega_n} = \frac{3\beta_n a_0^2}{8\omega_n^2} + O(a_0^4)$（对 $440\,\mathrm{Hz}$ 典型钢丝，$a_0 \approx 1.09\,\mathrm{mm}$ 时上移约 $+1$ 音分）。这一效应随声衰减迅速回落，因此长窗余音中的分音非谐性完全由零振幅截距处的线性刚度系数 $B$ 决定。
+最后需要区分两个容易混淆的概念：音乐声学里所说的“泛音非谐性（inharmonicity）”，本质上仍是小振幅下的\textbf{线性空间色散}效应——受拉刚性弦方程 $\partial_t^2 y = c^2\partial_x^2 y - \kappa^2\partial_x^4 y$ 对位移 $y$ 完全线性，频率比 $f_n/f_1$ 偏离整数倍与振幅无关；而经典力学中真正意义上的\textbf{非谐振动（anharmonic / nonlinear oscillation，即非线性回复力导致的振幅依赖频移）}，则出现在强击起音瞬间的大振幅阶段（$a_0 \sim 1\text{--}2\,\mathrm{mm}$）~\cite{LandauElasticity,LandauMechanics}。其物理来源可直接由轴向应变写出：设弦上质点同时有轴向微位移 $u_x(x,t)$ 与横向位移 $y(x,t)$（两端轴向锁死 $u_x(0,t)=u_x(L,t)=0$），保留横向斜率二次项后的轴向总应变为 $\varepsilon_{\mathrm{ax}} = \partial_x u_x + \frac{1}{2}y_x^2$。由于钢丝中纵波声速（$\sqrt{E/\rho_{\mathrm{steel}}}\approx 5.1\,\mathrm{km/s}$）比横波波速（$c\approx 400\,\mathrm{m/s}$）快十余倍，轴向张力在横振动周期内近似沿整弦均匀平衡（$\partial_x\varepsilon_{\mathrm{ax}}\simeq 0$）；对 $[0,L]$ 积分消去 $u_x(L)-u_x(0)=0$，由胡克定律得到动态附加张力
+\[
+  \Delta T(t) = E A\,\varepsilon_{\mathrm{ax}}(t) = \frac{E A}{2L}\int_0^L y_x^2\,\dd x.
+\]
+将 $T \mapsto T + \Delta T(t)$ 代入横振动方程并取第 $n$ 阶驻波 $y(x,t) = q_n(t)\sin(k_n x)$（$k_n = n\pi/L$，$\int_0^L y_x^2\,\dd x = \frac{L}{2}k_n^2 q_n^2$），模态振幅便满足含三次非线性回复力的力学非谐振子方程 $\ddot{q}_n + \omega_n^2 q_n + \beta_n q_n^3 = 0$（其中 $\beta_n = \frac{EA k_n^4}{4\mu}$），从而产生正比于峰值振幅平方 $a_0^2$ 的瞬态非线性频移 $\frac{\Omega_n - \omega_n}{\omega_n} = \frac{3\beta_n a_0^2}{8\omega_n^2}$（对 $440\,\mathrm{Hz}$ 典型钢丝，强击 $a_0 \approx 1.1\,\mathrm{mm}$ 时瞬态偏高约 $+1$ 音分）\footnote{见朗道、栗弗席兹《弹性理论》§26（弦与细杆的大振幅非谐振动习题）~\cite{LandauElasticity}及《力学》§28（非谐振动）~\cite{LandauMechanics}：对对称三次非谐振子 $\ddot{q}_n + \omega_n^2 q_n + \beta_n q_n^3 = 0$，代入 $q_n(t) \simeq a_0\cos(\Omega_n t) + q_n^{(1)}(t)$，利用 $\cos^3(\Omega_n t) = \frac{3}{4}\cos(\Omega_n t) + \frac{1}{4}\cos(3\Omega_n t)$ 消除久期共振项，即得一阶振幅频移 $\Omega_n - \omega_n = \frac{3\beta_n}{8\omega_n}a_0^2$，代入 $\beta_n$ 与 $\omega_n^2$ 化为 $\frac{\Omega_n - \omega_n}{\omega_n} = \frac{3}{32}\frac{EA}{T(1+Bn^2)}(k_n a_0)^2$。}。这一真正非线性的变调随振幅衰减迅速消失，因此余音与调律中的泛音偏高完全由小振幅线性刚度系数 $B$ 主导。
 
 % ==================== SECTION 2 ====================
 \section{泛音拍频冲突、88 键整琴调律优化与雷尔斯巴克曲线}
@@ -790,7 +795,16 @@ Plath 消声室三角琴（同键不同次击键交叉预测） & $4\text{ 键}\
 \bibitem{LandauElasticity}
 L.~D. Landau and E.~M. Lifshitz,
 \emph{Theory of Elasticity}, 3rd ed., Course of Theoretical Physics Vol.~7
-(Pergamon Press, Oxford, 1986), \S\S 17, 20.
+(Pergamon Press, Oxford, 1986), \S\S 17, 20, and 26 (Problem).
+
+\bibitem{LandauMechanics}
+L.~D. Landau and E.~M. Lifshitz,
+\emph{Mechanics}, 3rd ed., Course of Theoretical Physics Vol.~1
+(Butterworth-Heinemann, Oxford, 1976), \S 28.
+
+\bibitem{WuChongshi}
+吴崇试、高春媛，
+《数学物理方法》（第 3 版），北京大学出版社，北京，2019，分离变量法（非齐次边界条件的齐次化）。
 
 \bibitem{FletcherRossing1991}
 N.~H. Fletcher and T.~D. Rossing,
@@ -836,16 +850,6 @@ in \emph{Proc. International Symposium on Musical Acoustics (ISMA)} (Barcelona, 
 G.~Weinreich,
 ``Coupled piano strings,''
 \emph{J. Acoust. Soc. Am.} \textbf{62}(6), 1474--1484 (1977).
-
-\bibitem{Woinowsky1950}
-S.~Woinowsky-Krieger,
-``The effect of an axial force on the vibration of hinged bars,''
-\emph{J. Appl. Mech.} \textbf{17}(1), 35--36 (1950).
-
-\bibitem{BankSujbert2005}
-B.~Bank and L.~Sujbert,
-``Generation of longitudinal vibrations in piano strings: From physics to sound synthesis,''
-\emph{J. Acoust. Soc. Am.} \textbf{117}(4), 2268--2278 (2005).
 
 \bibitem{Bernstein1978}
 A.~D. Bernstein,
