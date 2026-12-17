@@ -179,7 +179,7 @@ def fig2_tuning_optimization() -> None:
     ax1.plot(m_csv, pref42_c, color=CRIMSON, lw=1.7, ls="--", label="强化高阶八度权重 $(4,20,1,1)$")
     ax1.plot(m_csv, pref21_c, color=TEAL, lw=1.5, ls="-.", label="侧重基阶八度 $(8,0.5,1,1)$")
     ax1.plot(midi, gio2_cents, color=AMBER, lw=1.6, label="Giordano 感觉不协和度极小 ($n^{-2}$ 谱包络)")
-    ax1.plot(midi, minimax_box_cents, color=PURPLE, lw=1.15, alpha=0.82, label="$\\pm 10$ 音分盒约束最坏拍频 LP 解 ($6.253\\,\\mathrm{Hz}$)")
+    ax1.plot(midi, minimax_box_cents, color=PURPLE, lw=1.15, alpha=0.82, label="$\\pm 10$ 音分约束最大拍频 LP 解 ($6.253\\,\\mathrm{Hz}$)")
     ax1.scatter([69], [0.0], color="black", zorder=6, s=28)
     ax1.annotate("锚点 $\\mathrm{A}_4=440\\,\\mathrm{Hz}$", xy=(69, 0.0), xytext=(53, 3.8),
                  arrowprops=dict(arrowstyle="->", color="black", lw=0.8), fontsize=8.2)
@@ -193,21 +193,21 @@ def fig2_tuning_optimization() -> None:
     ax1.set_xlim(20, 109)
     ax1.set_ylim(-11.2, 11.2)
     ax1.grid(True)
-    ax1.set_title("(a) 88 键整琴调律有向多重图在不同目标下的 Railsback 曲线")
+    ax1.set_title("(a) 88 键整琴音程网络在不同目标下的 Railsback 曲线")
     ax1.legend(loc="upper left", framealpha=0.92, fontsize=7.4)
 
     # Panel (b): Pareto comparison across tuning methods from TUNING_COMPARISON.md
     methods = [
         ("十二平均律 (12-TET)", 1.795006, 24.619281, SLATE, "s", (-98, -6)),
         ("加权音分最小二乘", 1.166346, 10.418801, NAVY, "o", (8, -3)),
-        ("盒约束最坏拍频 LP", 2.169444, 6.252987, PURPLE, "D", (-42, 10)),
+        ("最大拍频线性规划 LP", 2.169444, 6.252987, PURPLE, "D", (-42, 10)),
         ("Rigaud 八度插值 ($\\kappa=0.55$)", 1.246196, 16.541252, TEAL, "^", (-20, 22)),
         ("Giordano 不协和度 ($n^{-2}$)", 1.456076, 16.531126, AMBER, "v", (10, 8)),
         ("Giordano 不协和度 ($n^{-3}$)", 1.353752, 15.994030, "#9C5B00", "<", (10, -14)),
         ("Hinrichsen 谱熵 ($n^{-2}$ 中位)", 2.222, 26.024, CRIMSON, "P", (-52, 9)),
     ]
     ax2.axhspan(0.0, 6.226082, color="#FADBD8", alpha=0.42,
-                label="变张力 13 边环不可行禁区 ($<6.226\\,\\mathrm{Hz}$)")
+                label="高音 13 步回路理论下界 ($<6.226\\,\\mathrm{Hz}$)")
     ax2.axhline(6.226082, color=CRIMSON, lw=1.2, ls="--")
     for name, c_rms, w_hz, col, mk, ofs in methods:
         ax2.scatter([c_rms], [w_hz], color=col, marker=mk, s=55, zorder=5, edgecolors="white", linewidths=0.5)
@@ -215,12 +215,12 @@ def fig2_tuning_optimization() -> None:
                      arrowprops=dict(arrowstyle="-", color=col, lw=0.6, alpha=0.65),
                      fontsize=7.9, color=col, fontweight="medium")
 
-    ax2.set_xlabel("316 条物理拍频边的加权音分残差 RMS (音分)")
-    ax2.set_ylabel("全琴最坏物理分音拍频 $\\max_e |(HF)_e|$ (Hz)")
+    ax2.set_xlabel("316 条受控分音边的加权音分残差 RMS (音分)")
+    ax2.set_ylabel("全琴最大分音拍频 (Hz)")
     ax2.set_xlim(1.0, 2.75)
     ax2.set_ylim(3.5, 29.0)
     ax2.grid(True)
-    ax2.set_title("(b) 同一 88 键刚性弦谱下各调律准则的帕累托权衡")
+    ax2.set_title("(b) 同一 88 键刚性弦谱下各调律方案的权衡关系")
     ax2.legend(loc="lower right", framealpha=0.93, fontsize=7.8)
 
     fig.savefig(FIG_DIR / "fig_tuning_optimization.pdf")
@@ -415,7 +415,7 @@ def fig5_excitation_and_bow() -> None:
     ax1.plot(n, 20.0 * np.log10(np.maximum(q_imp, 1e-4)), "o--", color=SLATE, lw=1.3, ms=4.5,
              label="理想冲量击弦 $|q_n|\\propto |\\sin(k_n a)|/\\omega_n$")
     ax1.plot(n, 20.0 * np.log10(np.maximum(q_felt, 1e-4)), "s-", color=NAVY, lw=1.9, ms=5.0,
-             label="有限接触毡槌击弦 ($\\tau_c = 0.22 T_1$ 低通滤波)")
+             label="有限接触毡槌击弦 ($t_{\\mathrm{c}} = 0.22 T_1$ 低通滤波)")
     ax1.plot(n, 20.0 * np.log10(np.maximum(q_pluck, 1e-4)), "^-", color=CRIMSON, lw=1.8, ms=5.2,
              label="三角形初位移拨弦 $|q_n|\\propto |\\sin(k_n a)|/n^2$")
     for node_n in (7, 14):
@@ -471,9 +471,9 @@ def fig5_excitation_and_bow() -> None:
     g2_arr = np.array(g_high_branch)
     g_min = np.minimum(g1_arr, g2_arr)
 
-    ax2.fill_between(a_grid, g_min, 0.14, color="#FCEAE8", alpha=0.45, label="线性自激失稳区 ($g > g_{\\mathrm{crit}}$)")
-    ax2.plot(a_grid, g1_arr, color=NAVY, lw=2.0, label="基模 Hopf 分支 ($\\Omega/\\omega_1 \\approx 1.000$)")
-    ax2.plot(a_grid, g2_arr, color=CRIMSON, lw=2.0, ls="--", label="二阶模 Hopf 分支 ($\\Omega/\\omega_1 \\approx 2.100$)")
+    ax2.fill_between(a_grid, g_min, 0.14, color="#FCEAE8", alpha=0.45, label="自激起振失稳区 ($g > g_{\\mathrm{crit}}$)")
+    ax2.plot(a_grid, g1_arr, color=NAVY, lw=2.0, label="基模起振分支 ($\\Omega/\\omega_1 \\approx 1.000$)")
+    ax2.plot(a_grid, g2_arr, color=CRIMSON, lw=2.0, ls="--", label="二阶模起振分支 ($\\Omega/\\omega_1 \\approx 2.100$)")
 
     a_star = math.acos(math.sqrt(3.0 / 8.0)) / math.pi
     g_star = 4.0 / 125.0
@@ -481,7 +481,7 @@ def fig5_excitation_and_bow() -> None:
                 color=[CRIMSON, PURPLE, NAVY], s=48, zorder=6, edgecolors="white", linewidths=0.7)
     ax2.annotate("$a=L/4$\n二阶模先起振", xy=(0.25, 0.030), xytext=(0.125, 0.052),
                  arrowprops=dict(arrowstyle="->", color=CRIMSON, lw=0.85), fontsize=7.9, color=CRIMSON)
-    ax2.annotate(f"双 Hopf 交接点\n$a_*/L\\approx {a_star:.4f},\\ g_*=0.032$",
+    ax2.annotate(f"两模等阈值交接点\n$a_*/L\\approx {a_star:.4f},\\ g_*=0.032$",
                  xy=(a_star, g_star), xytext=(0.21, 0.088),
                  arrowprops=dict(arrowstyle="->", color=PURPLE, lw=0.85), fontsize=7.9, color=PURPLE, fontweight="bold")
     ax2.annotate("$a=L/3$\n基模先起振", xy=(1.0 / 3.0, 0.0267), xytext=(0.355, 0.053),
@@ -492,7 +492,7 @@ def fig5_excitation_and_bow() -> None:
     ax2.set_xlim(0.08, 0.47)
     ax2.set_ylim(0.015, 0.135)
     ax2.grid(True)
-    ax2.set_title("(b) 持续弓擦负阻尼线性起振阈值与双 Hopf 模态交接")
+    ax2.set_title("(b) 持续弓擦负阻尼起振阈值与模态切换")
     ax2.legend(loc="upper right", framealpha=0.93, fontsize=7.7)
 
     fig.savefig(FIG_DIR / "fig_excitation_bow.pdf")
