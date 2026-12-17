@@ -25,7 +25,11 @@
 ---
 
 ## 研究进展
-**课程报告：** [报告正文](REPORT.md)与[复算和 PDF 构建说明](report/SUBMISSION.md)。[组内听辨说明](report/LISTENING_REVIEW.md)与正文分开；听辨材料是演示，不是已完成的感知实验。
+**完整 LaTeX 课程研究论文 PDF（含仓库全部核心数学定理、变张力 13 边环证书、三套公开实琴留出检验与本组 `C2–C6` 实琴测量整合版）：**
+- [正式排版 PDF：`paper/钢琴弦的非理想振动与调律_课程大作业第1题.pdf`](paper/钢琴弦的非理想振动与调律_课程大作业第1题.pdf)
+- [LaTeX 源码：`paper/piano_string_inharmonicity_and_tuning.tex`](paper/piano_string_inharmonicity_and_tuning.tex) 与 [矢量图生成脚本：`paper/generate_figures.py`](paper/generate_figures.py)
+
+**简版报告与离线验收：** [报告正文](REPORT.md)与[复算和 PDF 构建说明](report/SUBMISSION.md)。[组内听辨说明](report/LISTENING_REVIEW.md)与正文分开；听辨材料是演示，不是已完成的感知实验。
 
 - **调律：** [整琴拍频的 13 边证书](docs/TUNING.md)与[考虑分音幅度、衰减和时窗后的听辨对照](docs/BEAT_ENVELOPE.md)。
 - **实录：** [Iowa Steinway B](docs/IOWA_PILOT.md)与 [MAPS Yamaha 跨琴复核](docs/MAPS_CROSSCHECK.md)。留出比较也保留了两极点模型没有胜出的一例。
