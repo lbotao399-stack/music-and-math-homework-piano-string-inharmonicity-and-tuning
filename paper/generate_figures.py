@@ -123,7 +123,7 @@ def fig1_unison_and_nonlinear() -> None:
 
     ax2.fill_between(a_grid, jensen_lo, jensen_hi, color="#DCEEF2", alpha=0.75,
                      label="非渐近 Jensen 夹界 $[600\\log_2(1+\\frac{r}{2}),\\,600\\log_2(1+\\frac{3r}{4})]$")
-    ax2.plot(amp_arr, exact_arr, "o-", color=TEAL, lw=1.9, ms=4.2, label="精确椭圆积分周期频移 $1200\\log_2(\\Omega_1/\\omega_1)$")
+    ax2.plot(amp_arr, exact_arr, "o-", color=TEAL, lw=1.9, ms=4.2, label="椭圆积分周期频移 $1200\\log_2(\\Omega_1/\\omega_1)$")
     ax2.plot(amp_arr, weak_arr, "--", color=CRIMSON, lw=1.4, label="一阶弱非线性渐近 $\\frac{450}{\\ln 2}r \\propto a_0^2$")
     ax2.axhline(1.0, color=SLATE, lw=0.8, ls=":")
     a_1c = math.sqrt((1.0 * math.log(2.0) / 450.0) / r_coeff)
@@ -288,7 +288,7 @@ def fig3_B_multisource() -> None:
                 capsize=3.5, lw=1.4, zorder=7, label="本组实琴测量 C2–C5（42.7 ms 时域多正弦拟合 $\\pm 1\\sigma$，粗带为 Jackknife）")
     ax.errorbar([g1_midi[4]], [g1_B[4]], yerr=[g1_sig[4]], fmt="o", mfc="white", mec=CRIMSON,
                 ecolor=CRIMSON, mew=1.8, ms=7.2, capsize=3.5, zorder=8,
-                label="本组实琴测量 C6（仅 $n=1,2$ 两分音精确反演，无自由度冗余）")
+                label="本组实琴测量 C6（仅 $n=1,2$ 双分音代数反演，无自由度冗余）")
 
     offsets = [(-8, -15), (4, -14), (5, -14), (6, -13), (-58, 7)]
     for m, name, bv, ofs in zip(g1_midi, g1_names, g1_B, offsets):
@@ -505,7 +505,77 @@ def copy_group1_phyphox_figures() -> None:
     shutil.copy2(src_dir / "image2.png", FIG_DIR / "c2_c6_phyphox_deviations.png")
 
 
+def fig1_unison_bridge_split() -> None:
+    """Clean 2-panel figure for §1.4: (a) Unison frequency locking; (b) Bright/dark decay bifurcation."""
+    rows0, rows1 = [], []
+    with (ROOT / "data" / "unison-bridge.csv").open(encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            item = (
+                float(r["bare_difference_Hz"]),
+                float(r["exact_shift_Hz"]),
+                float(r["exact_decay_per_s"]),
+                float(r["frozen_shift_Hz"]),
+                float(r["frozen_decay_per_s"]),
+            )
+            if int(r["branch"]) == 0:
+                rows0.append(item)
+            else:
+                rows1.append(item)
+    rows0.sort()
+    rows1.sort()
+    df = np.array([x[0] for x in rows0])
+    sh0 = np.array([x[1] for x in rows0])
+    sh1 = np.array([x[1] for x in rows1])
+    dc0 = np.array([x[2] for x in rows0])
+    dc1 = np.array([x[2] for x in rows1])
+    fsh0 = np.array([x[3] for x in rows0])
+    fsh1 = np.array([x[3] for x in rows1])
+    fdc0 = np.array([x[4] for x in rows0])
+    fdc1 = np.array([x[4] for x in rows1])
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.4, 3.75))
+    fig.subplots_adjust(wspace=0.26, left=0.07, right=0.975, top=0.87, bottom=0.15)
+
+    df_split_exact = np.abs(sh1 - sh0)
+    df_split_frozen = np.abs(fsh1 - fsh0)
+    ax1.axvspan(0.0, 0.686, color="#E6EEF6", alpha=0.55, label="耦合锁频区 ($|\\Delta| < \\Gamma$)")
+    ax1.axvline(0.686, color=SLATE, lw=0.9, ls=":")
+    ax1.plot(df, df, color="#B0BAC5", lw=1.1, ls=":", label="无耦合裸频差基准 $\\Delta f_0$")
+    ax1.plot(df, df_split_frozen, color=TEAL, lw=2.2, ls="--", label="二模线性边界微扰解析解")
+    ax1.plot(df, df_split_exact, color=NAVY, lw=1.8, label="耦合边值数值解")
+    ax1.set_xlabel("双弦固定端裸频差 $\\Delta f_0$ (Hz)")
+    ax1.set_ylabel("耦合本征频率差 $|\\operatorname{Re}(z_+-z_-)|/(2\\pi)$ (Hz)")
+    ax1.set_xlim(0.0, 1.6)
+    ax1.set_ylim(-0.04, 1.62)
+    ax1.grid(True)
+    ax1.set_title("(a) 同音双弦经琴桥阻性耦合的锁频平台")
+    ax1.legend(loc="upper left", framealpha=0.93, fontsize=7.9)
+
+    ax2.axvspan(0.0, 0.686, color="#E6EEF6", alpha=0.55)
+    ax2.axvline(0.686, color=SLATE, lw=0.9, ls=":")
+    ax2.plot(df, np.maximum(fdc0, fdc1), color=AMBER, lw=2.1, ls="--", label="线性微扰：快衰减明模支 $\\gamma_{\\mathrm{fast}}$")
+    ax2.plot(df, np.minimum(fdc0, fdc1), color=CRIMSON, lw=2.1, ls="--", label="线性微扰：慢衰减余音支 $\\gamma_{\\mathrm{slow}}$")
+    ax2.plot(df, np.maximum(dc0, dc1), color=NAVY, lw=1.3, alpha=0.85, label="耦合边值数值解（两支）")
+    ax2.plot(df, np.minimum(dc0, dc1), color=NAVY, lw=1.3, alpha=0.85)
+    ax2.scatter([0.0], [0.0], color=CRIMSON, s=36, zorder=6)
+    ax2.annotate("反相暗模 ($A_1=-A_2$)\n琴桥静止 $q=0,\\ \\gamma_{\\mathrm{bridge}}=0$",
+                 xy=(0.02, 0.04), xytext=(0.24, 0.52),
+                 arrowprops=dict(arrowstyle="->", color=CRIMSON, lw=0.85),
+                 fontsize=7.9, color=CRIMSON)
+    ax2.set_xlabel("双弦固定端裸频差 $\\Delta f_0$ (Hz)")
+    ax2.set_ylabel("振幅衰减率 $\\gamma$ ($\\mathrm{s}^{-1}$)")
+    ax2.set_xlim(0.0, 1.6)
+    ax2.set_ylim(-0.18, 4.65)
+    ax2.grid(True)
+    ax2.set_title("(b) 明暗模态阻尼分岔与钢琴长余音机制")
+    ax2.legend(loc="upper right", framealpha=0.93, fontsize=7.8)
+
+    fig.savefig(FIG_DIR / "fig_unison_bridge.pdf")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
+    fig1_unison_bridge_split()
     fig1_unison_and_nonlinear()
     fig2_tuning_optimization()
     fig3_B_multisource()

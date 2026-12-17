@@ -25,7 +25,7 @@
 ---
 
 ## 研究进展
-**完整 LaTeX 课程研究论文 PDF（含仓库全部核心数学定理、变张力 13 边环证书、三套公开实琴留出检验与本组 `C2–C6` 实琴测量整合版）：**
+**完整 LaTeX 课程研究论文 PDF（14 页精炼版：无量纲几何单位与边界作用量谱理论、线性边界微扰双弦锁频、变张力 13 边环证书、三套公开实琴留出检验与本组 `C2–C6` 实琴测量整合版）：**
 - [正式排版 PDF：`paper/钢琴弦的非理想振动与调律_课程大作业第1题.pdf`](paper/钢琴弦的非理想振动与调律_课程大作业第1题.pdf)
 - [LaTeX 源码：`paper/piano_string_inharmonicity_and_tuning.tex`](paper/piano_string_inharmonicity_and_tuning.tex) 与 [矢量图生成脚本：`paper/generate_figures.py`](paper/generate_figures.py)
 

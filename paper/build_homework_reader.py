@@ -64,6 +64,9 @@ STANDALONE_TIKZ_PREAMBLE = r"""\documentclass[border=6pt]{standalone}
 \definecolor{slatebg}{HTML}{F8F9FA}
 \definecolor{slateborder}{HTML}{CBD3DA}
 \definecolor{inkgray}{HTML}{4A5560}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
 \begin{document}
 """
 
@@ -349,10 +352,46 @@ def parse_list_items(list_tex: str) -> tuple[bool, list[str]]:
     return is_enum, items
 
 
+def extract_footnotes(text: str) -> tuple[str, list[tuple[int, str]]]:
+    pat = r"\footnote{"
+    notes: list[tuple[int, str]] = []
+    while True:
+        idx = text.find(pat)
+        if idx < 0:
+            break
+        start = idx + len(pat)
+        depth = 1
+        pos = start
+        while pos < len(text) and depth > 0:
+            if text[pos] == "\\" and pos + 1 < len(text):
+                pos += 2
+                continue
+            if text[pos] == "{":
+                depth += 1
+            elif text[pos] == "}":
+                depth -= 1
+            pos += 1
+        inner = text[start : pos - 1].strip()
+        extract_footnotes.counter += 1
+        fno = extract_footnotes.counter
+        notes.append((fno, inner))
+        text = text[:idx] + f"__FN_MARK_{fno}__" + text[pos:]
+    return text, notes
+
+
+extract_footnotes.counter = 0
+
+
+def split_align_lines(align_body: str) -> list[str]:
+    lines = [ln.strip() for ln in re.split(r"\\\\(?:\s*\[[^\]]*\])?", align_body) if ln.strip()]
+    return lines
+
+
 def split_units(body: str) -> list[tuple[str, str]]:
     pat = re.compile(
         r"(\\subsection\*?\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}"
         r"|\\begin\{equation\}.*?\\end\{equation\}"
+        r"|\\begin\{align\}.*?\\end\{align\}"
         r"|\\\[.*?\\\]"
         r"|\\begin\{(?:itemize|enumerate)\})",
         flags=re.S,
@@ -379,6 +418,8 @@ def split_units(body: str) -> list[tuple[str, str]]:
             units.append(("subsec", tok))
         elif tok.startswith(r"\begin{equation}"):
             units.append(("eq", tok))
+        elif tok.startswith(r"\begin{align}"):
+            units.append(("align", tok))
         elif tok.startswith(r"\["):
             units.append(("disp", tok))
         pos = m.end()
@@ -467,16 +508,29 @@ def main() -> None:
     global_fig_no = 0
     global_tab_no = 0
 
+    def register_eqs_in_chunk(chunk_tex: str) -> None:
+        nonlocal global_eq_no
+        for eq_m in re.finditer(r"\\begin\{(equation|align)\}(.*?)\\end\{\1\}", chunk_tex, flags=re.S):
+            if eq_m.group(1) == "equation":
+                global_eq_no += 1
+                m_l = re.search(r"\\label\{([^}]+)\}", eq_m.group(2))
+                if m_l:
+                    label_map[m_l.group(1).strip()] = (f"ps-eq-{global_eq_no:02d}", str(global_eq_no))
+            else:
+                for aln in split_align_lines(eq_m.group(2)):
+                    if r"\nonumber" in aln or r"\notag" in aln:
+                        continue
+                    global_eq_no += 1
+                    m_l = re.search(r"\\label\{([^}]+)\}", aln)
+                    if m_l:
+                        label_map[m_l.group(1).strip()] = (f"ps-eq-{global_eq_no:02d}", str(global_eq_no))
+
     for s_num, stitle, s_bid, s_body in sections_raw:
         thm_no = 0
         pos = 0
         for m in env_pat.finditer(s_body):
             before = s_body[pos : m.start()]
-            for eq_m in re.finditer(r"\\begin\{equation\}(.*?)\\end\{equation\}", before, flags=re.S):
-                global_eq_no += 1
-                m_l = re.search(r"\\label\{([^}]+)\}", eq_m.group(1))
-                if m_l:
-                    label_map[m_l.group(1).strip()] = (f"ps-eq-{global_eq_no:02d}", str(global_eq_no))
+            register_eqs_in_chunk(before)
             etype, ebody = m.group(1), m.group(2)
             pos = m.end()
             if etype in ("theorem", "proposition"):
@@ -486,17 +540,9 @@ def main() -> None:
                 m_top = re.match(r"\s*(?:\[[^\]]*\])?\s*\\label\{([^}]+)\}", ebody)
                 if m_top:
                     label_map[m_top.group(1).strip()] = (t_bid, t_str)
-                for eq_m in re.finditer(r"\\begin\{equation\}(.*?)\\end\{equation\}", ebody, flags=re.S):
-                    global_eq_no += 1
-                    m_l = re.search(r"\\label\{([^}]+)\}", eq_m.group(1))
-                    if m_l:
-                        label_map[m_l.group(1).strip()] = (f"ps-eq-{global_eq_no:02d}", str(global_eq_no))
+                register_eqs_in_chunk(ebody)
             elif etype == "proof":
-                for eq_m in re.finditer(r"\\begin\{equation\}(.*?)\\end\{equation\}", ebody, flags=re.S):
-                    global_eq_no += 1
-                    m_l = re.search(r"\\label\{([^}]+)\}", eq_m.group(1))
-                    if m_l:
-                        label_map[m_l.group(1).strip()] = (f"ps-eq-{global_eq_no:02d}", str(global_eq_no))
+                register_eqs_in_chunk(ebody)
             elif etype == "figure":
                 global_fig_no += 1
                 m_l = re.search(r"\\label\{([^}]+)\}", ebody)
@@ -508,11 +554,7 @@ def main() -> None:
                 if m_l:
                     label_map[m_l.group(1).strip()] = (f"ps-tab-{global_tab_no:02d}", str(global_tab_no))
         tail = s_body[pos:]
-        for eq_m in re.finditer(r"\\begin\{equation\}(.*?)\\end\{equation\}", tail, flags=re.S):
-            global_eq_no += 1
-            m_l = re.search(r"\\label\{([^}]+)\}", eq_m.group(1))
-            if m_l:
-                label_map[m_l.group(1).strip()] = (f"ps-eq-{global_eq_no:02d}", str(global_eq_no))
+        register_eqs_in_chunk(tail)
 
     # Prepare build staging workspace
     work_dir = Path("/Users/libotao/.gemini/antigravity/brain/3f54f99a-ba4a-4140-8e40-2726c909c508/scratch/homework_reader_build")
@@ -595,12 +637,25 @@ def main() -> None:
                             "source": f"<strong>[{bno}]</strong> {clean_prose(btxt, label_map, bib_map)}",
                         })
                     continue
-                cl = clean_prose(content, label_map, bib_map)
+                content_no_fn, fnotes = extract_footnotes(content)
+                cl = clean_prose(content_no_fn, label_map, bib_map)
+                for fno, _ in fnotes:
+                    cl = cl.replace(f"__FN_MARK_{fno}__", f'<sup><a href="#ps-fn-{fno:02d}">[注{fno}]</a></sup>')
                 if cl:
                     b = {"id": next_id(), "type": "paragraph", "source": cl}
                     if parent_id:
                         b["parentId"] = parent_id
                     blocks.append(b)
+                for fno, ftxt in fnotes:
+                    fb = {
+                        "id": f"ps-fn-{fno:02d}",
+                        "type": "paragraph",
+                        "blockStyle": "quote",
+                        "source": f"<strong>[注{fno}]</strong> {clean_prose(ftxt, label_map, bib_map)}",
+                    }
+                    if parent_id:
+                        fb["parentId"] = parent_id
+                    blocks.append(fb)
             elif kind == "eq":
                 eq_cnt += 1
                 inner = re.sub(r"^\\begin\{equation\}|\\end\{equation\}$", "", content).strip()
@@ -610,6 +665,21 @@ def main() -> None:
                 if parent_id:
                     b["parentId"] = parent_id
                 blocks.append(b)
+            elif kind == "align":
+                inner_all = re.sub(r"^\\begin\{align\}|\\end\{align\}$", "", content).strip()
+                for aln in split_align_lines(inner_all):
+                    has_tag = not (r"\nonumber" in aln or r"\notag" in aln)
+                    aln_c = re.sub(r"\\(?:label\{[^}]+\}|nonumber|notag)", "", aln).strip()
+                    aln_c = re.sub(r"\s*&\s*", " ", aln_c).strip()
+                    aln_c = expand_math_macros(aln_c)
+                    if has_tag:
+                        eq_cnt += 1
+                        b = {"id": f"ps-eq-{eq_cnt:02d}", "type": "equation", "source": f"{aln_c} \\tag{{{eq_cnt}}}"}
+                    else:
+                        b = {"id": next_id("ps-disp"), "type": "equation", "source": aln_c}
+                    if parent_id:
+                        b["parentId"] = parent_id
+                    blocks.append(b)
             elif kind == "disp":
                 inner = expand_math_macros(content[2:-2].strip())
                 b = {"id": next_id("ps-disp"), "type": "equation", "source": inner}
@@ -726,7 +796,7 @@ def main() -> None:
 
     doc = {
         "id": "piano-string-inharmonicity-and-tuning-2026",
-        "title": "钢琴弦的非理想振动与调律：刚性弦变分谱理论、整琴有向图优化与三类弦乐器的动力学比较",
+        "title": "钢琴弦的非理想振动与调律：刚性弦作用量谱理论、整琴有向图优化与三类弦乐器的动力学比较",
         "language": "zh-CN",
         "chapterLevel": 1,
         "sourceType": "latex",
@@ -768,20 +838,20 @@ def main() -> None:
 
     fig_guides = {
         "figures/fig01.png": (
-            "弦端四类变分边界与双弦琴桥耦合图",
-            "左图对比固定端点位移下的铰支零弯矩、固支边界层抬升谱线与弹性转角弹簧单调插值；右图展示共享可动琴桥坐标的同音双弦，同相明模驱桥耗散，反相暗模剪力抵消使琴桥静止从而形成长余音。",
+            "受拉刚性弦连续介质微元与截面弯曲几何",
+            "左图展示轴向预张力 T 下微元弧长伸长及右端可动琴桥质量弹簧阻尼耦合坐标；右图展示中性轴弯曲下的纵向纤维正应变与圆截面惯性矩。",
         ),
         "figures/fig02.png": (
-            "双弦阻性锁频分岔与 Kirchhoff 几何伸长曲线",
-            "左图显示双弦裸频差低于零点六八六赫兹阈值时复本征频率实部严格锁频，虚部分裂为快衰减支与慢衰减余音支；右图显示大振幅几何伸长硬化 Duffing 基模频移随振幅平方上升，严格夹在非渐近 Jensen 上下界之间，在一毫米附近产生约一音分瞬态上漂。",
+            "同音双弦阻性琴桥耦合的锁频平台与阻尼分岔",
+            "左图显示双弦裸频差低于零点六八六赫兹阈值时复本征频率实部发生阻性锁频；右图显示虚部分裂为快衰减同相明模支与慢衰减反相暗模余音支。",
         ),
         "figures/fig03.png": (
-            "八十八键整琴调律曲线与多准则帕累托权衡",
-            "左图展示锚定 A 四等于四百四十赫兹下，不同权重最小二乘、感觉不协和度与盒约束线性规划导出的 S 形雷尔斯巴克拉伸曲线；右图在加权音分残差与最坏物理赫兹拍频二维平面对比七种方法，底部红色禁区标出变张力十三边环证明的六点二二六赫兹物理极限。",
+            "八十八键整琴调律曲线与多准则权衡",
+            "左图展示锚定 A 四等于四百四十赫兹下，不同权重最小二乘、感觉不协和度与盒约束线性规划导出的 S 形雷尔斯巴克拉伸曲线；右图在加权音分残差与最坏物理赫兹拍频平面对比七种方法，底部红色禁区标出变张力十三边环给出的六点二二六赫兹物理下界。",
         ),
         "figures/fig04.png": (
-            "变张力十六不等式折叠毕达哥拉斯刚度冲突环",
-            "顶部三条锚定边从 A 四传播频率下界至高音 E 七；下方十三条有向边在最高八度 C 七到 C 八内由六条上五度、六条下四度与一条下八度闭合，将毕达哥拉斯音差与高音钢弦刚度频移同向叠加，认证最坏拍频下界六点二二六零八二赫兹。",
+            "变张力十六边高音区毕达哥拉斯刚度冲突结构",
+            "顶部三条锚定边从 A 四传播频率下界至高音 E 七；下方十三条有向边在最高八度 C 七到 C 八内由六条上五度、六条下四度与一条下八度闭合，将毕达哥拉斯音差与高音钢弦刚度频移同向叠加，锁定最坏拍频下界六点二二六赫兹。",
         ),
         "figures/fig05.png": (
             "实琴 C 三快照频谱与泛音非谐性拟合",
@@ -789,17 +859,13 @@ def main() -> None:
         ),
         "figures/fig06.png": (
             "实琴 C 二至 C 六跨八度分音偏高曲线",
-            "横轴为泛音阶数 n，纵轴为相对无刚度截距的偏高音分数：随着音高从 C 二升至 C 六，非谐性曲线曲率逐级陡升，C 六在第二分音处偏高已逾十六音分，C 二在第二十分音处达三十五音分。",
+            "横轴为泛音阶数 n，纵轴为相对无刚度截距的偏高音分数：随着音高从 C 二升至 C 六，非谐性曲线曲率逐级陡升，C 六在第二分音处偏高逾十六音分，C 二在第二十分音处达三十五音分。",
         ),
         "figures/fig07.png": (
             "本组实测与三套公开实琴数据集的 B 跨琴对比",
-            "对数纵轴显示本组实测 C 二至 C 五的非谐性系数与 MAPS 立式琴、Iowa Steinway 三角琴及 Plath 消声室三角琴高度重合，清晰呈现低音缠铜弦压平区与中高音裸钢弦按弦长平方反比指数攀升的统一物理规律。",
+            "对数纵轴显示本组实测 C 二至 C 五的非谐性系数与 MAPS 立式琴、Iowa Steinway 三角琴及 Plath 消声室三角琴一致，呈现低音缠铜弦平滑区与中高音裸钢弦按弦长平方反比指数攀升的物理规律。",
         ),
         "figures/fig08.png": (
-            "三套公开实琴录音奇阶训练偶阶留出预测误差",
-            "左图显示 Steinway 四窗筛查键与消声室三角琴二十次击键留一击检验中，刚性弦模型使未见偶阶分音预测误差由逾十五音分降至一点八五音分；右图显示立式琴邻键刚度盲迁移在二十八个目标偶键中的二十七键上显著胜出。",
-        ),
-        "figures/fig09.png": (
             "击弦拨弦模态包络与持续弓擦双 Hopf 起振相图",
             "左图对比同一刚性弦七分之一弦长处冲量击弦、毡槌低通击弦与三角形拨弦的模态振幅包络及第七、十四阶节点消隐；右图展示持续弓擦速度弱化负阻尼下基模与二阶模临界增益随弓点位置在零点二九零二处发生双 Hopf 交接。",
         ),
@@ -841,17 +907,17 @@ def main() -> None:
                 cov = {"columns": ["B", "2:1", "4:2", "6:3", "8:4", "典型音区"], "workedRows": [1, 2, 3, 4], "remainingRows": "四个量级的八度无拍拉伸数据全部覆盖。"}
             elif "最坏拍频" in hdr:
                 segs = [
-                    ("表三在同一套八十八键刚性弦谱与三百一十六条物理拍频边上评测八种调律方案：十二平均律最坏拍频高达二十四点六一九赫兹；有向图加权音分最小二乘将音分均方根降至一点一六六音分，最坏拍频为十点四一九赫兹。", [{"row": 1, "col": 4}, {"row": 2, "col": 2}, {"row": 2, "col": 4}]),
-                    ("施加正负十音分盒约束的精确赫兹极小极大线性规划与无盒规划达到完全相同的六点二五三赫兹对偶最优下界，同时保持音高偏移可接受；文献八度插值、感觉不协和度与谱熵方法则各自优化其目标泛函，最坏拍频介于十六至三十一赫兹。", [{"row": 3, "col": 1}, {"row": 4, "col": 4}, {"row": 6, "col": 2}, {"row": 8, "col": 4}]),
+                    ("表三在同一套八十八键刚性弦谱与三百一十六条物理拍频边上评测六种代表性调律准则：十二平均律最坏拍频高达二十四点六一九赫兹；有向图加权音分最小二乘将音分均方根降至一点一六六音分，最坏拍频为十点四一九赫兹。", [{"row": 1, "col": 4}, {"row": 2, "col": 2}, {"row": 2, "col": 4}]),
+                    ("施加正负十音分盒约束的最坏赫兹拍频线性规划将最坏拍频压至六点二五三赫兹，逼近高音十三边环物理下界；文献八度插值、感觉不协和度与谱熵方法则各自优化对应感知目标，最坏拍频介于十六至三十一赫兹。", [{"row": 3, "col": 1}, {"row": 3, "col": 4}, {"row": 5, "col": 2}, {"row": 6, "col": 4}]),
                 ]
-                cov = {"columns": ["调律准则", "盒状态", "音分RMS", "拍频RMS", "最坏拍频"], "workedRows": [1, 2, 3, 4, 5, 6, 7, 8], "remainingRows": "八行基准调律对照全部覆盖。"}
+                cov = {"columns": ["调律准则", "盒状态", "音分RMS", "拍频RMS", "最坏拍频"], "workedRows": [1, 2, 3, 4, 5, 6], "remainingRows": "六行代表性调律对照全部覆盖。"}
             elif "Jackknife" in hdr:
                 segs = [
                     ("表四汇总本组实琴 C 二至 C 六五键四十二点六七毫秒时域多正弦拟合参数，同时列出无刚度截距 f 星与实际基频 f 一：C 三信噪比最优，八条分音拟合得 B 为一点二一五加减零点一零六乘十的负四次方，刀切区间一点二零至一点二四。", [{"row": 1, "col": 5}, {"row": 2, "col": 2}, {"row": 2, "col": 5}, {"row": 2, "col": 9}]),
-                    ("从 C 二到 C 五，B 单调升至六点五零乘十的负四次方；C 六仅测得前两条分音，自由度为零，精确反演得四十六点八三乘十的负四次方，且实际基频比截距高出四点零四音分。", [{"row": 3, "col": 5}, {"row": 4, "col": 5}, {"row": 5, "col": 2}, {"row": 5, "col": 5}]),
+                    ("从 C 二到 C 五，B 单调升至六点五零乘十的负四次方；C 六仅测得前两条分音，自由度为零，双分音代数反演得四十六点八三乘十的负四次方，且实际基频比截距高出四点零四音分。", [{"row": 3, "col": 5}, {"row": 4, "col": 5}, {"row": 5, "col": 2}, {"row": 5, "col": 5}]),
                 ]
                 cov = {"columns": ["琴键", "f_*", "f_1", "截距偏差", "基频偏差", "B", "sigma_B", "分音数", "约化卡方", "Jackknife"], "workedRows": [1, 2, 3, 4, 5], "remainingRows": "五个实测琴键全部覆盖。"}
-            elif "实琴数据集与检验协议" in hdr:
+            elif "实琴数据集与" in hdr:
                 segs = [
                     ("表五汇总三套多秒公开实琴录音在未参与拟合的偶阶分音上的盲留出检验：Steinway 四窗筛查三键与 MAPS 三力度复核均显著优于谐波基线，其中 A 三至 A 四实测偶阶八度伸展差二点三九音分，与奇阶预测二点五一音分仅差零点一二音分。", [{"row": 1, "col": 3}, {"row": 2, "col": 3}, {"row": 2, "col": 4}]),
                     ("在 MAPS 全琴二十八个可评目标偶键的邻键刚度盲迁移中均方根误差由九点一六降至一点九二音分；在 Plath 消声室三角琴二十次击键留一击检验中二十次全部改善，误差由十五点零五降至一点八五音分。", [{"row": 3, "col": 2}, {"row": 3, "col": 3}, {"row": 4, "col": 2}, {"row": 4, "col": 3}]),
@@ -859,10 +925,10 @@ def main() -> None:
                 cov = {"columns": ["数据集与协议", "样本规模", "谐波RMS", "刚性弦RMS", "关键指标"], "workedRows": [1, 2, 3, 4], "remainingRows": "四组盲留出实验全部覆盖。"}
             else:
                 segs = [
-                    ("表六从能量输入、动力系统定性分类、施力位置作用、谱线位置与谐和性五个维度对比三类弦乐器：击弦与拨弦在激励结束后同属被动自治线性衰减系统，施力位置仅改变模态包络而不改变非谐固有频率。", [{"row": 1, "col": 1}, {"row": 2, "col": 1}, {"row": 2, "col": 2}, {"row": 4, "col": 1}]),
-                    ("吉他比钢琴接近谐波源于其弦细或模量低使 B 小一至两个量级；拉弦乐器则由弓毛粘滑摩擦持续反馈维持主动非线性极限环，将全部稳态声谱严格锁入共同基频的整数倍谐波格点。", [{"row": 5, "col": 2}, {"row": 2, "col": 3}, {"row": 4, "col": 3}, {"row": 5, "col": 3}]),
+                    ("表六从激励方式与动力系统分类、施力位置作用、谱线位置及泛音谐和性四个维度对比三类弦乐器：击弦与拨弦在激励结束后同属被动自治线性衰减系统，施力位置仅改变模态包络而不改变非谐固有频率。", [{"row": 1, "col": 1}, {"row": 1, "col": 2}, {"row": 2, "col": 1}, {"row": 3, "col": 1}]),
+                    ("吉他比钢琴接近谐波源于其弦细或模量低使 B 小一至两个量级；拉弦乐器则由弓毛粘滑摩擦持续反馈维持主动非线性极限环，将全部稳态声谱严格锁入共同基频的整数倍谐波格点。", [{"row": 4, "col": 2}, {"row": 1, "col": 3}, {"row": 3, "col": 3}, {"row": 4, "col": 3}]),
                 ]
-                cov = {"columns": ["维度", "击弦乐器", "拨弦乐器", "拉弦乐器"], "workedRows": [1, 2, 3, 4, 5], "remainingRows": "五维动力学与谐和性比较全部覆盖。"}
+                cov = {"columns": ["比较维度", "击弦乐器", "拨弦乐器", "拉弦乐器"], "workedRows": [1, 2, 3, 4], "remainingRows": "四维动力学与谐和性比较全部覆盖。"}
 
             plans.append({
                 "blockId": bid,
@@ -905,7 +971,7 @@ def main() -> None:
             {
                 "reviewed": True,
                 "source": str(TEX_PATH),
-                "notes": "Verified all 40 numbered equations, 9 figures, 6 tables, KaTeX strict rendering, internal links, and zero defensive disclaimers.",
+                "notes": "Verified all 31 numbered equations, 8 figures, 6 tables, Ostrogradsky footnote block, KaTeX strict rendering, internal links, and zero defensive disclaimers.",
             },
             ensure_ascii=False,
             indent=2,
