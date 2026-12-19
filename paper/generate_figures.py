@@ -554,11 +554,11 @@ def fig1_unison_bridge_split() -> None:
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.2, 3.15))
     fig.subplots_adjust(wspace=0.25, left=0.07, right=0.975, top=0.86, bottom=0.17)
 
-    ax1.axvspan(0.0, 1.0, color="#ECEFF2", alpha=0.85, label="锁频区 ($|\\hat{\\Delta}|/\\hat{\\Gamma} < 1$)")
-    ax1.axvline(1.0, color=SLATE, lw=0.9, ls=":")
-    ax1.plot(u, u, color="#9AA5B1", lw=1.0, ls=":", label="无耦合裸频差 $\\hat{\\Delta}/\\hat{\\Gamma}$")
-    ax1.plot(u, split_frozen_nd, color="black", lw=1.9, ls="--", label="二能级微扰解析解")
-    ax1.plot(u, split_exact_nd, color=NAVY, lw=1.6, label="耦合边值数值解")
+    ax1.axvspan(0.0, 1.0, color="#E8F0F8", alpha=0.80, label="锁频区 ($|\\hat{\\Delta}|/\\hat{\\Gamma} < 1$)")
+    ax1.axvline(1.0, color=SLATE, lw=0.95, ls=":")
+    ax1.plot(u, u, color="#94A3B8", lw=1.1, ls=":", label="无耦合裸频差 $\\hat{\\Delta}/\\hat{\\Gamma}$")
+    ax1.plot(u, split_frozen_nd, color=AMBER, lw=2.0, ls="--", label="二能级微扰解析解")
+    ax1.plot(u, split_exact_nd, color=NAVY, lw=1.8, label="耦合边值数值解")
     ax1.set_xlabel("无量纲裸失谐比 $\\hat{\\Delta}/\\hat{\\Gamma}$")
     ax1.set_ylabel("无量纲耦合频差 $|\\operatorname{Re}(\\hat{z}_+-\\hat{z}_-)|/(2\\hat{\\Gamma})$")
     ax1.set_xlim(0.0, 2.32)
@@ -567,12 +567,12 @@ def fig1_unison_bridge_split() -> None:
     ax1.set_title("(a) 阻性琴桥耦合的锁频平台")
     ax1.legend(loc="upper left", framealpha=0.94, fontsize=7.8)
 
-    ax2.axvspan(0.0, 1.0, color="#ECEFF2", alpha=0.85)
-    ax2.axvline(1.0, color=SLATE, lw=0.9, ls=":")
-    ax2.plot(u, dc_fast_frozen_nd, color="black", lw=1.8, ls="--", label="微扰快衰减明模 $\\hat{\\gamma}_{\\mathrm{fast}}/\\hat{\\Gamma}$")
-    ax2.plot(u, dc_slow_frozen_nd, color=CRIMSON, lw=1.9, ls="--", label="微扰慢衰减暗模 $\\hat{\\gamma}_{\\mathrm{slow}}/\\hat{\\Gamma}$")
-    ax2.plot(u, dc_fast_exact_nd, color=NAVY, lw=1.3, alpha=0.85, label="耦合边值数值解")
-    ax2.plot(u, dc_slow_exact_nd, color=NAVY, lw=1.3, alpha=0.85)
+    ax2.axvspan(0.0, 1.0, color="#E8F0F8", alpha=0.80)
+    ax2.axvline(1.0, color=SLATE, lw=0.95, ls=":")
+    ax2.plot(u, dc_fast_frozen_nd, color=TEAL, lw=2.0, ls="--", label="微扰快衰减明模 $\\hat{\\gamma}_{\\mathrm{fast}}/\\hat{\\Gamma}$")
+    ax2.plot(u, dc_slow_frozen_nd, color=CRIMSON, lw=2.0, ls="--", label="微扰慢衰减暗模 $\\hat{\\gamma}_{\\mathrm{slow}}/\\hat{\\Gamma}$")
+    ax2.plot(u, dc_fast_exact_nd, color=NAVY, lw=1.35, alpha=0.82, label="耦合边值数值解")
+    ax2.plot(u, dc_slow_exact_nd, color=NAVY, lw=1.35, alpha=0.82)
     ax2.scatter([0.0], [0.0], color=CRIMSON, s=30, zorder=6)
     ax2.annotate("反对称暗模 ($A_1=-A_2$)\n桥位移为 0，辐射阻尼抵消",
                  xy=(0.02, 0.02), xytext=(0.14, 0.56),
@@ -591,101 +591,197 @@ def fig1_unison_bridge_split() -> None:
 
 
 def fig_octave_beat_stretch() -> None:
-    """2-panel journal figure for §2.1 (Comments 21 & 22):
-    (a) Physical schematic of octave partial misalignment, beat generation, and residual 4:2 conflict;
-    (b) Quantitative curves of single-octave beatless stretch Delta_{2k:k}(B, B) vs dispersion B.
+    """2-panel publication-grade color figure for §2.1:
+    (a) 'Lifted' 2D piano-keyboard & overtone lattice schematic showing partials drifting above
+        the integer harmonic grid (1 F_i, 2 F_i, 3 F_i, 4 F_i), 2:1 beat mismatch, and residual 4:2 gap;
+    (b) Quantitative curves of single-octave beatless stretch Delta_{2k:k}(B, B) vs dispersion B,
+        with explicit horizontal human perceptual beat-detection threshold band.
     """
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.6, 3.30))
-    fig.subplots_adjust(wspace=0.25, left=0.115, right=0.975, top=0.86, bottom=0.17)
+    from matplotlib.patches import FancyBboxPatch, Rectangle
 
-    # Panel (a): Schematic partial alignment diagram (exaggerated shifts for visual clarity)
-    ax1.set_xlim(0.68, 4.98)
-    ax1.set_ylim(0.28, 3.72)
-    ax1.set_yticks([3.0, 2.0, 1.0])
-    ax1.set_yticklabels(["低音键 $i$\n分音谱", "未拉伸高音键\n($F_j = 2F_i$)", "按 $2:1$ 拉伸\n($+\\Delta_{2:1}$)"])
-    ax1.set_xticks([1.0, 2.0, 3.0, 4.0])
-    ax1.set_xticklabels(["$F_i$", "$2F_i$", "$3F_i$", "$4F_i$"])
-    ax1.set_xlabel("归一化频率轴（色散频移放大示意）")
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.1, 4.15), gridspec_kw={"width_ratios": [1.14, 1.0]})
+    fig.subplots_adjust(wspace=0.23, left=0.065, right=0.98, top=0.88, bottom=0.14)
 
-    for k in (1.0, 2.0, 3.0, 4.0):
-        ax1.axvline(k, color="#CBD2D9", lw=0.9, ls=":")
-    for y0 in (1.0, 2.0, 3.0):
-        ax1.axhline(y0, color="#E4E7EB", lw=0.8)
+    # ==================== Panel (a): Lifted Keyboard-Overtone Lattice ====================
+    ax1.set_xlim(-0.35, 8.35)
+    ax1.set_ylim(-0.08, 5.38)
+    ax1.set_yticks([1.0, 2.0, 3.0, 4.0])
+    ax1.set_yticklabels(["$1F_i$", "$2F_i$", "$3F_i$", "$4F_i$"])
+    ax1.set_xticks([])
+    ax1.set_ylabel("上方泛音频率格点 $f / F_i$（虚线为理想整数倍格子）")
+    ax1.set_xlabel("下方钢琴琴键序列（一个八度：低音键 $i$ $\\longrightarrow$ 高八度键 $j = i+12$）", labelpad=6)
 
-    # Exaggerated shifts: a2 -> +0.18, a3 -> +0.40, a4 -> +0.74
-    s2, s3, s4 = 0.19, 0.41, 0.74
-    # Row y=3.0: Low key i partials (n=1, 2, 3, 4)
-    low_pos = [(1.0, "$f_{i,1}$"), (2.0 + s2, "$f_{i,2}$"), (3.0 + s3, "$f_{i,3}$"), (4.0 + s4, "$f_{i,4}$")]
-    for xp, lbl in low_pos:
-        ax1.plot([xp, xp], [3.0, 3.42], color="black", lw=2.2)
-        ax1.scatter([xp], [3.42], color="black", s=22, zorder=5)
-        ax1.text(xp, 3.47, lbl, ha="center", va="bottom", fontsize=8.0)
+    # Soft background tint for lifted overtone lattice space above keyboard
+    ax1.axhspan(0.88, 5.38, color="#F8FAFC", zorder=0)
 
-    # Row y=2.0: Unstretched high key j (Fj = 2 Fi): fj,1 = 2.0, fj,2 = 4.0 + 2*0.11 (say s2_hi ~ s2)
-    hi_unstretched = [(2.0, "$f_{j,1}$"), (4.0 + s2, "$f_{j,2}$")]
-    for xp, lbl in hi_unstretched:
-        ax1.plot([xp, xp], [2.0, 2.40], color=SLATE, lw=2.0, ls="--")
-        ax1.scatter([xp], [2.40], color=SLATE, s=20, zorder=5)
-        ax1.text(xp - 0.08, 2.44, lbl, ha="center", va="bottom", fontsize=7.9, color=SLATE)
-    # Highlight 2:1 beat gap between 2.0 and 2.0+s2
-    ax1.axvline(2.0 + s2, ymin=0.22, ymax=0.84, color=CRIMSON, lw=0.85, ls="--", alpha=0.65)
-    ax1.annotate("", xy=(2.0 + s2, 2.22), xytext=(2.0, 2.22),
-                 arrowprops=dict(arrowstyle="<->", color=CRIMSON, lw=1.1))
-    ax1.text(2.0 + 0.5 * s2 + 0.34, 2.18, "产生拍频 $|f_{i,2}-f_{j,1}|$", fontsize=7.6, color=CRIMSON, va="center")
+    # 2D integer lattice grid lines in the space above the keyboard
+    for k_grid in (1.0, 2.0, 3.0, 4.0):
+        ax1.axhline(k_grid, color="#94A3B8", lw=1.0, ls="--", alpha=0.72, zorder=1)
+    for xw in range(8):
+        ax1.plot([xw + 0.5, xw + 0.5], [0.88, 5.05], color="#CBD5E1", lw=0.75, ls=":", alpha=0.75, zorder=1)
 
-    # Row y=1.0: Stretched high key j by Delta_{2:1}: fj,1 = 2.0 + s2 (aligned!), fj,2 = 4.0 + 2*s2 + s2_own ~ 4.0 + 0.42 < 4.0 + s4
-    xp_j2_st = 4.0 + 0.40
-    ax1.plot([2.0 + s2, 2.0 + s2], [1.0, 1.42], color=NAVY, lw=2.2)
-    ax1.scatter([2.0 + s2], [1.42], color=NAVY, s=22, zorder=5)
-    ax1.text(2.0 + s2, 1.46, "$f_{j,1}=f_{i,2}$（无拍）", ha="center", va="bottom", fontsize=7.7, color=NAVY)
+    # Draw 8 white piano keys (C, D, E, F, G, A, B, C') across x in [0, 8] and y in [0.02, 0.84]
+    key_names = ["$i$\n($\\mathrm{C}$)", "$\\mathrm{D}$", "$\\mathrm{E}$", "$\\mathrm{F}$",
+                 "$\\mathrm{G}$", "$\\mathrm{A}$", "$\\mathrm{B}$", "$j$\n($\\mathrm{C}'$)"]
+    for idx in range(8):
+        if idx == 0:
+            fc, ec, lw_k, tc = "#D6EAF8", "#1F4E79", 1.5, "#1F4E79"
+        elif idx == 7:
+            fc, ec, lw_k, tc = "#D1F2EB", "#147D64", 1.5, "#0E6251"
+        else:
+            fc, ec, lw_k, tc = "#FFFFFF", "#475569", 0.95, "#64748B"
+        rect = FancyBboxPatch((idx + 0.04, 0.03), 0.92, 0.80,
+                              boxstyle="round,pad=0.0,rounding_size=0.06",
+                              facecolor=fc, edgecolor=ec, linewidth=lw_k, zorder=3)
+        ax1.add_patch(rect)
+        ax1.text(idx + 0.5, 0.25 if idx in (0, 7) else 0.23, key_names[idx],
+                 ha="center", va="center", fontsize=7.6 if idx in (0, 7) else 7.2,
+                 color=tc, fontweight="bold" if idx in (0, 7) else "normal", zorder=4)
 
-    ax1.plot([xp_j2_st, xp_j2_st], [1.0, 1.42], color=NAVY, lw=2.2)
-    ax1.scatter([xp_j2_st], [1.42], color=NAVY, s=22, zorder=5)
-    ax1.axvline(4.0 + s4, ymin=0.22, ymax=0.84, color=CRIMSON, lw=0.85, ls="--", alpha=0.65)
-    ax1.annotate("", xy=(4.0 + s4, 1.24), xytext=(xp_j2_st, 1.24),
-                 arrowprops=dict(arrowstyle="<->", color=CRIMSON, lw=1.1))
-    ax1.text(0.5 * (xp_j2_st + 4.0 + s4), 0.72, "$4:2$ 仍差 $\\Delta_{4:2}-\\Delta_{2:1}>0$",
-             ha="center", va="top", fontsize=7.6, color=CRIMSON)
-    ax1.set_title("(a) 八度分音偏高失配与拉伸冲突示意")
+    # Draw 5 black keys at boundaries idx = 1, 2, 4, 5, 6
+    for b_pos in (1.0, 2.0, 4.0, 5.0, 6.0):
+        brect = FancyBboxPatch((b_pos - 0.27, 0.34), 0.54, 0.50,
+                               boxstyle="round,pad=0.0,rounding_size=0.04",
+                               facecolor="#1E293B", edgecolor="#0F172A", linewidth=0.8, zorder=5)
+        ax1.add_patch(brect)
+        # Subtle top sheen on black keys
+        sheen = Rectangle((b_pos - 0.21, 0.40), 0.42, 0.40,
+                          facecolor="#334155", edgecolor="none", alpha=0.45, zorder=5)
+        ax1.add_patch(sheen)
 
-    # Panel (b): Quantitative curves Delta_{2k:k}(B, B) vs B (matching Table 2)
-    b_grid = np.logspace(-4.3, -2.15, 250)
+    # Separator shelf right above piano keys
+    ax1.axhline(0.86, color="#475569", lw=1.1, zorder=4)
+
+    # Subtle intermediate white-key fundamentals (D..B) showing smooth pitch staircase in space above keys
+    semi_offsets = [0, 2, 4, 5, 7, 9, 11, 12]
+    inter_x = [idx + 0.5 for idx in range(1, 7)]
+    inter_f1 = [2.0 ** (semi_offsets[idx] / 12.0) for idx in range(1, 7)]
+    inter_f2 = [2.0 * f1 * 1.07 for f1 in inter_f1]
+    ax1.plot([0.5] + inter_x + [7.24], [1.0] + inter_f1 + [2.0], color="#94A3B8", lw=0.9, ls=":", alpha=0.65, zorder=2)
+    ax1.scatter(inter_x, inter_f1, color="#94A3B8", s=16, alpha=0.65, zorder=3)
+    ax1.scatter(inter_x[:4], inter_f2[:4], color="#CBD5E1", s=13, alpha=0.55, zorder=2)
+
+    # ---- Column above Low Key i (x_i = 0.50) ----
+    xi = 0.50
+    # Exaggerated dispersion shifts above integer grid: +0, +0.26, +0.54, +0.92 (proportional to n^2 - 1)
+    yi_ideal = [1.0, 2.0, 3.0, 4.0]
+    yi_actual = [1.00, 2.26, 3.54, 4.90]
+    ax1.plot([xi, xi], [0.86, 4.95], color="#1F4E79", lw=1.3, alpha=0.35, zorder=2)
+
+    # Hollow circles on exact integer grid + upward shift arrows + solid navy stiff-string partials
+    ax1.scatter([xi] * 4, yi_ideal, s=42, facecolors="white", edgecolors="#64748B", linewidths=1.15, zorder=5)
+    for n_idx, (y0, ya) in enumerate(zip(yi_ideal, yi_actual), start=1):
+        if ya > y0 + 0.02:
+            ax1.annotate("", xy=(xi, ya - 0.05), xytext=(xi, y0 + 0.04),
+                         arrowprops=dict(arrowstyle="-|>", color="#C0392B", lw=1.25, mutation_scale=9), zorder=6)
+        ax1.scatter([xi], [ya], s=54, color="#1F4E79", edgecolors="white", linewidths=0.7, zorder=7)
+
+    lbl_bg = dict(boxstyle="round,pad=0.10", facecolor="#F8FAFC", edgecolor="none", alpha=0.92)
+    ax1.text(xi + 0.16, 1.03, "$f_{i,1}=F_i$", fontsize=7.8, color="#1F4E79", va="bottom", fontweight="bold", bbox=lbl_bg, zorder=8)
+    ax1.text(xi + 0.16, 2.33, "$f_{i,2}$（偏高 $+a_2$）", fontsize=7.7, color="#1F4E79", va="bottom", fontweight="bold", bbox=lbl_bg, zorder=8)
+    ax1.text(xi + 0.16, 3.54, "$f_{i,3}$（$+a_3$）", fontsize=7.7, color="#1F4E79", va="center", fontweight="bold", bbox=lbl_bg, zorder=8)
+    ax1.text(xi + 0.16, 4.96, "$f_{i,4}$（$+a_4\\propto 15B_i$）", fontsize=7.7, color="#1F4E79", va="bottom", fontweight="bold", bbox=lbl_bg, zorder=8)
+
+    # ---- Two sub-columns above High Key j (x = 7.5): unstretched 2:1 (xj0) vs stretched +Delta_{2:1} (xjs) ----
+    xj0 = 7.16
+    xjs = 7.82
+    ax1.plot([xj0, xj0], [0.86, 4.30], color="#64748B", lw=1.1, ls="--", alpha=0.45, zorder=2)
+    ax1.plot([xjs, xjs], [0.86, 4.60], color="#147D64", lw=1.3, alpha=0.45, zorder=2)
+
+    # Unstretched high key j (F_j = 2 F_i): fj,1 = 2.00 (on integer grid!), fj,2 = 4.22
+    yj0_1, yj0_2 = 2.00, 4.22
+    ax1.scatter([xj0, xj0], [yj0_1, yj0_2], s=46, facecolors="#E2E8F0", edgecolors="#475569", linewidths=1.3, zorder=6)
+    ax1.text(xj0 - 0.15, yj0_1 - 0.14, "未拉伸 $f_{j,1}=2F_i$", fontsize=7.4, color="#475569", ha="right", va="top", bbox=lbl_bg)
+    ax1.text(xj0 - 0.16, yj0_2 - 0.06, "未拉伸 $f_{j,2}$", fontsize=7.2, color="#475569", ha="right", va="top", bbox=lbl_bg)
+
+    # Stretched high key j (+Delta_{2:1}): fj,1' = yi_actual[1] = 2.26 (beatless 2:1!), fj,2' = 4.54 (< 4.90!)
+    yjs_1 = yi_actual[1]
+    yjs_2 = 4.54
+    ax1.scatter([xjs, xjs], [yjs_1, yjs_2], s=54, color="#147D64", edgecolors="white", linewidths=0.7, zorder=7)
+
+    # ---- Horizontal comparison bridges & shaded mismatch bands across the octave ----
+    # 1) 2:1 mismatch band (between y = 2.00 and y = 2.26)
+    ax1.fill_between([xi, xj0], yj0_1, yi_actual[1], color="#FADBD8", alpha=0.52, zorder=2)
+    ax1.plot([xi, xjs], [yi_actual[1], yjs_1], color="#147D64", lw=1.45, ls="--", zorder=5)
+    ax1.annotate("", xy=(4.45, yi_actual[1]), xytext=(4.45, yj0_1),
+                 arrowprops=dict(arrowstyle="<->", color="#B8332A", lw=1.25), zorder=6)
+    ax1.text(4.32, 2.08, "僵守 $2:1$ 产生拍频 $|f_{i,2}-f_{j,1}|$",
+             fontsize=7.4, color="#922B21", ha="right", va="center", fontweight="bold",
+             bbox=dict(boxstyle="round,pad=0.11", facecolor="#FDEDEC", edgecolor="#E6B0AA", lw=0.55))
+    ax1.text(7.76, yjs_1 + 0.14, "拉伸 $+\\Delta_{2:1}$：\n$f'_{j,1}=f_{i,2}$ 无拍",
+             fontsize=7.3, color="#0E6251", ha="right", va="bottom", fontweight="bold", bbox=lbl_bg)
+
+    # 2) 4:2 residual mismatch band (between yjs_2 = 4.54 and yi_actual[3] = 4.90)
+    ax1.fill_between([xi, xjs], yjs_2, yi_actual[3], color="#FDEBD0", alpha=0.62, zorder=2)
+    ax1.plot([xi, xjs], [yi_actual[3], yi_actual[3]], color="#C0392B", lw=1.0, ls=":", alpha=0.8, zorder=4)
+    ax1.plot([4.15, xjs], [yjs_2, yjs_2], color="#147D64", lw=1.0, ls=":", alpha=0.8, zorder=4)
+    ax1.annotate("", xy=(5.48, yi_actual[3]), xytext=(5.48, yjs_2),
+                 arrowprops=dict(arrowstyle="<->", color="#B85D00", lw=1.25), zorder=6)
+    ax1.text(5.34, 4.72, "$4:2$ 仍留高阶差 $\\Delta_{4:2}-\\Delta_{2:1}>0$",
+             fontsize=7.6, color="#9C4A00", ha="right", va="center", fontweight="bold",
+             bbox=dict(boxstyle="round,pad=0.16", facecolor="#FEF5E7", edgecolor="#F5CBA7", lw=0.6))
+    ax1.annotate("拉伸后 $f'_{j,2}$", xy=(xjs, yjs_2 + 0.05), xytext=(7.95, 5.02),
+                 ha="right", va="bottom", fontsize=7.3, color="#0E6251", fontweight="bold",
+                 arrowprops=dict(arrowstyle="->", color="#147D64", lw=0.9), bbox=lbl_bg, zorder=8)
+
+    # Small legend badge for hollow vs solid markers
+    ax1.scatter([3.45], [3.16], s=36, facecolors="white", edgecolors="#64748B", linewidths=1.1, zorder=6)
+    ax1.text(3.62, 3.16, "理想整数倍格点 ($B=0$)", fontsize=7.3, color="#475569", va="center")
+    ax1.scatter([3.45], [2.84], s=44, color="#1F4E79", edgecolors="white", linewidths=0.6, zorder=6)
+    ax1.text(3.62, 2.84, "刚性弦真实偏高泛音 ($B>0$)", fontsize=7.3, color="#1F4E79", va="center")
+
+    ax1.set_title("(a) “升维”琴键—泛音格点偏离与八度拍频冲突")
+
+    # ==================== Panel (b): Quantitative Stretch & Human Perceptual Threshold ====================
+    b_grid = np.logspace(-4.25, -2.12, 260)
     def a_n(b_arr: np.ndarray, n: int) -> np.ndarray:
         return 600.0 * np.log2((1.0 + b_arr * (n ** 2)) / (1.0 + b_arr))
 
+    # Shaded human sub-threshold floor (< 1.5 cents) & threshold horizontal line
+    thresh_c = 1.5
+    ax2.axhspan(0.10, thresh_c, color="#E8F6F3", alpha=0.72, zorder=0)
+    ax2.axhline(thresh_c, color="#B8332A", lw=1.55, ls="--", zorder=4)
+    ax2.text(7.2e-3, thresh_c * 1.13, "人耳八度听拍辨识阈值（$\\approx 1.5$ 音分）",
+             fontsize=7.6, color="#922B21", ha="right", va="bottom", fontweight="bold",
+             bbox=dict(boxstyle="round,pad=0.14", facecolor="#FDEDEC", edgecolor="#E6B0AA", lw=0.55))
+    ax2.text(1.75e-3, 0.21, "人耳难辨微拍区（$<1.5$ 音分，余音内无需显著拉伸）",
+             fontsize=7.3, color="#117864", ha="center", va="center", fontweight="bold")
+
     styles = [
-        (1, "$2:1$（高音主导）", "black", "-"),
-        (2, "$4:2$（中音常用）", NAVY, "--"),
-        (3, "$6:3$（低音常用）", TEAL, "-."),
-        (4, "$8:4$（极低音辅助）", CRIMSON, ":"),
+        (1, "$2:1$（高音主导）", "#1F4E79", "-", "o"),
+        (2, "$4:2$（中音常用）", "#147D64", "--", "s"),
+        (3, "$6:3$（低音常用）", "#D97706", "-.", "^"),
+        (4, "$8:4$（极低音辅助）", "#C0392B", ":", "D"),
     ]
     b_marks = np.array([1.0e-4, 4.0e-4, 1.0e-3, 5.0e-3])
-    for k_idx, lbl, col, ls in styles:
+    for k_idx, lbl, col, ls, mk in styles:
         curve = a_n(b_grid, 2 * k_idx) - a_n(b_grid, k_idx)
-        ax2.plot(b_grid, curve, color=col, lw=1.8, ls=ls, label=lbl)
+        ax2.plot(b_grid, curve, color=col, lw=2.05, ls=ls, label=lbl, zorder=5)
         pts = a_n(b_marks, 2 * k_idx) - a_n(b_marks, k_idx)
-        ax2.scatter(b_marks, pts, color=col, s=18, zorder=5)
+        ax2.scatter(b_marks, pts, color=col, marker=mk, s=30, edgecolors="white", linewidths=0.6, zorder=6)
 
-    for bm, rlbl, ypos in [
-        (1.0e-4, "低音缠铜", 0.14),
-        (4.0e-4, "中音区", 0.14),
-        (1.0e-3, "中高音", 0.14),
-        (5.0e-3, "高音短弦", 0.14),
+    # Clean vertical register guide lines + non-overlapping top pill labels
+    for bm, rlbl in [
+        (1.0e-4, "低音\n缠铜"),
+        (4.0e-4, "中音\n裸钢"),
+        (1.0e-3, "中高\n过渡"),
+        (5.0e-3, "高音\n短弦"),
     ]:
-        ax2.axvline(bm, color="#CBD2D9", lw=0.85, ls="--")
-        ax2.text(bm * 1.05, ypos, rlbl, rotation=90, ha="left", va="bottom", fontsize=7.3, color=SLATE)
+        ax2.axvline(bm, color="#94A3B8", lw=0.85, ls=":", zorder=2)
+        ax2.text(bm, 430.0, rlbl, ha="center", va="top", fontsize=7.1, color="#334155",
+                 bbox=dict(boxstyle="round,pad=0.14", facecolor="#F1F5F9", edgecolor="#CBD5E1", lw=0.5), zorder=7)
 
     ax2.set_xscale("log")
     ax2.set_yscale("log")
-    ax2.set_xlim(6e-5, 8.2e-3)
-    ax2.set_ylim(0.11, 260.0)
-    ax2.set_yticks([0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200])
-    ax2.set_yticklabels(["0.2", "0.5", "1", "2", "5", "10", "20", "50", "100", "200"])
+    ax2.set_xlim(5.8e-5, 8.2e-3)
+    ax2.set_ylim(0.11, 495.0)
+    ax2.set_yticks([0.2, 0.5, 1, 1.5, 5, 10, 20, 50, 100, 200])
+    ax2.set_yticklabels(["0.2", "0.5", "1", "1.5", "5", "10", "20", "50", "100", "200"])
     ax2.set_xlabel("色散系数 $B$（对数刻度）")
     ax2.set_ylabel("单八度无拍拉伸 $\\Delta_{2k:k}(B,B)$ (音分)")
-    ax2.grid(True, which="major", alpha=0.32)
-    ax2.set_title("(b) 不同分音对的单八度无拍拉伸量（双对数）")
-    ax2.legend(loc="upper left", framealpha=0.94, fontsize=7.5)
+    ax2.grid(True, which="major", alpha=0.30)
+    ax2.set_title("(b) 单八度无拍拉伸量与人耳听拍阈值")
+    ax2.legend(loc="upper left", bbox_to_anchor=(0.01, 0.84), framealpha=0.94, fontsize=7.4)
 
     fig.savefig(FIG_DIR / "fig_octave_beat_stretch.pdf")
     plt.close(fig)
