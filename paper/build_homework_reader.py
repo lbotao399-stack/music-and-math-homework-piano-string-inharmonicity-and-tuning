@@ -646,6 +646,22 @@ def main() -> None:
                 "source": "<strong>关键词：</strong>" + clean_prose(kw_txt, label_map, bib_map),
             })
 
+    m_contrib = re.search(r"\\textbf\{工作分配：\}\s*\\begin\{itemize\}(?:\[[^\]]*\])?(.*?)\\end\{itemize\}", front_matter, flags=re.S)
+    if m_contrib:
+        blocks.append({
+            "id": "ps-callout-contrib",
+            "type": "callout",
+            "source": "<strong>工作分配</strong>",
+        })
+        c_items = [it.strip() for it in re.split(r"\\item\b", m_contrib.group(1)) if it.strip()]
+        for c_idx, c_it in enumerate(c_items, start=1):
+            blocks.append({
+                "id": f"ps-contrib-item-{c_idx}",
+                "type": "paragraph",
+                "parentId": "ps-callout-contrib",
+                "source": "• " + clean_prose(c_it, label_map, bib_map),
+            })
+
     for s_num, stitle, s_bid, _ in sections_raw:
         pfx = f"第 {s_num} 节　" if s_num.isdigit() else (f"附录 {s_num}　" if s_num else "")
         blocks.append({

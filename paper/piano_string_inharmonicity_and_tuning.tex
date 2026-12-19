@@ -76,14 +76,29 @@
 \begin{document}
 
 \maketitle
-\vspace{-10pt}
+\vspace{-18pt}
 
 \begin{abstract}
-\noindent 真实钢琴钢弦具有抗弯刚度，高阶泛音向上偏离基频的整数倍，使严格按理论整数频率比调音的音程产生拍音。我们从受拉弹性细杆的有效作用量出发，推导了刚性弦各阶模态的频率公式以及色散参数对几何与材料参数的标度律；在此基础上建立整琴音程拍频的全局损失函数优化模型，复现并解释了高音偏高、低音偏低的雷尔斯巴克（Railsback）调律曲线。进一步，我们通过简洁的物理建模对比阐明了击弦、拨弦与持续拉弦三类乐器在泛音谐和性上的本质差异，并对实琴泛音谱进行了测量与跨琴对照，实验结果与理论模型相符。
+\noindent 真实钢琴钢弦具有抗弯刚度，高阶泛音向上偏离基频的整数倍，使严格按理论整数频率比调音的音程产生拍音。我们从受拉弹性细杆的有效作用量出发，推导了刚性弦各阶模态的频率公式以及色散参数对几何与材料参数的标度律；在此基础上建立整琴音程拍频的全局损失函数优化模型，复现并解释了高音偏高、低音偏低的雷尔斯巴克（Railsback）调律曲线。进一步，我们通过物理建模对比阐明了击弦、拨弦与持续拉弦三类乐器在泛音谐和性上的本质差异，并对实琴泛音谱进行了测量与跨琴对照，实验结果与理论模型相符。
 
 \smallskip
 \noindent\textbf{关键词：}抗弯刚度；Euler--Bernoulli 细杆；空间色散；琴桥耦合；雷尔斯巴克曲线；粘滑自激振动
 \end{abstract}
+
+\vspace{-2pt}
+\begin{center}
+\setlength{\fboxsep}{5.5pt}%
+\setlength{\fboxrule}{0.45pt}%
+\fbox{\begin{minipage}{0.88\textwidth}\footnotesize\linespread{1.16}\selectfont
+\noindent\textbf{工作分配：}
+\begin{itemize}[leftmargin=1.4em,itemsep=1.2pt,topsep=1.8pt,parsep=0pt]
+  \item 黄祉宾、王一尧进行实际乐器的傅里叶分析，验证理论模型；
+  \item 王申睿、李博滔进行刚性弦作用量、本征谱的分析，雷尔斯巴克曲线的数学分析、弦乐器泛音机制的数学推导；
+  \item 朱珂瑶、李博滔进行了内容整理和报告撰写、可视化优化。
+\end{itemize}
+\end{minipage}}
+\end{center}
+\vspace{-3pt}
 
 % ==================== SECTION 1 ====================
 \section{刚性弦的作用量与本征谱}
@@ -311,7 +326,7 @@
   f_* = \frac{1}{2L}\sqrt{\frac{T}{\mu}},\qquad
   B = \frac{\pi^2 E I}{T L^2}.
 \end{equation}
-调律与声学测量直接对齐的基准音高是第一分音（实际基频）$f_1 = f_*\sqrt{1+B}$。以 $f_1$ 归一化，第 $n$ 分音相对整数倍 $n f_1$ 的音分偏高（$1\text{ 八度}=1200\text{ 音分}$）为
+调律与声学测量对齐的基准音高是第一分音（实际基频）$f_1 = f_*\sqrt{1+B}$。以 $f_1$ 归一化，第 $n$ 分音相对整数倍 $n f_1$ 的音分偏高（$1\text{ 八度}=1200\text{ 音分}$）为
 \begin{equation}\label{eq:an-exact}
   \frac{f_n}{n f_1} = \sqrt{\frac{1 + B n^2}{1 + B}},\qquad
   a_n(B) := 1200\log_2\!\left(\frac{f_n}{n f_1}\right) = 600\log_2\!\left(\frac{1 + B n^2}{1 + B}\right).
@@ -329,7 +344,7 @@
 \begin{equation}\label{eq:clamped-transcendental}
   \cos\sigma - \frac{\pi}{2\sqrt{B}\,\hat{\omega}}\tanh\rho\,\sin\sigma = \sech\rho.
 \end{equation}
-当 $B \ll 1$ 且 $\sqrt{B}\,n \ll 1$ 时，$\sech\rho = \mathcal{O}(\ee^{-\pi/\sqrt{B}})\to 0$、$\tanh\rho\simeq 1$，方程化为 $\tan\sigma \simeq \frac{2\sqrt{B}}{\pi}\hat{\omega} \simeq 2\sqrt{B}\,n$，解得 $\sigma \simeq n\pi(1 + 2\sqrt{B}/\pi)$，即两端准局域边界层使有效弦长内缩 $\frac{2\sqrt{B}}{\pi}$，给出 $f_n^{\mathrm{DDDD}}/f_n^{\mathrm{DNDN}} = 1 + 2\sqrt{B}/\pi + \mathcal{O}(B + B^{3/2}n^2)$~\cite{Fletcher1964}。因比例因子 $1 + 2\sqrt{B}/\pi$ 与阶数 $n$ 无关，在以 $f_1$ 定音时直接被预张力吸收，\texttt{DDDD} 与 \texttt{DNDN} 的分音相对偏高 $a_n(B)$ 相差不足 $0.1$ 音分。
+当 $B \ll 1$ 且 $\sqrt{B}\,n \ll 1$ 时，$\sech\rho = \mathcal{O}(\ee^{-\pi/\sqrt{B}})\to 0$、$\tanh\rho\simeq 1$，方程化为 $\tan\sigma \simeq \frac{2\sqrt{B}}{\pi}\hat{\omega} \simeq 2\sqrt{B}\,n$，解得 $\sigma \simeq n\pi(1 + 2\sqrt{B}/\pi)$，即两端准局域边界层使有效弦长内缩 $\frac{2\sqrt{B}}{\pi}$，给出 $f_n^{\mathrm{DDDD}}/f_n^{\mathrm{DNDN}} = 1 + 2\sqrt{B}/\pi + \mathcal{O}(B + B^{3/2}n^2)$~\cite{Fletcher1964}。因比例因子 $1 + 2\sqrt{B}/\pi$ 与阶数 $n$ 无关，在以 $f_1$ 定音时被预张力吸收，\texttt{DDDD} 与 \texttt{DNDN} 的分音相对偏高 $a_n(B)$ 相差不足 $0.1$ 音分。
 
 \begin{figure}[H]
 \centering
@@ -391,7 +406,7 @@
 
 上述结果表明端点转角夹紧几乎不改变相对泛音列；然而，无论是 \texttt{DNDN} 还是 \texttt{DDDD}，两端横向位移被完全锁死后边界机械功恒为零，既\textbf{无法解释琴弦向音板辐射声能引起的模态衰减}，也\textbf{无法解释中高音同音多弦（unison）之间的耦合锁频与长余音}~\cite{Weinreich1977,EgeChaigne2007}。要刻画这两项物理效应，必须放开右端横向位移而采用琴桥可动模型（\texttt{DNNN}，同时因转角效应已被张力吸收而无需保留扭簧）。
 
-在琴桥可动（\texttt{DNNN}）条件下，可用有效能量泛函的一阶微扰直接求出琴桥耦合频移。将单频振动 $\hat{y}(\hat{x},\hat{t}) = Y(\hat{x})\ee^{-\ii\hat{\omega}\hat{t}}$（归一化为 $\int_0^1 Y^2\,\dd\hat{x}=1$）代入前文的体作用量 $\hat{S}_{\mathrm{bulk}}$、琴桥边界作用量 $\hat{S}_{\partial}$（$\hat{k}_{0,1}=0$）与耗散函数 $\hat{\mathcal{R}}$，本征平方频率 $\hat{\omega}^2$ 由如下有效谱泛函的驻值给出：
+在琴桥可动（\texttt{DNNN}）条件下，可用有效能量泛函的一阶微扰求得琴桥耦合频移。将单频振动 $\hat{y}(\hat{x},\hat{t}) = Y(\hat{x})\ee^{-\ii\hat{\omega}\hat{t}}$（归一化为 $\int_0^1 Y^2\,\dd\hat{x}=1$）代入前文的体作用量 $\hat{S}_{\mathrm{bulk}}$、琴桥边界作用量 $\hat{S}_{\partial}$（$\hat{k}_{0,1}=0$）与耗散函数 $\hat{\mathcal{R}}$，本征平方频率 $\hat{\omega}^2$ 由如下有效谱泛函的驻值给出：
 \begin{equation}\label{eq:H-eff-functional}
   \mathcal{H}_{\mathrm{eff}}[Y;\hat{\omega}]
   = \int_0^1 \dd\hat{x}\,\left[(\partial_{\hat{x}} Y)^2 + \frac{B}{\pi^2}(\partial_{\hat{x}}^2 Y)^2\right]
@@ -414,14 +429,14 @@
   = \frac{1}{2\hat{\omega}_n^{(0)}}\langle\mathcal{H}_{\mathrm{var}}\rangle
   = -\frac{\hat{\omega}_n^{(0)}(1 + B n^2)\Bigl\{\bigl[\hat{K}_b - \hat{M}_b(\hat{\omega}_n^{(0)})^2\bigr] + \ii\hat{R}_b\hat{\omega}_n^{(0)}\Bigr\}}{\bigl[\hat{K}_b - \hat{M}_b(\hat{\omega}_n^{(0)})^2\bigr]^2 + \bigl(\hat{R}_b\hat{\omega}_n^{(0)}\bigr)^2}.
 \end{equation}
-在低于音板高频局域共振的常规工作频段内，琴桥静态刚度占绝对主导（$\hat{K}_b \sim 10^3\text{--}10^4 \gg \hat{M}_b(\hat{\omega}_n^{(0)})^2,\,\hat{R}_b\hat{\omega}_n^{(0)},\,1$），上式大幅简化，给出清晰可读的最终无量纲复本征频率 $\hat{\omega}_n = \hat{\omega}_n^{(0)} + \delta\hat{\omega}_n$：
+在低于音板高频局域共振的常规工作频段内，琴桥静态刚度占主导（$\hat{K}_b \sim 10^3\text{--}10^4 \gg \hat{M}_b(\hat{\omega}_n^{(0)})^2,\,\hat{R}_b\hat{\omega}_n^{(0)},\,1$），上式化为无量纲复本征频率 $\hat{\omega}_n = \hat{\omega}_n^{(0)} + \delta\hat{\omega}_n$：
 \begin{equation}\label{eq:bridge-gamma}
   \hat{\omega}_n
   \simeq n\pi\sqrt{1 + B n^2}\left(1 - \frac{1 + B n^2}{\hat{K}_b}\right) - \ii\,\hat{\Gamma}_n,\qquad
   \hat{\Gamma}_n := -\operatorname{Im}\delta\hat{\omega}_n
   \simeq \frac{\hat{R}_b}{\hat{K}_b^2}\,n^2\pi^2(1 + B n^2)^2 \ge 0.
 \end{equation}
-可以看到：实部中的常数比例因子 $1 - \hat{K}_b^{-1}$ 在定音时被张力吸收，残余色散修正 $-\frac{B}{\hat{K}_b}n^2$ 对中音弦 $a_8$ 的影响不足 $0.3$ 音分，因而简支频率公式仍极准确；虚部则给出显式的声辐射衰减率 $\hat{\Gamma}_n \propto n^2(1+Bn^2)^2$，直接解释了高阶泛音比基频辐射更快、衰减更迅速的听感特征。
+上述耦合频移的表达式形式上颇为繁复，但在长波有效近似阶（$B n^2 \ll 1,\ \hat{K}_b^{-1}\ll 1$）下提取出与阶数 $n$ 无关的整体重整化因子 $1 - \hat{K}_b^{-1}$ 后，其实部仍归结为 $\operatorname{Re}\hat{\omega}_n \simeq n\pi(1-\hat{K}_b^{-1})\sqrt{1 + B' n^2}$（其中有效色散系数 $B' = B(1 - 2/\hat{K}_b) - 2\pi^2\hat{M}_b/\hat{K}_b^2$）：这是因为在远离琴桥局域共振的低频区，空间反演对称性（波矢 $k_n\to -k_n$）与低波矢解析性限制了约化色散关系 $\bigl[\operatorname{Re}\hat{\omega}_n/(n\pi)\bigr]^2$ 只能按 $n^2$ 的偶次幂解析展开，自动保证了 $1 + B' n^2$ 展开形式的普适性。定量上，常数比例因子 $1 - \hat{K}_b^{-1}$ 在定音时被张力吸收，残余修正 $B' - B$ 对中音弦 $a_8$ 的影响不足 $0.3$ 音分；虚部则给出声辐射衰减率 $\hat{\Gamma}_n \propto n^2(1+Bn^2)^2$，解释了高阶泛音比基频辐射更快、衰减更迅速的听感特征。
 
 进一步，中高音每个琴键同时敲击共享同一马钉的同音多弦。对两根无量纲裸频率近简并的刚性弦（$\hat{\omega}_{1,2} = \bar{\hat{\omega}} \pm \hat{\Delta}$，弦内耗阻尼 $\hat{\gamma}_0$），共享桥位移 $Y_{\mathrm{bridge}}(1)$ 由两弦端剪力之和共同驱动，在阻性主导区给出同一耗散耦合率 $\hat{\Gamma} = \hat{\Gamma}_n > 0$。在二能级子空间内，无量纲复本征频率 $\hat{z}$ 满足\footnote{物理上这是一个典型的二能级近简并耦合系统（与耦合摆的“对称/反对称模”、晶格振动的“声学支/光学支”结构同源）；其独特之处在于耦合项 $-\ii\hat{\Gamma}$ 来自共享辐射通道的耗散虚耦合，因而在 $|\hat{\Delta}|<\hat{\Gamma}$ 内产生实部锁频与虚部衰减率分岔。}：
 \begin{equation}\label{eq:unison-2x2}
@@ -548,6 +563,7 @@ $5.0\times 10^{-3}$ & $12.82$ & $49.48$ & $105.17$ & $173.70$ & 高音短弦区�
   \item \textbf{高音区显著偏高（短弦 $B\propto (d/L)^2$ 急剧上升主导）}：$\mathrm{C}_6\text{--}\mathrm{C}_8$ 短弦使 $B$ 跃升至 $5\times 10^{-3}\text{--}1.7\times 10^{-2}$。高音高次泛音极弱，调律主要对齐 $2:1$ 分音对，但此时仅 $2:1$ 单八度拉伸已达 $10\text{--}15$ 音分（图~\ref{fig:railsback-mechanism}(a) 右），从中音锚点逐八度向上累加，使高音端上扬 $+20$ 至 $+30$ 音分。
   \item \textbf{低音区显著偏低（音板尺寸远小于低音波长，听辨转向 $4:2,\ 6:3$ 高阶分音）}：低音缠铜弦已将 $B$ 压回 $(1\text{--}5)\times 10^{-4}$；若在低音区仍只对齐 $2:1$，低音端仅微降约 $3$ 音分（图~\ref{fig:railsback-mechanism}(b) 虚线），无法形成 S 形下半支。实际物理原因在于：钢琴音板尺寸（约 $1\text{--}2\,\mathrm{m}$）远小于低音基频（$27.5\text{--}65\,\mathrm{Hz}$）在空气中的声波波长（$\lambda = c_{\mathrm{air}}/f \approx 5.3\text{--}12.5\,\mathrm{m}$），基频声辐射极弱且人耳在低频辨拍迟钝，调律师向下调低音八度时实际捕捉的是能量落在中频敏感区的 $4:2, 6:3, 8:4$ 高阶分音对（单八度拉伸 $6\text{--}15$ 音分），加上偏高泛音簇对主观音高感知的牵引~\cite{Giordano2015,Jaatinen2022}，自中音逐八度向下反向累加出 $-20$ 至 $-30$ 音分的下沉。
 \end{enumerate}
+总而言之，由色散偏高 $a_n(B)\propto B(n^2-1)$ 可见，雷尔斯巴克曲线两端的陡峭弯曲分别由两个因子主导：低音部分变陡峭是因为听辨调用了高阶分音（$n$ 大），而高音部分变陡峭则是因为短弦的色散系数本身很大（$B$ 大）。
 
 % ==================== SECTION 3 ====================
 \section{三类弦乐器的泛音机制对比}
@@ -727,7 +743,7 @@ $5.0\times 10^{-3}$ & $12.82$ & $49.48$ & $105.17$ & $173.70$ & 高音短弦区�
 % ==================== SECTION 4 ====================
 \section{实琴泛音谱测量与检验}
 
-我们实验测量的目标是：直接测出真实钢琴在低、中、高不同音区的各阶泛音频率 $f_n$，提取各琴键的色散系数 $B$，以此检验刚性弦频率公式是否成立，并核实 $B$ 从低音缠铜弦到高音短弦随音高递增的全音域标度趋势。实验手法上，我们在实琴上逐键弹奏跨越五个八度的单音 $\mathrm{C}_2\text{--}\mathrm{C}_6$ 并录制声波波形，从时域波形中提取各阶分音频率 $f_1, f_2, \dots, f_n$，再用前文推导的简支刚性弦频率关系
+我们实验测量的目标是：测定真实钢琴在低、中、高不同音区的各阶泛音频率 $f_n$，提取各琴键的色散系数 $B$，以此检验刚性弦频率公式是否成立，并核实 $B$ 从低音缠铜弦到高音短弦随音高递增的全音域标度趋势。实验手法上，我们在实琴上逐键弹奏跨越五个八度的单音 $\mathrm{C}_2\text{--}\mathrm{C}_6$ 并录制声波波形，从时域波形中提取各阶分音频率 $f_1, f_2, \dots, f_n$，再用前文推导的简支刚性弦频率关系
 \begin{equation*}
   f_n = n f_*\sqrt{1 + B n^2}
 \end{equation*}
@@ -753,7 +769,7 @@ $\mathrm{C}_6$ & $1043.344$ & $1045.784$ & $-1.2\text{ c}$ & $46.8\pm 1.0\phanto
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.65\textwidth]{figures/c3_phyphox_spectrum_fit.png}
+\includegraphics[width=0.60\textwidth]{figures/c3_phyphox_spectrum_fit.png}
 \caption{本组实琴 $\mathrm{C}_3$ 键实测泛音谱与刚性弦公式拟合（图中 $f_0\equiv f_*$）。(a) $14$ 条可辨泛音谱峰；(b) 实测 $f_n/n$ 随阶数 $n$ 的单调上弯与理论拟合曲线（$R^2=0.987$）。}
 \label{fig:c3-phyphox}
 \end{figure}
@@ -762,11 +778,11 @@ $\mathrm{C}_6$ & $1043.344$ & $1045.784$ & $-1.2\text{ c}$ & $46.8\pm 1.0\phanto
 
 \begin{figure}[H]
 \centering
-\begin{minipage}[c]{0.45\textwidth}
+\begin{minipage}[c]{0.415\textwidth}
   \centering
   \includegraphics[width=\textwidth]{figures/c2_c6_phyphox_deviations.png}
 \end{minipage}\hspace{0.03\textwidth}%
-\begin{minipage}[c]{0.45\textwidth}
+\begin{minipage}[c]{0.415\textwidth}
   \centering
   \includegraphics[width=\textwidth]{figures/fig_B_multisource_side.pdf}
 \end{minipage}
@@ -778,7 +794,7 @@ $\mathrm{C}_6$ & $1043.344$ & $1045.784$ & $-1.2\text{ c}$ & $46.8\pm 1.0\phanto
 \section{结论}
 
 \begin{enumerate}[label=（\arabic*）,leftmargin=2.2em,itemsep=1.5pt,topsep=2pt]
-  \item \textbf{有效作用量、本征谱与琴桥耦合}：在几何单位制（$S = S_0\hat{S}$，$S_0 = T L^2/c$）下，受拉细杆的最低阶高阶导数有效作用量由单一无量纲色散系数 $B = \frac{\pi^2 E I}{T L^2} = \frac{\pi^2 E}{16\sigma}(\frac{d}{L})^2$ 控制，简支（\texttt{DNDN}）谱为 $f_n = n f_*\sqrt{1+Bn^2}$。固支（\texttt{DDDD}）仅引入厚度 $\rho^{-1}\simeq\sqrt{B}/\pi$ 的准局域边界层并在定音时被张力吸收；为解释刚性边界无法刻画的声辐射阻尼与多弦余音，引入琴桥可动模型（\texttt{DNNN}），泛函变分给出显式辐射衰减率及同音双弦 $|\hat{\Delta}|<\hat{\Gamma}$ 内的锁频与明暗双模长余音。
+  \item \textbf{有效作用量、本征谱与琴桥耦合}：在几何单位制（$S = S_0\hat{S}$，$S_0 = T L^2/c$）下，受拉细杆的最低阶高阶导数有效作用量由单一无量纲色散系数 $B = \frac{\pi^2 E I}{T L^2} = \frac{\pi^2 E}{16\sigma}(\frac{d}{L})^2$ 控制，简支（\texttt{DNDN}）谱为 $f_n = n f_*\sqrt{1+Bn^2}$。固支（\texttt{DDDD}）仅引入厚度 $\rho^{-1}\simeq\sqrt{B}/\pi$ 的准局域边界层并在定音时被张力吸收；为解释刚性边界无法刻画的声辐射阻尼与多弦余音，引入琴桥可动模型（\texttt{DNNN}），泛函变分给出声辐射衰减率及同音双弦 $|\hat{\Delta}|<\hat{\Gamma}$ 内的锁频与明暗双模长余音。
   \item \textbf{雷尔斯巴克调律曲线}：色散按 $a_n(B)\propto (n^2-1)B$ 超线性增长，使同键对不同分音阶数及五度—四度—八度闭合回路无法同时达到目标。极小化整琴损失函数 $\mathcal{L}(\{x_i\})$ 表明：高音短弦 $B\propto (d/L)^2$ 剧增，仅对齐 $2:1$ 即驱使高音显著上扬；低音音板尺寸远小于空气声波长（$5.3\text{--}12.5\,\mathrm{m}$），调律转向听辨 $4:2, 6:3, 8:4$ 高阶分音而逐八度向下拉宽，共同形成 S 形雷尔斯巴克曲线。
   \item \textbf{三类弦乐器的本质分界与实验验证}：击弦（局域冲量，高波矢按 $1/n$ 激发）与拨弦（非局域折线释放，按 $1/n^2$ 快衰且 $d/L, E/\sigma$ 更小）在施力后均作线性色散自由准周期衰减；拉弦则由松香速度弱化摩擦产生负阻尼起振并饱和为非线性粘滑自激极限环，将全部稳态泛音严格锁入极限环基频的整数倍。本组 $\mathrm{C}_2\text{--}\mathrm{C}_6$ 实琴测量与公开数据一致验证了上述理论。
 \end{enumerate}
