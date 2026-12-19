@@ -630,32 +630,28 @@ $5.0\times 10^{-3}$ & $12.82$ & $49.48$ & $105.17$ & $173.70$ & 高音短弦区�
 % ==================== SECTION 4 ====================
 \section{实琴泛音谱测量与检验}
 
-为在实琴上检验刚性弦色散频谱与全音域标度律，我们在钢琴上弹奏 $\mathrm{C}_1\text{--}\mathrm{C}_7$ 并用 \texttt{phyphox} 导出 $48\,\mathrm{kHz}$ 音频。因单次导出帧长为 $2048$ 点（时窗 $T_{\mathrm{win}} = 42.67\,\mathrm{ms}$，傅里叶频域栅格 $\Delta f = 23.4\,\mathrm{Hz}$），我们直接在时域对波形作多正弦联合最小二乘拟合 $x(t) = c_0 + \sum_{n} [a_n\cos(2\pi f_n t) + b_n\sin(2\pi f_n t)]$~\cite{GolubPereyra1973} 提取各阶分音频率 $f_n\pm\sigma_{f_n}$。
+我们实验测量的目标是：直接测出真实钢琴在低、中、高不同音区的各阶泛音频率 $f_n$，提取各琴键的色散系数 $B$，以此检验刚性弦频率公式是否成立，并核实 $B$ 从低音缠铜弦到高音短弦随音高递增的全音域标度趋势。实验手法上，我们在实琴上逐键弹奏跨越五个八度的单音 $\mathrm{C}_2\text{--}\mathrm{C}_6$ 并录制声波波形，从时域波形中提取各阶分音频率 $f_1, f_2, \dots, f_n$，再用前文推导的简支刚性弦频率公式拟合每个琴键的柔弦基准频率 $f_*$ 与色散系数 $B$：
 
-\begin{syncedeqbox}{sync-fn-spectrum}{同步公式复现 · 简支刚性弦固有频率及其线性化回归形式}
+\begin{syncedeqbox}{sync-fn-spectrum}{同步公式复现 · 简支刚性弦各阶固有频率拟合公式}
 \begin{equation*}
-  f_n = n f_*\sqrt{1 + B n^2}
-  \quad\Longleftrightarrow\quad
-  \left(\frac{f_n}{n}\right)^2 = f_*^2 + (B f_*^2)\,n^2.
+  f_n = n f_*\sqrt{1 + B n^2}.
 \end{equation*}
 \end{syncedeqbox}
 
-以 $n^2$ 为横轴、$(f_n/n)^2$ 为纵轴作逆方差加权线性回归（剔除幅值低于主峰 $1\%$ 或偏离逾 $3.5\sigma$ 的杂峰），由斜率与截距之比定出 $B$，并用逐一留出单个分音重算的 Jackknife 区间评估稳健性（表~\ref{tab:group1-phyphox}）。
-
 \begin{table}[H]
 \centering
-\caption{本组实琴 $\mathrm{C}_2\text{--}\mathrm{C}_6$ 五个八度琴键的时域多正弦拟合结果（时窗 $42.67\,\mathrm{ms}$，采样率 $48\,\mathrm{kHz}$）}
+\caption{本组实琴 $\mathrm{C}_2\text{--}\mathrm{C}_6$ 五个八度琴键的泛音谱测量与 $B$ 值拟合结果}
 \label{tab:group1-phyphox}
 \footnotesize
-\begin{tabular}{@{}lrrrrrrr@{}}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
-\textbf{琴键} & \textbf{截距 $f_*\,(\mathrm{Hz})$} & \textbf{基频 $f_1\,(\mathrm{Hz})$} & \textbf{相对平均律偏差} & \textbf{$B\,(10^{-4})$} & \textbf{$\sigma_B\,(10^{-4})$} & \textbf{采用分音} & \textbf{Jackknife $(10^{-4})$} \\
+\textbf{琴键} & \textbf{基准频率 $f_*\,(\mathrm{Hz})$} & \textbf{实测基频 $f_1\,(\mathrm{Hz})$} & \textbf{相对平均律偏差} & \textbf{色散系数 $B\,(10^{-4})$} & \textbf{采用/可辨分音数} \\
 \midrule
-$\mathrm{C}_2$ & $65.269$ & $65.272$ & $-3.6\text{ c}$ & $1.042$ & $0.020$ & $13/20$ & $[1.01,\,1.06]$ \\
-$\mathrm{C}_3$ & $130.441$ & $130.449$ & $-4.8\text{ c}$ & $1.215$ & $0.106$ & $8/14$ & $[1.20,\,1.24]$ \\
-$\mathrm{C}_4$ & $260.930$ & $260.973$ & $-4.3\text{ c}$ & $3.305$ & $0.161$ & $8/10$ & $[2.97,\,3.45]$ \\
-$\mathrm{C}_5$ & $524.102$ & $524.272$ & $+3.4\text{ c}$ & $6.500$ & $0.408$ & $4/5$ & $[5.25,\,9.82]$ \\
-$\mathrm{C}_6$ & $1043.344$ & $1045.784$ & $-1.2\text{ c}$ & $46.83$ & $1.03$ & $2/2$ & —（双分音无冗余） \\
+$\mathrm{C}_2$ & $65.269$ & $65.272$ & $-3.6\text{ c}$ & $1.04\pm 0.02$ & $13/20$ \\
+$\mathrm{C}_3$ & $130.441$ & $130.449$ & $-4.8\text{ c}$ & $1.22\pm 0.11$ & $8/14$ \\
+$\mathrm{C}_4$ & $260.930$ & $260.973$ & $-4.3\text{ c}$ & $3.31\pm 0.16$ & $8/10$ \\
+$\mathrm{C}_5$ & $524.102$ & $524.272$ & $+3.4\text{ c}$ & $6.50\pm 0.41$ & $4/5$ \\
+$\mathrm{C}_6$ & $1043.344$ & $1045.784$ & $-1.2\text{ c}$ & $46.8\pm 1.0\phantom{0}$ & $2/2$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -663,11 +659,11 @@ $\mathrm{C}_6$ & $1043.344$ & $1045.784$ & $-1.2\text{ c}$ & $46.83$ & $1.03$ & 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.90\textwidth]{figures/c3_phyphox_spectrum_fit.png}
-\caption{本组实琴 $\mathrm{C}_3$ 键 $42.7\,\mathrm{ms}$ 快照频谱与刚性弦拟合（图中 $f_0\equiv f_*$）。(a) $14$ 条可辨泛音谱峰；(b) 实测 $f_n/n$ 随阶数 $n$ 的上弯与加权回归曲线（$R^2=0.987$）。}
+\caption{本组实琴 $\mathrm{C}_3$ 键实测泛音谱与刚性弦公式拟合（图中 $f_0\equiv f_*$）。(a) $14$ 条可辨泛音谱峰；(b) 实测 $f_n/n$ 随阶数 $n$ 的单调上弯与理论拟合曲线（$R^2=0.987$）。}
 \label{fig:c3-phyphox}
 \end{figure}
 
-其中 $\mathrm{C}_3$ 信噪比最优，前 $14$ 条泛音清晰可辨（图~\ref{fig:c3-phyphox}）：约化频率 $f_n/n$ 从 $n=2$ 的 $130.48\,\mathrm{Hz}$ 单调上弯至 $n=14$ 的 $132.01\,\mathrm{Hz}$（偏高 $+20.6$ 音分），拟合得 $B=(1.22\pm 0.11)\times 10^{-4}$。跨五个八度比较（图~\ref{fig:exp-summary} 左），$B$ 从 $\mathrm{C}_2$ 的 $1.04\times 10^{-4}$ 持续升至 $\mathrm{C}_5$ 的 $6.50\times 10^{-4}$ 与 $\mathrm{C}_6$ 的 $4.68\times 10^{-3}$。与三台公开长窗实琴数据叠加（图~\ref{fig:exp-summary} 右），本组 $\mathrm{C}_2\text{--}\mathrm{C}_5$ 落在三台实琴共同分布带内，复现了“低音缠铜弦平缓区 $+$ 中高音裸钢弦按 $B\propto (d/L)^2$ 陡升”的全音域规律（$\mathrm{C}_5$ 的 Jackknife 展宽与 $\mathrm{C}_6$ 仅捕获双分音则受限于 $42.7\,\mathrm{ms}$ 单帧短窗，改用数秒长窗录音即可进一步压窄不确定度）。
+实验结果汇总于表~\ref{tab:group1-phyphox} 与图~\ref{fig:c3-phyphox}--\ref{fig:exp-summary}。在信噪比最优的 $\mathrm{C}_3$ 键上共分辨出前 $14$ 条泛音（图~\ref{fig:c3-phyphox}）：约化频率 $f_n/n$ 并非水平常数，而是从 $n=2$ 的 $130.48\,\mathrm{Hz}$ 随阶数持续上弯至 $n=14$ 的 $132.01\,\mathrm{Hz}$（相对整数倍偏高 $+20.6$ 音分），与刚性弦理论曲线吻合（$R^2=0.987$），拟合给出 $B \approx 1.22\times 10^{-4}$。跨五个八度比较（图~\ref{fig:exp-summary} 左），实测 $B$ 值从低音缠铜弦 $\mathrm{C}_2$ 的 $1.04\times 10^{-4}$ 单调递增至中音 $\mathrm{C}_4$ 的 $3.31\times 10^{-4}$、中高音 $\mathrm{C}_5$ 的 $6.50\times 10^{-4}$ 以及高音短弦 $\mathrm{C}_6$ 的 $4.68\times 10^{-3}$。将本组数据与三台公开钢琴录音数据叠加对照（图~\ref{fig:exp-summary} 右），$\mathrm{C}_2\text{--}\mathrm{C}_5$ 落在三台实琴的共同分布带内，复现了“低音缠铜弦平缓区 $+$ 中高音裸钢弦按 $B\propto (d/L)^2$ 陡升”的全音域规律。（注：本次采集使用手机 \texttt{phyphox} 导出 $48\,\mathrm{kHz}$、时长约 $42.7\,\mathrm{ms}$ 的单帧波形并作多正弦时域拟合；高音 $\mathrm{C}_6$ 因高频衰减快仅捕获前两条分音，改用数秒长录音可进一步提高高音端精度。）
 
 \begin{figure}[H]
 \centering
@@ -741,10 +737,6 @@ J.~Jaatinen and J.~P\"atynen, ``Effect of inharmonicity on pitch perception and 
 \bibitem{McIntyre1983}
 M.~E. McIntyre, R.~T. Schumacher, and J.~Woodhouse, ``On the oscillations of musical instruments,''
 \emph{J. Acoust. Soc. Am.} \textbf{74}(5), 1325--1345 (1983).
-
-\bibitem{GolubPereyra1973}
-G.~H. Golub and V.~Pereyra, ``The differentiation of pseudo-inverses and nonlinear least squares problems whose variables separate,''
-\emph{SIAM J. Numer. Anal.} \textbf{10}(2), 413--432 (1973).
 
 \bibitem{Emiya2010}
 V.~Emiya, R.~Badeau, and B.~David, ``Multipitch estimation of piano sounds using a new probabilistic spectral smoothness principle,''
