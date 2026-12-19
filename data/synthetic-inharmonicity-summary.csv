@@ -1,0 +1,11 @@
+synthetic_metric,value
+f_fit_hz,219.992258
+b_fit,0.000449124192
+harmonic_holdout_rmse_cents,16.9920671
+stiff_holdout_rmse_cents,0.661967484
+short_mc_sd_b,3.55712722e-05
+long_mc_sd_b,3.26004422e-06
+matched_wide_mc_sd_b,3.84641561e-06
+matched_wide_fisher_sd_b,3.86951153e-06
+short_fisher_sd_b,3.58792987e-05
+long_fisher_sd_b,3.35386612e-06

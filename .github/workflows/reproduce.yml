@@ -1,0 +1,45 @@
+name: Reproduce Music and Math report
+
+on:
+  pull_request:
+  push:
+    branches: [main, "research/stiff-string-and-tuning"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      MPLBACKEND: Agg
+      PYTHONHASHSEED: "0"
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - name: Install pinned Python dependencies
+        run: 'python -m pip install --only-binary=:all: -r requirements-ci.txt'
+      - name: Verify offline numerical evidence
+        run: bash report/replay_offline.sh
+      - name: Install PDF toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y \
+            pandoc texlive-xetex texlive-latex-extra texlive-fonts-recommended lmodern inkscape fonts-noto-cjk poppler-utils
+      - name: Build and check submission PDF
+        env:
+          REPORT_REF: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: bash report/verify_pdf.sh "$RUNNER_TEMP/course-report"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: music-and-math-course-report
+          path: ${{ runner.temp }}/course-report/*.pdf
+          if-no-files-found: error

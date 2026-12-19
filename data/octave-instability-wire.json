@@ -1,0 +1,13 @@
+{
+  "length_m": 0.4,
+  "diameter_m": 0.001,
+  "density_kg_m3": 7850,
+  "young_pa": 200000000000.0,
+  "tension_N": 763.3091048537276,
+  "B": 0.0007933762843404769,
+  "lower_mm": 1.728917917981738,
+  "upper_mm": 1.7319656126073228,
+  "gap_width_um": 3.047694625584645,
+  "midpoint_undamped_growth_s_inv": 0.011560203327538848,
+  "det_monodromy": 0.9999999999999882
+}

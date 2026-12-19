@@ -1,0 +1,865 @@
+\documentclass[10pt,a4paper]{article}
+
+% Mandatory macOS TrueType CJK setup (zero Fandol / zero Type 3 fonts)
+\usepackage[UTF8,fontset=none]{ctex}
+\setCJKmainfont{Songti SC}[BoldFont={Songti SC Bold},ItalicFont={STKaiti}]
+\setCJKsansfont{Heiti SC Medium}[BoldFont={Heiti SC Medium}]
+\setCJKmonofont{Songti SC}[BoldFont={Songti SC Bold}]
+
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+
+\usepackage[a4paper,margin=20mm,top=21mm,bottom=21mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{booktabs,array,tabularx,multirow}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\usepackage{xurl}
+\usepackage{graphicx,float}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathmorphing}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+
+% Publication-grade journal typography & scientific color palette
+\definecolor{cNavy}{HTML}{1F4E79}
+\definecolor{cTeal}{HTML}{147D64}
+\definecolor{cCrimson}{HTML}{B8332A}
+\definecolor{cAmber}{HTML}{C87A14}
+\definecolor{cPurple}{HTML}{5B3E82}
+\definecolor{cSlate}{HTML}{4A5568}
+
+\linespread{1.13}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1.0pt}
+\setlength{\intextsep}{5.5pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{7.0pt plus 2pt minus 2pt}
+\emergencystretch=2em
+\captionsetup{font={small},labelfont={bf},labelsep=quad,skip=3pt}
+
+\setcounter{secnumdepth}{3}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.7em}{}
+\titlespacing*{\section}{0pt}{10pt plus 2pt minus 2pt}{4pt}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{7pt plus 2pt minus 1pt}{2.5pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize 钢琴弦的非理想振动与调律}
+\rhead{\footnotesize 《音乐与数学》课程研究论文}
+\cfoot{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+
+% Clean monochrome synced equation block (maps to native syncGroup in Companion Reader)
+\newenvironment{syncedeqbox}[2]{%
+  \par\smallskip\noindent
+  \hspace*{1.2em}\vrule width 1.2pt\hspace{0.75em}%
+  \begin{minipage}{\dimexpr\textwidth-2.2em\relax}\small
+  \noindent\textbf{#2}\par\vspace{-3pt}%
+}{%
+  \end{minipage}\par\smallskip
+}
+
+% Math macros
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\ee}{\mathrm{e}}
+\DeclareMathOperator{\sech}{sech}
+
+\title{\Large\bfseries 钢琴弦的非理想振动与调律}
+\author{\normalsize 《音乐与数学》课程大作业第 1 题（组 1）}
+\date{\normalsize 2026 年 12 月}
+
+\begin{document}
+
+\maketitle
+\vspace{-18pt}
+
+\begin{abstract}
+\noindent 真实钢琴钢弦具有抗弯刚度，高阶泛音向上偏离基频的整数倍，使严格按理论整数频率比调音的音程产生拍音。我们从受拉弹性细杆的有效作用量出发，推导了刚性弦各阶模态的频率公式以及色散参数对几何与材料参数的标度律；在此基础上建立整琴音程拍频的全局损失函数优化模型，复现并解释了高音偏高、低音偏低的雷尔斯巴克（Railsback）调律曲线。进一步，我们通过物理建模对比阐明了击弦、拨弦与持续拉弦三类乐器在泛音谐和性上的本质差异，并对实琴泛音谱进行了测量与跨琴对照，实验结果与理论模型相符。
+
+\smallskip
+\noindent\textbf{关键词：}抗弯刚度；Euler--Bernoulli 细杆；空间色散；琴桥耦合；雷尔斯巴克曲线；粘滑自激振动
+\end{abstract}
+
+\vspace{-2pt}
+\begin{center}
+\setlength{\fboxsep}{5.5pt}%
+\setlength{\fboxrule}{0.45pt}%
+\fbox{\begin{minipage}{0.88\textwidth}\footnotesize\linespread{1.16}\selectfont
+\noindent\textbf{工作分配：}
+\begin{itemize}[leftmargin=1.4em,itemsep=1.2pt,topsep=1.8pt,parsep=0pt]
+  \item 黄祉宾、王一尧进行实际乐器的傅里叶分析，验证理论模型；
+  \item 王申睿、李博滔进行刚性弦作用量、本征谱的分析，雷尔斯巴克曲线的数学分析、弦乐器泛音机制的数学推导；
+  \item 朱珂瑶、李博滔进行了内容整理和报告撰写、可视化优化。
+\end{itemize}
+\end{minipage}}
+\end{center}
+\vspace{-3pt}
+
+% ==================== SECTION 1 ====================
+\section{刚性弦的作用量与本征谱}
+
+在钢琴中音区固定 $\mathrm{A}_3$（基频 $220\,\mathrm{Hz}$，典型刚度参数 $B = 4.0\times 10^{-4}$）调校高八度 $\mathrm{A}_4$ 时，若按理想整数比 $2:1$ 将 $\mathrm{A}_4$ 定在 $440.00\,\mathrm{Hz}$，$\mathrm{A}_3$ 的第 $2$ 分音（$440.26\,\mathrm{Hz}$）会与 $\mathrm{A}_4$ 基频产生约 $0.26\,\mathrm{Hz}$ 的拍频；若将 $\mathrm{A}_4$ 调高约 $1.04$ 音分消去该拍，$\mathrm{A}_3$ 的第 $4$ 分音与 $\mathrm{A}_4$ 的第 $2$ 分音之间又会出现 $1.58\,\mathrm{Hz}$ 的拍音。这一现象源于钢丝弯曲弹性能对波动方程的四阶空间导数修正。
+
+\subsection{细杆自由能与有效作用量}
+
+考虑有效长度为 $L$、直径为 $d$（$d \ll L$）、均匀线密度为 $\mu$ 的细长圆柱形弹性钢丝，两端由静态轴向预张力 $T$ 绷紧，在 $(x,z)$ 平面内作小幅横向振动 $y(x,t)$（$|y_x|\ll 1$），几何结构如图~\ref{fig:micro-string} 所示。按弹性体力学~\cite{LandauElasticity,FletcherRossing1991}，受拉细杆的弹性自由能包含两项主导贡献：（1）细杆极限（$d/L\to 0$）下克服预张力 $T$ 的\textbf{整体伸长自由能}；（2）由有限横截面内部几何结构与应力分布给出的\textbf{弯曲曲率自由能}，它是展开中的最低阶非零有限粗细效应。原则上还可继续保留横向剪切形变与截面转动惯量等更高阶的 $\mathcal{O}(d/L)$ 修正；由量纲分析可知，它们在有效作用量中引入更高阶导数项，对低阶频谱的修正量级为 $\mathcal{O}(B^2)$（$B$ 为下文定义的无量纲刚度参数，而最低阶弯曲能给出 $\mathcal{O}(B)$ 的主导效应），故在细弦条件下可略去。
+
+为写出这两项自由能，观察图~\ref{fig:micro-string}(b) 中微弯为局部曲率半径 $R$ 的微段 $\dd x$（图中圆弧向下弯曲，曲率中心位于下方，有符号曲率为 $\kappa = \frac{y_{xx}}{(1+y_x^2)^{3/2}} = -\frac{1}{R}$）。横截面保持垂直于弯曲后的轴线，相邻两截面张角为 $\dd\theta = \dd x/R$。记既不额外受弯伸长也不缩短的\textbf{中性层}为 $z=0$，其受偏转后的微元弧长为 $\dd s = \sqrt{1+y_x^2}\,\dd x$；在图~\ref{fig:micro-string}(b) 所示构型中，距中性层高度 $z$ 处的纵向纤维位于半径 $R+z$ 的同心弧上，弧长变为 $(R+z)\,\dd\theta = (1 + z/R)\,\dd x = (1 - z\kappa)\,\dd x$。因此，计及轴线整体伸长与弯曲曲率的完整纵向正应变为
+\begin{equation}\label{eq:full-strain}
+  \varepsilon_{xx}(x,z) = \bigl(\sqrt{1 + y_x^2} - 1\bigr) - \frac{z\,y_{xx}}{(1 + y_x^2)^{3/2}}
+  \simeq \frac{1}{2}y_x^2 - z\,y_{xx}.
+\end{equation}
+由于细钢丝侧面自由且 $d \ll L$，截面内横向正应力与剪应力均趋于零（$\sigma_{yy}=\sigma_{zz}=0$，横向应变按泊松比 $\nu$ 自由收缩 $\varepsilon_{yy}=\varepsilon_{zz}=-\nu\varepsilon_{xx}$），各纵向纤维处于单轴拉压状态，轴向应力为 $\sigma_{xx}(x,z) = \sigma_0 + E\varepsilon_{xx}$（其中 $\sigma_0 = T/A$ 为静态预拉应力，$A=\pi d^2/4$ 为截面积，$E$ 为杨氏模量；因弯曲项对截面形心积分为零 $\int_{\mathcal{A}} z\,\dd A = 0$，中性轴必过圆截面圆心）。将自由能密度在圆截面 $\mathcal{A}$ 上积分并保留至横向位移的二次项，预应力功 $\int_{\mathcal{A}}\sigma_0\varepsilon_{xx}\,\dd A \simeq \frac{1}{2}T y_x^2$ 给出整体伸长势能，胡克弹性能 $\frac{1}{2}\int_{\mathcal{A}} E\varepsilon_{xx}^2\,\dd A$ 的弯曲项给出单位长度曲率自由能（轴线伸长的平方项属 $\mathcal{O}(y_x^4)$ 位移非线性项，将在~\ref{subsec:terminology} 节讨论）：
+\begin{equation}\label{eq:micro-bending}
+  \mathcal{U}(x,t)
+  = \frac{1}{2}T y_x^2 + \frac{1}{2}E I\,y_{xx}^2,\qquad
+  I := \int_{\mathcal{A}} z^2\,\dd A = \frac{\pi d^4}{64},
+\end{equation}
+对应截面恢复弯矩 $M(x,t) = -\int_{\mathcal{A}} z\sigma_{xx}\,\dd A = E I\,y_{xx}$。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Latex, font=\small, scale=0.90]
+  % Panel (a)
+  \begin{scope}[shift={(0,0)}]
+    \node[anchor=west, font=\footnotesize\bfseries, text=cNavy!90!black] at (-0.2, 2.82)
+      {(a) 预张力弧长伸长与右端琴桥耦合};
+    \draw[dashed, cSlate!75] (0, 1.15) -- (5.85, 1.15) node[right, font=\footnotesize, text=cSlate] {$x$};
+    \draw[thick, draw=cNavy, fill=cNavy!12] (0, 1.15) -- (-0.24, 0.68) -- (0.24, 0.68) -- cycle;
+    \fill[cNavy] (0, 1.15) circle (2.1pt);
+    \node[below, font=\scriptsize, text=cSlate!95!black] at (0, 0.65) {$x=0$};
+
+    \draw[very thick, cNavy] (0, 1.15) .. controls (1.6, 2.36) and (3.8, 2.26) .. (5.25, 1.54);
+    \draw[<->, semithick, cTeal] (1.35, 1.15) -- node[right, font=\scriptsize, text=cTeal!90!black] {$y(x,t)$} (1.35, 1.88);
+
+    \draw[line width=2.4pt, cCrimson] (2.45, 2.04) .. controls (2.82, 2.07) .. (3.20, 2.03);
+    \draw[dotted, cSlate] (2.45, 1.15) -- (2.45, 2.04);
+    \draw[dotted, cSlate] (3.20, 1.15) -- (3.20, 2.03);
+    \draw[<->, thin, cSlate!90!black] (2.45, 0.92) -- node[below, font=\scriptsize] {$\dd x$} (3.20, 0.92);
+    \node[above, font=\scriptsize, text=cCrimson!90!black] at (2.83, 2.13) {$\dd s = \sqrt{1+y_x^2}\,\dd x$};
+    \draw[->, thick, cCrimson] (3.20, 2.03) -- (3.80, 1.95) node[below right, font=\scriptsize, text=cCrimson] {$T$};
+    \draw[->, thick, cCrimson] (2.45, 2.04) -- (1.92, 1.97) node[above left, font=\scriptsize, text=cCrimson] {$T$};
+
+    \draw[thick, draw=cAmber!85!black, fill=cAmber!16, rounded corners=1.6pt] (5.08, 1.25) rectangle (5.76, 1.82);
+    \fill[cNavy] (5.25, 1.54) circle (2.1pt);
+    \node[font=\scriptsize\bfseries, text=cAmber!80!black] at (5.49, 1.53) {$M_b$};
+    \draw[->, thick, cTeal] (5.93, 1.22) -- (5.93, 1.86);
+    \node[above, font=\scriptsize, text=cTeal!90!black] at (5.90, 1.88) {$y(L,t)$};
+    % Spring K_b
+    \draw[thick, cTeal, decorate, decoration={coil, aspect=0.45, segment length=3pt, amplitude=2.2pt}]
+      (5.24, 1.25) -- (5.24, 0.38);
+    \node[left, font=\scriptsize, text=cTeal!90!black] at (5.16, 0.80) {$K_b$};
+    % Piston-cylinder dashpot R_b
+    \draw[thick, cCrimson] (5.60, 1.25) -- (5.60, 0.86);
+    \draw[thick, cCrimson] (5.50, 0.86) -- (5.70, 0.86);
+    \draw[thick, cCrimson] (5.47, 0.96) -- (5.47, 0.65) -- (5.73, 0.65) -- (5.73, 0.96);
+    \draw[thick, cCrimson] (5.60, 0.65) -- (5.60, 0.38);
+    \node[right, font=\scriptsize, text=cCrimson!90!black] at (5.74, 0.80) {$R_b$};
+    \draw[thick, cSlate] (4.98, 0.38) -- (5.90, 0.38);
+    \node[below, font=\scriptsize, text=cSlate!95!black] at (5.44, 0.35) {$x=L$};
+  \end{scope}
+
+  % Panel (b)
+  \begin{scope}[shift={(7.75,0)}]
+    \node[anchor=west, font=\footnotesize\bfseries, text=cNavy!90!black] at (-0.15, 2.82)
+      {(b) 弯曲微段纤维弧长 $(R+z)\,\dd\theta$ 与圆截面};
+    \coordinate (Ocurv) at (1.56, -0.38);
+    \draw[thin, dashed, cSlate!80] (Ocurv) -- (0.70, 1.48);
+    \draw[thin, dashed, cSlate!80] (Ocurv) -- node[right, pos=0.46, font=\scriptsize, text=cSlate!95!black] {$R$} (2.42, 1.48);
+    \node[above, font=\scriptsize, text=cSlate!95!black] at (1.56, -0.02) {$\dd\theta$};
+
+    % Inner compressed layer (z < 0, cool blue) & outer stretched layer (z > 0, warm crimson)
+    \fill[cNavy!12]
+      (0.30, 0.86) arc[start angle=112, end angle=68, radius=3.45cm]
+      -- (2.73, 1.35) arc[start angle=68, end angle=112, radius=3.95cm] -- cycle;
+    \fill[cCrimson!14]
+      (0.21, 1.35) arc[start angle=112, end angle=68, radius=3.95cm]
+      -- (2.82, 1.84) arc[start angle=68, end angle=112, radius=4.45cm] -- cycle;
+    \draw[thick, cNavy!85!black]
+      (0.30, 0.86) arc[start angle=112, end angle=68, radius=3.45cm]
+      -- (2.82, 1.84) arc[start angle=68, end angle=112, radius=4.45cm] -- cycle;
+    \draw[dashed, thick, cTeal]
+      (0.21, 1.35) arc[start angle=112, end angle=68, radius=3.95cm];
+    \node[font=\scriptsize, text=cTeal!90!black] at (1.56, 1.24) {中性层 $z=0$};
+    \node[font=\scriptsize, text=cCrimson!90!black] at (1.56, 2.34) {外侧拉伸 $z>0$：弧长 $(R+z)\,\dd\theta$};
+    \draw[->, thick, cAmber!90!black] (0.14, 1.04) arc[start angle=210, end angle=130, radius=0.42cm];
+    \node[below, font=\scriptsize, text=cAmber!85!black] at (0.48, 0.66) {$M=E I y_{xx}$};
+    \draw[->, thick, cAmber!90!black] (2.94, 1.64) arc[start angle=30, end angle=-50, radius=0.42cm];
+
+    \def\xc{4.58}
+    \def\yc{1.35}
+    \draw[thick, draw=cNavy, fill=cNavy!6] (\xc, \yc) circle (0.72cm);
+    \draw[dashed, cTeal] (\xc-0.84, \yc) -- (\xc+0.84, \yc);
+    \draw[->, semithick, cNavy] (\xc, \yc-0.84) -- (\xc, \yc+0.90) node[above, font=\scriptsize, text=cNavy] {$z$};
+    \fill[cCrimson!42] ({\xc - sqrt(0.72*0.72 - 0.35*0.35)}, \yc+0.31)
+      rectangle ({\xc + sqrt(0.72*0.72 - 0.35*0.35)}, \yc+0.41);
+    \draw[<->, thin, cSlate!95!black] (\xc+0.92, \yc-0.72) -- node[right, font=\scriptsize] {$d$} (\xc+0.92, \yc+0.72);
+    \node[font=\scriptsize, text=cNavy!90!black] at (\xc, 0.22) {$I = \dfrac{\pi d^4}{64}$};
+  \end{scope}
+\end{tikzpicture}
+\caption{受拉刚性弦的微观力学模型。(a) 预张力 $T$ 下的轴线伸长与右端琴桥自由度；(b) 向下弯曲微段（$y_{xx} = -1/R < 0$）中高度 $z$ 处纤维弧长 $(R+z)\,\dd\theta$ 与圆截面惯性矩 $I$。}
+\label{fig:micro-string}
+\end{figure}
+
+我们尽早换到几何单位制来降低表达式的负担：以弦长 $L$ 为长度单位（坐标与横向位移均按 $L$ 无量纲化）、理想柔弦横波波速 $c := \sqrt{T/\mu}$ 定出的渡越时间 $L/c$ 为时间单位，统一用帽号 $\hat{\cdot}$ 标记无量纲量（下文默认采用几何单位）：
+\begin{equation}\label{eq:geom-units}
+  \hat{x} := \frac{x}{L} \in [0, 1],\qquad
+  \hat{t} := \frac{c t}{L},\qquad
+  \hat{y}(\hat{x},\hat{t}) := \frac{y(x,t)}{L},\qquad
+  \hat{\omega} := \frac{\omega L}{c},\qquad
+  B := \frac{\pi^2 E I}{T L^2}.
+\end{equation}
+此时物理作用量的量纲完全提取为特征作用量因子 $S_0 := \frac{T L^2}{c} = \sqrt{\mu T}\,L^2$（量纲为 $\mathrm{N\cdot m\cdot s} = \mathrm{J\cdot s}$），即 $S[y] = S_0\,\hat{S}[\hat{y}]$，而弦体无量纲动力学仅含单一核心无量纲物理量 $B$。将弦体动能与自由能写为体作用量 $\hat{S}_{\mathrm{bulk}}[\hat{y}]$\footnote{从有效场论观点看，即便不作具体的细杆弹性力学积分，只要体系满足时空反演对称性、横向反射对称性（$\hat{y}\to -\hat{y}$）以及横向刚性平移不变性（$\hat{y}\to \hat{y}+\text{const}$，排除未求导的质量项 $\hat{y}^2$），在位移二次型阶次上，$(\partial_{\hat{x}}^2\hat{y})^2$ 本就是继张力项 $(\partial_{\hat{x}}\hat{y})^2$ 之后对称性允许的唯一最低阶空间高阶导数有效作用量项（$\partial_{\hat{x}}\hat{y}\,\partial_{\hat{x}}^3\hat{y}$ 与之仅差边界全导数），因而具有脱离截面细节的普适性。}，并把端点转角扭簧（$\hat{k}_{0,1} := \frac{k_{0,L}}{T L}$）、右端琴桥质量与弹簧（$\hat{M}_b := \frac{M_b}{\mu L},\ \hat{K}_b := \frac{K_b L}{T}$）以及琴桥声辐射 Rayleigh 耗散函数（$\hat{R}_b := \frac{R_b c}{T}$）一并列出：
+\begin{align}
+  \hat{S}_{\mathrm{bulk}}[\hat{y}] &= \frac{1}{2}\int_{\hat{t}_1}^{\hat{t}_2}\dd\hat{t} \int_0^1 \dd\hat{x}\,\left[(\partial_{\hat{t}}\hat{y})^2 - (\partial_{\hat{x}}\hat{y})^2 - \frac{B}{\pi^2}(\partial_{\hat{x}}^2\hat{y})^2\right], \label{eq:S-bulk} \\
+  \hat{S}_{\partial}[\hat{y}] &= \frac{1}{2}\int_{\hat{t}_1}^{\hat{t}_2}\dd\hat{t}\,\Bigl[\hat{M}_b\bigl(\partial_{\hat{t}}\hat{y}(1,\hat{t})\bigr)^2 - \hat{K}_b\hat{y}(1,\hat{t})^2 - \hat{k}_0\bigl(\partial_{\hat{x}}\hat{y}(0,\hat{t})\bigr)^2 - \hat{k}_1\bigl(\partial_{\hat{x}}\hat{y}(1,\hat{t})\bigr)^2\Bigr], \label{eq:S-bdry} \\
+  \hat{\mathcal{R}}[\partial_{\hat{t}}\hat{y}] &= \frac{1}{2}\hat{R}_b\bigl(\partial_{\hat{t}}\hat{y}(1,\hat{t})\bigr)^2. \label{eq:R-diss}
+\end{align}
+由含耗散的 Hamilton 变分原理 $\delta(\hat{S}_{\mathrm{bulk}}+\hat{S}_{\partial}) + \int_{\hat{t}_1}^{\hat{t}_2}\dd\hat{t}\,\frac{\partial\hat{\mathcal{R}}}{\partial(\partial_{\hat{t}}\hat{y}(1,\hat{t}))}\delta\hat{y}(1,\hat{t}) = 0$（固定时刻端点 $\delta\hat{y}(\hat{x},\hat{t}_{1,2})=0$），分部积分两次得到泛函变分恒等式：
+\begin{equation}\label{eq:action-variation}
+\begin{aligned}
+  0 &= \int_{\hat{t}_1}^{\hat{t}_2}\dd\hat{t} \int_0^1 \dd\hat{x}\,\left(-\partial_{\hat{t}}^2\hat{y} + \partial_{\hat{x}}^2\hat{y} - \frac{B}{\pi^2}\partial_{\hat{x}}^4\hat{y}\right)\delta\hat{y} \\
+  &\quad + \int_{\hat{t}_1}^{\hat{t}_2}\dd\hat{t}\,\Biggl\{
+    -\left[\hat{M}_b\partial_{\hat{t}}^2\hat{y} + \hat{R}_b\partial_{\hat{t}}\hat{y} + \hat{K}_b\hat{y} + \left(\partial_{\hat{x}}\hat{y} - \frac{B}{\pi^2}\partial_{\hat{x}}^3\hat{y}\right)\right]\delta\hat{y}\Big|_{\hat{x}=1}
+    + \left(\partial_{\hat{x}}\hat{y} - \frac{B}{\pi^2}\partial_{\hat{x}}^3\hat{y}\right)\delta\hat{y}\Big|_{\hat{x}=0} \\
+  &\qquad\qquad\quad
+    - \left(\frac{B}{\pi^2}\partial_{\hat{x}}^2\hat{y} + \hat{k}_1\partial_{\hat{x}}\hat{y}\right)\delta(\partial_{\hat{x}}\hat{y})\Big|_{\hat{x}=1}
+    + \left(\frac{B}{\pi^2}\partial_{\hat{x}}^2\hat{y} - \hat{k}_0\partial_{\hat{x}}\hat{y}\right)\delta(\partial_{\hat{x}}\hat{y})\Big|_{\hat{x}=0}
+  \Biggr\}.
+\end{aligned}
+\end{equation}
+令体变分为零并换回有量纲坐标，就得到了题干中的基本方程：
+\begin{equation}\label{eq:stiff-pde}
+  \partial_{\hat{t}}^2\hat{y} = \partial_{\hat{x}}^2\hat{y} - \frac{B}{\pi^2}\partial_{\hat{x}}^4\hat{y}
+  \quad\Longleftrightarrow\quad
+  \frac{\partial^2 y}{\partial t^2} = c^2\frac{\partial^2 y}{\partial x^2} - \kappa^2\frac{\partial^4 y}{\partial x^4},
+  \qquad c^2 = \frac{T}{\mu},\quad \kappa^2 = \frac{E I}{\mu}.
+\end{equation}
+上述泛函变分中的边界项本质上是端点的\textbf{广义力}（共轭于 $\delta\hat{y}$）与\textbf{广义扭矩}（共轭于 $\delta(\partial_{\hat{x}}\hat{y})$），往往根据物理边界耦合情况施加广义 Dirichlet 条件（记为 \texttt{D}，锁死自由度使其变分为零）或广义 Neumann 条件（记为 \texttt{N}，自由变分而令对应广义力或广义扭矩为零）。按\textbf{（左位移，左转角，右位移，右转角）}经济命名三类典型边界（图~\ref{fig:bc-freedom}）：
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.2em,itemsep=1pt,topsep=2pt]
+  \item \textbf{简支（\texttt{DNDN}）}：两端位移锁死 $\hat{y}(0,\hat{t})=\hat{y}(1,\hat{t})=0$（\texttt{D}），转角自由且无扭簧（$\hat{k}_{0,1}=0$，\texttt{N}），给出零弯矩条件 $\partial_{\hat{x}}^2\hat{y}(0,\hat{t})=\partial_{\hat{x}}^2\hat{y}(1,\hat{t})=0$。
+  \item \textbf{固支（\texttt{DDDD}）}：两端位移与斜率全部锁死 $\hat{y} = \partial_{\hat{x}}\hat{y} = 0$（$\hat{x}=0,1$）。
+  \item \textbf{琴桥可动（\texttt{DNNN}）}：左端简支（\texttt{DN}），右端无扭簧（$\partial_{\hat{x}}^2\hat{y}(1,\hat{t})=0$）且横向位移 $\hat{y}(1,\hat{t})$ 自由变分（\texttt{NN}），令上式 $\delta\hat{y}(1,\hat{t})$ 的系数为零即给出弦端剪力驱动琴桥的边界动力学条件：
+  \begin{equation}\label{eq:bridge-bc-nd}
+    \bigl(\hat{M}_b\partial_{\hat{t}}^2 + \hat{R}_b\partial_{\hat{t}} + \hat{K}_b\bigr)\hat{y}(1,\hat{t})
+    = -\left(\partial_{\hat{x}}\hat{y} - \frac{B}{\pi^2}\partial_{\hat{x}}^3\hat{y}\right)\Bigg|_{\hat{x}=1}.
+  \end{equation}
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Latex, font=\scriptsize, xscale=0.93, yscale=0.88]
+  % ---- Panel (a): DNDN ----
+  \begin{scope}[shift={(0,0)}]
+    \node[anchor=west, font=\footnotesize\bfseries, text=cNavy!90!black] at (-0.25, 2.22)
+      {(a) 简支 \texttt{DNDN}};
+    \draw[dashed, cSlate!65] (0, 0.96) -- (4.05, 0.96);
+    \draw[very thick, cNavy] (0, 0.96) sin (2.025, 1.66) cos (4.05, 0.96);
+    % Left & right pin supports (D on displacement)
+    \draw[thick, draw=cCrimson, fill=cCrimson!12] (0, 0.96) -- (-0.22, 0.52) -- (0.22, 0.52) -- cycle;
+    \draw[thick, draw=cCrimson, fill=cCrimson!12] (4.05, 0.96) -- (3.83, 0.52) -- (4.27, 0.52) -- cycle;
+    \fill[cCrimson] (0, 0.96) circle (2.1pt) (4.05, 0.96) circle (2.1pt);
+    % Free rotation arcs (N on angle)
+    \draw[<->, semithick, cTeal] (0.40, 0.78) arc[start angle=-22, end angle=46, radius=0.44cm];
+    \draw[<->, semithick, cTeal] (3.65, 0.78) arc[start angle=202, end angle=134, radius=0.44cm];
+    \node[text=cCrimson!90!black] at (2.025, 0.58) {\texttt{D}：$\delta\hat{y}=0$（锁死位移）};
+    \node[text=cTeal!90!black] at (2.025, 0.16) {\texttt{N}：$\delta\partial_{\hat{x}}\hat{y}$ 自由 $\Rightarrow \partial_{\hat{x}}^2\hat{y}=0$};
+  \end{scope}
+
+  % ---- Panel (b): DDDD ----
+  \begin{scope}[shift={(5.45,0)}]
+    \node[anchor=west, font=\footnotesize\bfseries, text=cNavy!90!black] at (-0.30, 2.22)
+      {(b) 固支 \texttt{DDDD}};
+    \draw[dashed, cSlate!65] (0, 0.96) -- (4.05, 0.96);
+    % Rigid clamp blocks at both ends
+    \fill[cCrimson!14] (-0.30, 0.52) rectangle (0, 1.48);
+    \draw[very thick, cCrimson!85!black] (0, 0.52) -- (0, 1.48);
+    \fill[cCrimson!14] (4.05, 0.52) rectangle (4.35, 1.48);
+    \draw[very thick, cCrimson!85!black] (4.05, 0.52) -- (4.05, 1.48);
+    % Clamped zero-slope wave
+    \draw[very thick, cNavy, domain=0:4.05, samples=75]
+      plot (\x, {0.96 + 0.36*(1 - cos(360*\x/4.05))});
+    \draw[thick, dashed, cCrimson] (0, 0.96) -- (0.72, 0.96) (3.33, 0.96) -- (4.05, 0.96);
+    \fill[cCrimson] (0, 0.96) circle (2.1pt) (4.05, 0.96) circle (2.1pt);
+    \node[text=cCrimson!90!black] at (2.025, 0.58) {\texttt{D}：$\delta\hat{y}=0$（锁死位移）};
+    \node[text=cCrimson!90!black] at (2.025, 0.16) {\texttt{D}：$\delta\partial_{\hat{x}}\hat{y}=0$（锁死水平切角）};
+  \end{scope}
+
+  % ---- Panel (c): DNNN ----
+  \begin{scope}[shift={(10.95,0)}]
+    \node[anchor=west, font=\footnotesize\bfseries, text=cNavy!90!black] at (-0.25, 2.22)
+      {(c) 琴桥可动 \texttt{DNNN}};
+    \draw[dashed, cSlate!65] (0, 0.96) -- (4.20, 0.96);
+    % Left pin (DN)
+    \draw[thick, draw=cCrimson, fill=cCrimson!12] (0, 0.96) -- (-0.22, 0.52) -- (0.22, 0.52) -- cycle;
+    \fill[cCrimson] (0, 0.96) circle (2.1pt);
+    \draw[<->, semithick, cTeal] (0.38, 0.78) arc[start angle=-22, end angle=46, radius=0.42cm];
+    % String to lifted right bridge end (NN)
+    \draw[very thick, cNavy] (0, 0.96) .. controls (1.45, 1.82) and (2.85, 1.72) .. (3.85, 1.24);
+    \draw[<->, semithick, cTeal] (3.42, 1.08) arc[start angle=205, end angle=138, radius=0.44cm];
+    \draw[thick, draw=cAmber!85!black, fill=cAmber!18, rounded corners=1.4pt] (3.72, 1.00) rectangle (4.30, 1.46);
+    \fill[cTeal] (3.85, 1.24) circle (2.1pt);
+    \node[font=\tiny\bfseries, text=cAmber!85!black] at (4.06, 1.23) {$\hat{M}_b$};
+    \draw[<->, semithick, cTeal] (4.48, 0.88) -- (4.48, 1.58);
+    \draw[semithick, cTeal, decorate, decoration={coil, aspect=0.42, segment length=2.5pt, amplitude=1.8pt}]
+      (3.88, 1.00) -- (3.88, 0.34);
+    \draw[semithick, cCrimson] (4.16, 1.00) -- (4.16, 0.70) (4.08, 0.70) -- (4.24, 0.70)
+      (4.05, 0.78) -- (4.05, 0.54) -- (4.27, 0.54) -- (4.27, 0.78) (4.16, 0.54) -- (4.16, 0.34);
+    \draw[thick, cSlate] (3.68, 0.34) -- (4.36, 0.34);
+    \node[anchor=west, text=cSlate!95!black] at (-0.22, 0.16) {左 \texttt{DN}；右 \texttt{NN}（$\delta\hat{y},\delta\partial_{\hat{x}}\hat{y}$ 均自由）};
+  \end{scope}
+\end{tikzpicture}
+\caption{端点四项边界自由度 $\bigl(\hat{y}(0),\,\partial_{\hat{x}}\hat{y}(0),\,\hat{y}(1),\,\partial_{\hat{x}}\hat{y}(1)\bigr)$ 的锁死（\texttt{D}，红色）与自由变分（\texttt{N}，绿色）示意。}
+\label{fig:bc-freedom}
+\end{figure}
+
+\subsection{简支本征谱}
+
+在简支（\texttt{DNDN}）条件下，标准正交驻波基 $Y_n^{(0)}(\hat{x}) = \sqrt{2}\sin(n\pi\hat{x})$（$n\in\mathbb{Z}_{>0}$）满足全部四条边界条件。代入上述四阶偏微分方程得无量纲本征频率 $\hat{\omega}_n^{(0)} = n\pi\sqrt{1 + B n^2}$；乘回理想柔弦基频 $f_* := \frac{c}{2L} = \frac{1}{2L}\sqrt{T/\mu}$，得到各阶固有频率：
+\begin{equation}\label{eq:pinned-spectrum}
+  f_n = n f_*\sqrt{1 + B n^2},\qquad
+  f_* = \frac{1}{2L}\sqrt{\frac{T}{\mu}},\qquad
+  B = \frac{\pi^2 E I}{T L^2}.
+\end{equation}
+调律与声学测量对齐的基准音高是第一分音（实际基频）$f_1 = f_*\sqrt{1+B}$。以 $f_1$ 归一化，第 $n$ 分音相对整数倍 $n f_1$ 的音分偏高（$1\text{ 八度}=1200\text{ 音分}$）为
+\begin{equation}\label{eq:an-exact}
+  \frac{f_n}{n f_1} = \sqrt{\frac{1 + B n^2}{1 + B}},\qquad
+  a_n(B) := 1200\log_2\!\left(\frac{f_n}{n f_1}\right) = 600\log_2\!\left(\frac{1 + B n^2}{1 + B}\right).
+\end{equation}
+利用 $\ln(1+u)$ 在 $u\ge 0$ 上的严格凹性及二阶展开 $a_n(B) = \frac{600}{\ln 2}\bigl[B(n^2 - 1) - \frac{1}{2}B^2(n^4 - 1) + \mathcal{O}(B^3 n^6)\bigr]$ 可以看出，一阶近似 $\frac{600}{\ln 2}B(n^2-1)$ 恒略高估真实频移，而二阶项在中音区第 $8$ 分音（$B=4\times 10^{-4}$）上仅带来约 $-0.28$ 音分的修正，低于人耳单音音高辨别阈值。
+
+\subsection{固支边界层与琴桥耦合}
+
+真实钢琴弦压过弦枕与琴桥马钉，端点既有转角约束，又通过琴桥向音板传递能量。先考察刚性夹紧转角（\texttt{DDDD}）的影响：取单频解 $\hat{y}(\hat{x},\hat{t}) = \operatorname{Re}[Y(\hat{x})\ee^{-\ii\hat{\omega}\hat{t}}]$ 代入无量纲波动方程得 $-\frac{B}{\pi^2}Y^{(4)} + Y'' + \hat{\omega}^2 Y = 0$。试探解 $\ee^{\lambda\hat{x}}$ 满足特征方程 $-\frac{B}{\pi^2}\lambda^4 + \lambda^2 + \hat{\omega}^2 = 0$，四根由一对纯虚根 $\pm\ii\sigma$ 与一对实根 $\pm\rho$ 组成\footnote{在物理意义上，空间高阶导数方程中实指数根 $\pm\rho$ 的存在，与含高阶导数的物理系统在相空间中固有的能量不稳定性（Ostrogradsky 结构）同源：四阶导数项使特征方程升为 $\lambda^2$ 的二次式且首末项异号，必生出一正一负两个实根 $\pm\rho$；在有限区间边值问题中，这对发散/衰减实指数解被两端边界条件钉死为局域边界层。}：
+\begin{equation}\label{eq:r-s-roots}
+  \sigma = \pi\left(\frac{\sqrt{1 + (4B/\pi^2)\hat{\omega}^2} - 1}{2B}\right)^{1/2} \simeq \hat{\omega}\approx n\pi,\qquad
+  \rho = \pi\left(\frac{\sqrt{1 + (4B/\pi^2)\hat{\omega}^2} + 1}{2B}\right)^{1/2} \simeq \frac{\pi}{\sqrt{B}} \gg 1.
+\end{equation}
+在钢琴弱刚度区 $B \sim 10^{-4}\text{--}10^{-2}$ 内（图~\ref{fig:boundary-layer}）：$\sigma \approx n\pi$ 是贯穿全弦的正常振荡波矢；而 $\rho \approx \pi/\sqrt{B} \gg 1$ 是很大的快速衰减或增长指数率，本质上是局限在两端厚度 $\rho^{-1}\simeq\sqrt{B}/\pi$ 内的\textbf{准局域边界模式}。对固支（\texttt{DDDD}）条件 $Y(0)=Y'(0)=Y(1)=Y'(1)=0$ 消去待定系数，得到本征方程
+\begin{equation}\label{eq:clamped-transcendental}
+  \cos\sigma - \frac{\pi}{2\sqrt{B}\,\hat{\omega}}\tanh\rho\,\sin\sigma = \sech\rho.
+\end{equation}
+当 $B \ll 1$ 且 $\sqrt{B}\,n \ll 1$ 时，$\sech\rho = \mathcal{O}(\ee^{-\pi/\sqrt{B}})\to 0$、$\tanh\rho\simeq 1$，方程化为 $\tan\sigma \simeq \frac{2\sqrt{B}}{\pi}\hat{\omega} \simeq 2\sqrt{B}\,n$，解得 $\sigma \simeq n\pi(1 + 2\sqrt{B}/\pi)$，即两端准局域边界层使有效弦长内缩 $\frac{2\sqrt{B}}{\pi}$，给出 $f_n^{\mathrm{DDDD}}/f_n^{\mathrm{DNDN}} = 1 + 2\sqrt{B}/\pi + \mathcal{O}(B + B^{3/2}n^2)$~\cite{Fletcher1964}。因比例因子 $1 + 2\sqrt{B}/\pi$ 与阶数 $n$ 无关，在以 $f_1$ 定音时被预张力吸收，\texttt{DDDD} 与 \texttt{DNDN} 的分音相对偏高 $a_n(B)$ 相差不足 $0.1$ 音分。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Latex, font=\footnotesize, scale=0.88]
+  % Panel (a)
+  \begin{scope}[shift={(0,0)}]
+    \node[anchor=west, font=\footnotesize\bfseries, text=cNavy!90!black] at (-0.25, 3.38)
+      {(a) 左端准局域边界层与等效节点内移};
+    \fill[cAmber!14] (0, 0.25) rectangle (1.68, 2.68);
+    \draw[dashed, cAmber!85!black] (1.68, 0.25) -- (1.68, 2.68);
+    \draw[<->, semithick, cAmber!85!black] (0.06, 2.18) -- node[above, pos=0.54, font=\scriptsize, text=cAmber!80!black] {$\rho^{-1}\simeq\dfrac{\sqrt{B}}{\pi}$} (1.64, 2.18);
+
+    \draw[->, thin, cSlate] (-0.2, 0.45) -- (6.00, 0.45) node[right, text=cSlate] {$\hat{x}$};
+    \draw[->, thin, cSlate] (0, 0.25) -- (0, 3.02) node[left, font=\scriptsize, text=cSlate] {$Y(\hat{x})$};
+    \fill[cSlate!16] (-0.24, 0.25) rectangle (0, 2.65);
+    \draw[thick, cSlate] (0, 0.25) -- (0, 2.65);
+
+    \draw[thick, dashed, cTeal, domain=0:5.72, samples=70]
+      plot (\x, {0.45 + 1.88*sin(26*\x)});
+    \node[font=\scriptsize, anchor=west, text=cTeal!90!black] at (2.25, 2.60)
+      {简支 \texttt{DNDN}：$Y'(0)>0$};
+
+    \draw[very thick, cNavy, domain=0:5.72, samples=90]
+      plot (\x, {0.45 + 1.96*(sin(26*max(\x-0.62,0)) + 0.275*(exp(-\x/0.46) - 1))});
+    \draw[semithick, dotted, cCrimson] (0.58, 0.45) -- (2.15, 1.80);
+    \fill[cCrimson] (0.58, 0.45) circle (1.9pt);
+    \node[below, font=\scriptsize, text=cCrimson] at (0.82, 0.40) {$\Delta\hat{x}\simeq\dfrac{\sqrt{B}}{\pi}$};
+    \node[font=\scriptsize, anchor=west, text=cNavy] at (3.62, 1.22)
+      {固支 \texttt{DDDD}：$Y'(0)=0$};
+    \draw[->, thin, cNavy] (3.58, 1.24) -- (2.35, 1.48);
+  \end{scope}
+
+  % Panel (b)
+  \begin{scope}[shift={(7.80,0)}]
+    \node[anchor=west, font=\footnotesize\bfseries, text=cNavy!90!black] at (-0.15, 3.38)
+      {(b) 体振荡模 $\sigma\approx n\pi$ 与准局域模 $\rho\approx\pi/\sqrt{B}$};
+    \draw[->, thin, cSlate] (-0.15, 1.66) -- (5.92, 1.66) node[right, text=cSlate] {$\hat{x}$};
+    \draw[thin, cSlate!60] (0, 0.55) -- (0, 2.82);
+    \draw[thin, cSlate!60] (5.68, 0.55) -- (5.68, 2.82);
+    \node[below, font=\scriptsize, text=cSlate] at (0, 0.55) {$0$};
+    \node[below, font=\scriptsize, text=cSlate] at (5.68, 0.55) {$1$};
+
+    \draw[thick, dashed, cNavy, domain=0:5.68, samples=90]
+      plot (\x, {1.66 + 0.72*sin(360*\x/5.68)});
+    \node[font=\scriptsize, text=cNavy] at (1.55, 2.58) {体振荡 $\sin(\sigma\hat{x})$};
+    \draw[very thick, cCrimson, domain=0:2.55, samples=60]
+      plot (\x, {1.66 + 0.84*exp(-\x/0.34)});
+    \draw[very thick, cCrimson, domain=3.13:5.68, samples=60]
+      plot (\x, {1.66 + 0.84*exp(-(5.68-\x)/0.34)});
+    \node[font=\scriptsize, anchor=west, text=cCrimson] at (0.62, 1.98) {$\ee^{-\rho\hat{x}}$};
+    \node[font=\scriptsize, anchor=east, text=cCrimson] at (5.25, 1.98) {$\ee^{-\rho(1-\hat{x})}$};
+    \node[font=\scriptsize, text=cSlate!95!black] at (2.84, 0.12)
+      {准局域模在弦内部迅速衰减为零};
+  \end{scope}
+\end{tikzpicture}
+\caption{固支（\texttt{DDDD}）弦端的弯曲边界层与尺度分离。(a) 准局域模在厚度 $\rho^{-1}\simeq\sqrt{B}/\pi$ 内完成零斜率过渡；(b) 体振荡波 $\sigma\approx n\pi$ 与两端准局域指数模 $\rho\approx\pi/\sqrt{B}\gg 1$。}
+\label{fig:boundary-layer}
+\end{figure}
+
+上述结果表明端点转角夹紧几乎不改变相对泛音列；然而，无论是 \texttt{DNDN} 还是 \texttt{DDDD}，两端横向位移被完全锁死后边界机械功恒为零，既\textbf{无法解释琴弦向音板辐射声能引起的模态衰减}，也\textbf{无法解释中高音同音多弦（unison）之间的耦合锁频与长余音}~\cite{Weinreich1977,EgeChaigne2007}。要刻画这两项物理效应，必须放开右端横向位移而采用琴桥可动模型（\texttt{DNNN}，同时因转角效应已被张力吸收而无需保留扭簧）。
+
+在琴桥可动（\texttt{DNNN}）条件下，可用有效能量泛函的一阶微扰求得琴桥耦合频移。将单频振动 $\hat{y}(\hat{x},\hat{t}) = Y(\hat{x})\ee^{-\ii\hat{\omega}\hat{t}}$（归一化为 $\int_0^1 Y^2\,\dd\hat{x}=1$）代入前文的体作用量 $\hat{S}_{\mathrm{bulk}}$、琴桥边界作用量 $\hat{S}_{\partial}$（$\hat{k}_{0,1}=0$）与耗散函数 $\hat{\mathcal{R}}$，本征平方频率 $\hat{\omega}^2$ 由如下有效谱泛函的驻值给出：
+\begin{equation}\label{eq:H-eff-functional}
+  \mathcal{H}_{\mathrm{eff}}[Y;\hat{\omega}]
+  = \int_0^1 \dd\hat{x}\,\left[(\partial_{\hat{x}} Y)^2 + \frac{B}{\pi^2}(\partial_{\hat{x}}^2 Y)^2\right]
+  + \bigl(\hat{K}_b - \hat{M}_b\hat{\omega}^2 - \ii\hat{R}_b\hat{\omega}\bigr)\bigl[Y(1)\bigr]^2.
+\end{equation}
+在真实钢琴上，琴桥刚度远大于弦张力刚度（$\hat{K}_b \gg 1$），右端桥位移 $q_b := Y(1) = \mathcal{O}(\hat{K}_b^{-1})$ 是一阶小量。令 $Y(\hat{x}) = Y_n^{(0)}(\hat{x}) + \delta Y(\hat{x})$ 围绕未微扰简支本征态 $Y_n^{(0)}(\hat{x}) = \sqrt{2}\sin(n\pi\hat{x})$（满足 $Y_n^{(0)}(1)=0$，未微扰本征值 $(\hat{\omega}_n^{(0)})^2 = n^2\pi^2(1+Bn^2)$）展开，$\delta Y(1)=q_b$。将 $\mathcal{H}_{\mathrm{eff}} - \hat{\omega}^2\int_0^1 Y^2\,\dd\hat{x}$ 中的交叉项分部积分两次（与前文作用量变分同构），体内的 $\delta Y(\hat{x})$ 项由 $Y_n^{(0)}$ 的体本征方程完全相消，仅剩下弦端剪力与桥位移 $q_b$ 在 $\mathcal{O}(\hat{K}_b^{-1})$ 同阶上的边界微扰耦合泛函：
+\begin{equation}\label{eq:H-var-qb}
+  \mathcal{H}_{\mathrm{var}}\bigl[Y_n^{(0)}, q_b\bigr]
+  = 2\,q_b\left(\partial_{\hat{x}} Y_n^{(0)} - \frac{B}{\pi^2}\partial_{\hat{x}}^3 Y_n^{(0)}\right)\Bigg|_{\hat{x}=1}
+  + \bigl(\hat{K}_b - \hat{M}_b\hat{\omega}^2 - \ii\hat{R}_b\hat{\omega}\bigr)q_b^2.
+\end{equation}
+对边界自由度 $q_b$ 求驻值（$\partial\mathcal{H}_{\mathrm{var}}/\partial q_b = 0$）即还原出作用量给出的右端琴桥动力学边界方程，将其代回 $\mathcal{H}_{\mathrm{var}}$ 消去 $q_b$ 得有效微扰期望值：
+\begin{equation}\label{eq:qb-and-Hvar}
+  q_b = -\frac{\hat{F}_n^{(0)}}{\hat{K}_b - \hat{M}_b(\hat{\omega}_n^{(0)})^2 - \ii\hat{R}_b\hat{\omega}_n^{(0)}},\qquad
+  \langle\mathcal{H}_{\mathrm{var}}\rangle = -\frac{\bigl(\hat{F}_n^{(0)}\bigr)^2}{\hat{K}_b - \hat{M}_b(\hat{\omega}_n^{(0)})^2 - \ii\hat{R}_b\hat{\omega}_n^{(0)}},
+\end{equation}
+其中右端未微扰剪力因子 $\hat{F}_n^{(0)} := \bigl(\partial_{\hat{x}} Y_n^{(0)} - \frac{B}{\pi^2}\partial_{\hat{x}}^3 Y_n^{(0)}\bigr)\big|_{\hat{x}=1}$ 代入 $Y_n^{(0)}(\hat{x})=\sqrt{2}\sin(n\pi\hat{x})$ 后给出 $\hat{F}_n^{(0)} = \sqrt{2}(-1)^n n\pi(1+Bn^2)$，平方为 $\bigl(\hat{F}_n^{(0)}\bigr)^2 = 2(\hat{\omega}_n^{(0)})^2(1+Bn^2)$。由一阶微扰公式 $\delta\hat{\omega}_n = \dfrac{1}{2\hat{\omega}_n^{(0)}}\langle\mathcal{H}_{\mathrm{var}}\rangle$ 并作分母实化，得
+\begin{equation}\label{eq:linear-bridge-shift}
+  \delta\hat{\omega}_n
+  = \frac{1}{2\hat{\omega}_n^{(0)}}\langle\mathcal{H}_{\mathrm{var}}\rangle
+  = -\frac{\hat{\omega}_n^{(0)}(1 + B n^2)\Bigl\{\bigl[\hat{K}_b - \hat{M}_b(\hat{\omega}_n^{(0)})^2\bigr] + \ii\hat{R}_b\hat{\omega}_n^{(0)}\Bigr\}}{\bigl[\hat{K}_b - \hat{M}_b(\hat{\omega}_n^{(0)})^2\bigr]^2 + \bigl(\hat{R}_b\hat{\omega}_n^{(0)}\bigr)^2}.
+\end{equation}
+在低于音板高频局域共振的常规工作频段内，琴桥静态刚度占主导（$\hat{K}_b \sim 10^3\text{--}10^4 \gg \hat{M}_b(\hat{\omega}_n^{(0)})^2,\,\hat{R}_b\hat{\omega}_n^{(0)},\,1$），上式化为无量纲复本征频率 $\hat{\omega}_n = \hat{\omega}_n^{(0)} + \delta\hat{\omega}_n$：
+\begin{equation}\label{eq:bridge-gamma}
+  \hat{\omega}_n
+  \simeq n\pi\sqrt{1 + B n^2}\left(1 - \frac{1 + B n^2}{\hat{K}_b}\right) - \ii\,\hat{\Gamma}_n,\qquad
+  \hat{\Gamma}_n := -\operatorname{Im}\delta\hat{\omega}_n
+  \simeq \frac{\hat{R}_b}{\hat{K}_b^2}\,n^2\pi^2(1 + B n^2)^2 \ge 0.
+\end{equation}
+上述耦合频移的表达式形式上颇为繁复，但在长波有效近似阶（$B n^2 \ll 1,\ \hat{K}_b^{-1}\ll 1$）下提取出与阶数 $n$ 无关的整体重整化因子 $1 - \hat{K}_b^{-1}$ 后，其实部仍归结为 $\operatorname{Re}\hat{\omega}_n \simeq n\pi(1-\hat{K}_b^{-1})\sqrt{1 + B' n^2}$（其中有效色散系数 $B' = B(1 - 2/\hat{K}_b) - 2\pi^2\hat{M}_b/\hat{K}_b^2$）：这是因为在远离琴桥局域共振的低频区，空间反演对称性（波矢 $k_n\to -k_n$）与低波矢解析性限制了约化色散关系 $\bigl[\operatorname{Re}\hat{\omega}_n/(n\pi)\bigr]^2$ 只能按 $n^2$ 的偶次幂解析展开，自动保证了 $1 + B' n^2$ 展开形式的普适性。定量上，常数比例因子 $1 - \hat{K}_b^{-1}$ 在定音时被张力吸收，残余修正 $B' - B$ 对中音弦 $a_8$ 的影响不足 $0.3$ 音分；虚部则给出声辐射衰减率 $\hat{\Gamma}_n \propto n^2(1+Bn^2)^2$，解释了高阶泛音比基频辐射更快、衰减更迅速的听感特征。
+
+进一步，中高音每个琴键同时敲击共享同一马钉的同音多弦。对两根无量纲裸频率近简并的刚性弦（$\hat{\omega}_{1,2} = \bar{\hat{\omega}} \pm \hat{\Delta}$，弦内耗阻尼 $\hat{\gamma}_0$），共享桥位移 $Y_{\mathrm{bridge}}(1)$ 由两弦端剪力之和共同驱动，在阻性主导区给出同一耗散耦合率 $\hat{\Gamma} = \hat{\Gamma}_n > 0$。在二能级子空间内，无量纲复本征频率 $\hat{z}$ 满足\footnote{物理上这是一个典型的二能级近简并耦合系统（与耦合摆的“对称/反对称模”、晶格振动的“声学支/光学支”结构同源）；其独特之处在于耦合项 $-\ii\hat{\Gamma}$ 来自共享辐射通道的耗散虚耦合，因而在 $|\hat{\Delta}|<\hat{\Gamma}$ 内产生实部锁频与虚部衰减率分岔。}：
+\begin{equation}\label{eq:unison-2x2}
+  \begin{pmatrix}
+    \bar{\hat{\omega}} + \hat{\Delta} - \ii(\hat{\gamma}_0 + \hat{\Gamma}) & -\ii\hat{\Gamma} \\
+    -\ii\hat{\Gamma} & \bar{\hat{\omega}} - \hat{\Delta} - \ii(\hat{\gamma}_0 + \hat{\Gamma})
+  \end{pmatrix}
+  \begin{pmatrix} A_1 \\ A_2 \end{pmatrix}
+  = \hat{z}\begin{pmatrix} A_1 \\ A_2 \end{pmatrix}
+  \;\Longrightarrow\;
+  \hat{z}_\pm = \bar{\hat{\omega}} - \ii(\hat{\gamma}_0 + \hat{\Gamma}) \pm \sqrt{\hat{\Delta}^2 - \hat{\Gamma}^2}.
+\end{equation}
+如图~\ref{fig:unison-bridge} 所示~\cite{Weinreich1977}：完全同频（$\hat{\Delta}=0$）时，反对称态 $(1,-1)$ 在马钉处剪力抵消、桥位移为零，形成逃逸桥辐射阻尼的暗模，对称明模 $(1,1)$ 则以 $\hat{\gamma}_0 + 2\hat{\Gamma}$ 快速辐射形成明亮起音；当调律师赋予微小失谐 $0 < |\hat{\Delta}| < \hat{\Gamma}$ 时，$\operatorname{Re}\hat{z}_+ = \operatorname{Re}\hat{z}_- = \bar{\hat{\omega}}$ 发生锁频消拍，而慢支以 $\hat{\gamma}_{\mathrm{slow}} \simeq \hat{\gamma}_0 + \frac{\hat{\Delta}^2}{2\hat{\Gamma}}$ 缓慢衰减，产生钢琴“明快起音 $+$ 绵长余音”的双重包络。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig_unison_bridge.pdf}
+\caption{同音双弦经阻性琴桥耦合的无量纲二能级微扰谱与耦合边值数值解对照。(a) $|\hat{\Delta}|/\hat{\Gamma} < 1$ 内的锁频平台；(b) 明暗模态无量纲衰减率分岔。}
+\label{fig:unison-bridge}
+\end{figure}
+
+\subsection{色散参数标度律}
+
+将圆截面 $I = \pi d^4/64$ 与轴向拉应力 $\sigma := T/A = 4T/(\pi d^2)$ 代入 $B = \pi^2 E I/(T L^2)$，得（表~\ref{tab:B-scaling}）：
+\begin{equation}\label{eq:B-scaling}
+  B = \frac{\pi^3 E d^4}{64 T L^2} = \frac{\pi^2 E}{16\sigma}\left(\frac{d}{L}\right)^2.
+\end{equation}
+钢琴裸钢丝的工作拉应力 $\sigma$ 在全音域保持在约 $1\,\mathrm{GPa}$ 的相近水平\footnote{从有效作用量的导数阶数作量纲分析即可看出：曲率项 $(\partial_x^2 y)^2$ 比张力项 $(\partial_x y)^2$ 多两个空间导数，二者的无量纲比值必然正比于横向微观尺度与宏观弦长之比的平方 $B \sim (d/L)^2$，其余因子 $\frac{\pi^2}{16}\frac{E}{\sigma}$ 均可归入由截面几何与工作应力决定的理论内部无量纲参数。}，因此高音区随音高上升而急剧缩短的弦长 $L$（$\mathrm{C}_8$ 仅约 $5\,\mathrm{cm}$）通过 $B\propto (d/L)^2$ 驱动 $B$ 从中音区的 $10^{-4}$ 升至高音区的 $10^{-2}$~\cite{Fletcher1964}；低音区若靠加粗实心钢丝降频会使 $d/L$ 过大而音色浑浊，故采用细钢芯外密绕紫铜丝，仅增大线密度 $\mu$ 而不显著增加抗弯刚度 $E I_{\mathrm{core}}$，将低音 $B$ 压回 $10^{-4}$ 量级。
+
+\begin{table}[H]
+\centering
+\caption{实心圆截面琴弦参数 $B$ 对几何与材料参数的标度关系}
+\label{tab:B-scaling}
+\footnotesize
+\begin{tabularx}{0.98\textwidth}{@{}lllY@{}}
+\toprule
+\textbf{物理参数} & \textbf{独立变量标度} & \textbf{固定应力 $\sigma$ 标度} & \textbf{弦列设计与物理含义} \\
+\midrule
+直径 $d$ & $B \propto d^4$ & $B \propto d^2$ & 低音弦用细钢芯外绕铜丝增重 $\mu$，避免增大钢芯直径 $d$ \\
+有效弦长 $L$ & $B \propto L^{-2}$ & $B \propto L^{-2}$ & 高音短弦（$L\sim 5\text{--}15\,\mathrm{cm}$）主导 $B$ 攀升至 $5\times 10^{-3}\text{--}2\times 10^{-2}$ \\
+轴向张力 $T$ & $B \propto T^{-1}$ & $B \propto \sigma^{-1}$ & 调紧琴弦时 $T$ 增大、$B$ 反比减小，$B T = \pi^2 E I/L^2$ 为纯几何弹性量 \\
+杨氏模量 $E$ & $B \propto E$ & $B \propto E$ & 琴钢丝 $E\approx 2.0\times 10^{11}\,\mathrm{Pa}$；尼龙弦 $E\sim 5\times 10^9\,\mathrm{Pa}$ 使 $B$ 低逾一个量级 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{色散谱偏离与位移非线性的术语辨析}\label{subsec:terminology}
+
+这里我们准确化一下物理命名。在物理学中，“非谐性（anharmonicity）”通常指作用量中出现关于位移的高次非线性项（如 $\hat{y}^4$ 或轴线几何伸长平方给出的 $(\partial_{\hat{x}}\hat{y})^4$ 项）所引起的非线性效应，其标志是振动频率依赖于振幅；而前文一直研究的音乐声学“泛音非谐性（inharmonicity）”对应的四阶运动方程对 $\hat{y}$ 完全线性，其本质是高阶空间导数带来的\textbf{波色散使本征频谱偏离简单线性色散的整数倍关系}，二者是完全不同的两个物理效应。若在作用量中保留轴线几何伸长的四次非线性项，单模振动归结为三次硬化 Duffing 振子 $\ddot{q}_n + \omega_n^2 q_n + \beta_n q_n^3 = 0$，仅在强击起音瞬间（振幅 $a_0\sim 1\,\mathrm{mm}$）产生约 $+1$ 音分、正比于 $a_0^2$ 的瞬态频移\footnote{见朗道、栗弗席兹《弹性理论》\S 26 弦与细杆大振幅非谐振动习题~\cite{LandauElasticity}及《力学》\S 28~\cite{LandauMechanics}：对 $\ddot{q}_n+\omega_n^2 q_n+\beta_n q_n^3=0$ 消去久期共振项可得振幅依赖频移 $\Delta\omega_n/\omega_n = \frac{3\beta_n}{8\omega_n^2}a_0^2$。}，随声衰减迅速消失；因此余音与调律完全由线性色散参数 $B$ 决定。
+
+% ==================== SECTION 2 ====================
+\section{拍频冲突与雷尔斯巴克调律曲线}
+
+下面基于单弦第 $n$ 分音相对实际基频 $f_1$ 的色散偏高关系
+\begin{equation*}
+  f_n = n f_1\sqrt{\frac{1 + B n^2}{1 + B}} = n f_1\,2^{a_n(B)/1200},\qquad
+  a_n(B) = 600\log_2\!\left(\frac{1 + B n^2}{1 + B}\right),
+\end{equation*}
+定量说明第 2 问：为什么钢琴调律必须把高音调高、低音调低而形成 S 形的雷尔斯巴克曲线（Railsback curve）~\cite{Railsback1938}，而不能严格按 $2:1$ 的理论基频比调音。
+
+\subsection{分音拍频与闭合回路冲突}
+
+我们将钢琴键盘的水平音高轴向上“升维”展开为各琴键上方的泛音频率空间（图~\ref{fig:octave-beat}(a)）：理想柔弦（$B=0$）的泛音严格落在整数倍水平格线 $n F_i$ 上，而真实刚性弦的泛音随阶数按 $(n^2-1)B$ 逐级向上偏离整数格子。当低音键 $i$（基频 $F_i$，色散参数 $B_i$）与高八度键 $j$（基频 $F_j$，色散参数 $B_j$）同时发声时，人耳通过近似同高的分音对——低音键第 $p$ 分音 $f_{i,p} = p F_i\,2^{a_p(B_i)/1200}$ 与高音键第 $q$ 分音 $f_{j,q} = q F_j\,2^{a_q(B_j)/1200}$——之间的包络拍频 $|f_{j,q} - f_{i,p}|$ 感知协和度。对八度音程（$j-i=12$），若僵硬维持 $F_j/F_i = 2:1$，因低音弦第 $2$ 分音已偏离整数格线上移（$a_2(B_i)>0$）而未拉伸高音弦基频仍停在 $2F_i$ 格线上（$a_1(B_j)=0$），必有 $f_{i,2} > f_{j,1}$ 而产生明显拍音。要令 $(p,q)$ 分音对无拍重合（$f_{i,p}=f_{j,q}$），两键基频相对十二平均律半音差 $100(j-i)$ 所需的附加目标拉伸量 $d_e$（单位：音分）为
+\begin{equation}\label{eq:beatless-ratio}
+  \frac{F_j}{F_i} = \frac{p}{q}\,2^{[a_p(B_i) - a_q(B_j)]/1200},\qquad
+  d_e := 1200\log_2\!\left(\frac{p}{q}\right) - 100(j-i) + a_p(B_i) - a_q(B_j).
+\end{equation}
+对八度的第 $2k:k$ 分音对，无拍拉伸量为 $\Delta_{2k:k}(B_i,B_j) = a_{2k}(B_i) - a_k(B_j)$，其与人耳八度听拍辨识阈值（约 $1.5$ 音分）的定量对照见图~\ref{fig:octave-beat}(b) 与表~\ref{tab:octave-stretch}。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig_octave_beat_stretch.pdf}
+\caption{“升维”琴键—泛音格点偏离与单八度无拍拉伸量。(a) 下方为一个八度的钢琴琴键序列，上方空间展示泛音相对理想整数倍格线的向上偏离：未拉伸 $2:1$ 在 $2F_i$ 处产生拍频，按 $+\Delta_{2:1}$ 拉伸消拍后在 $4:2$ 处仍留有高阶正差 $\Delta_{4:2}-\Delta_{2:1}>0$；(b) 等刚度基准下 $2:1, 4:2, 6:3, 8:4$ 单八度无拍拉伸量与人耳八度听拍辨识阈值（水平虚线 $\approx 1.5$ 音分）对照。}
+\label{fig:octave-beat}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{等刚度基准（$B_i = B_j = B$）下不同分音对齐所需的单八度无拍拉伸量 $\Delta_{2k:k}(B,B)$（音分）}
+\label{tab:octave-stretch}
+\footnotesize
+\begin{tabularx}{0.98\textwidth}{@{}lrrrrY@{}}
+\toprule
+\textbf{色散系数 $B$} & \textbf{$2:1$} & \textbf{$4:2$} & \textbf{$6:3$} & \textbf{$8:4$} & \textbf{对应钢琴音区与调律听辨特征} \\
+\midrule
+$1.0\times 10^{-4}$ & $0.26$ & $1.04$ & $2.33$ & $4.14$ & 低音缠铜弦区（基频声辐射极弱，听辨依赖 $4:2,\ 6:3,\ 8:4$） \\
+$4.0\times 10^{-4}$ & $1.04$ & $4.14$ & $9.27$ & $16.36$ & 中音裸钢弦区（同一八度内 $4:2$ 与 $2:1$ 目标相差 $3.10$ 音分） \\
+$1.0\times 10^{-3}$ & $2.59$ & $10.28$ & $22.86$ & $39.96$ & 中高音过渡区（$\mathrm{C}_5\text{--}\mathrm{A}_5$） \\
+$5.0\times 10^{-3}$ & $12.82$ & $49.48$ & $105.17$ & $173.70$ & 高音短弦区（$\mathrm{C}_6\text{--}\mathrm{C}_8$，仅对齐 $2:1$ 已需拉宽逾 $12$ 音分） \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+真实钢琴无法使所有受控音程同时达到理想目标，根源在于两重几何不相容：
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.2em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{同键对不同分音阶数的拉伸目标冲突}：$\Delta_{2k:k}(B_i,B_j) = 600\log_2\bigl(\frac{1+B_j}{1+B_i}\frac{1+4B_i k^2}{1+B_j k^2}\bigr)$ 对 $k^2$ 的导数符号由 $4 B_i - B_j$ 决定。在平滑弦列区（$B_j < 4 B_i$），$k$ 越大所需八度越宽（图~\ref{fig:octave-beat}），对齐了 $2:1$ 就必然在 $4:2$、$6:3$ 上留下拍音。
+  \item \textbf{跨音程闭合回路的非零环差}：钢琴虽然采用十二平均律分律（即在中音基准音组内人为将每个五度相对纯五度 $701.96$ 音分压窄 $1.96$ 音分、每个四度相对纯四度 $498.04$ 音分放宽 $1.96$ 音分，用固定慢拍率平摊 $+23.46$ 音分的毕达哥拉斯音差），但调律师听拍所依赖的仍是五度的 $3:2$ 分音对与四度的 $4:3$ 分音对。在扣除平均律固有的 $\mp 1.96$ 音分（一五度加一四度恰好正负抵消）后，弦色散在“五度（$3:2$）$+$ 四度（$4:3$）”两步路径上附加的刚度拉伸之和为 $\bigl[a_3(B)-a_2(B)\bigr] + \bigl[a_4(B)-a_3(B)\bigr] = a_4(B) - a_2(B)$，它\textbf{严格大于}直接调单步 $2:1$ 八度的拉伸量 $a_2(B)$：
+  \begin{equation}\label{eq:loop-holonomy}
+    \bigl[a_4(B) - a_2(B)\bigr] - a_2(B)
+    = 600\log_2\!\left[\frac{(1 + 16B)(1 + B)}{(1 + 4B)^2}\right]
+    = 600\log_2\!\left[1 + \frac{9B}{(1 + 4B)^2}\right] > 0\quad (\forall B > 0).
+  \end{equation}
+  其物理原因在于色散偏高按 $a_n(B)\propto (n^2-1)B$ 超线性增长：经由五度与四度中转调用了更高阶的第 $3,4$ 分音（累积刚度偏高正比于 $(4^2-2^2)B = 12B$），而直接 $2:1$ 八度仅调用第 $1,2$ 分音（正比于 $(2^2-1^2)B = 3B$）。因此沿闭合音程回路的目标伸展量之和恒不为零，而实际调音偏移的回路代数和必恒等于零。
+\end{enumerate}
+
+\subsection{全局调律优化与音区机制}
+
+这本质上是一个全局折衷优化问题。记十二平均律（Equal Temperament，缩写为 $\mathrm{ET}$）下第 $i$ 键（MIDI 编号 $i\in\{21,\dots,108\}$，$\mathrm{A}_4$ 为 $i=69$）的理论基准频率为 $F_i^{\mathrm{ET}} := 440\times 2^{(i-69)/12}\,\mathrm{Hz}$，定义实际基频 $F_i$ 相对十二平均律的音分偏移为 $x_i := 1200\log_2(F_i/F_i^{\mathrm{ET}})$（固定基准音 $x_{69}=0$）。对全琴所有待听辨分音边 $e=(i,j,p,q)\in\mathcal{E}$ 定义加权平方损失函数：
+\begin{equation}\label{eq:tuning-loss}
+  \mathcal{L}\bigl(\{x_i\}\bigr) := \sum_{e=(i,j,p,q)\in\mathcal{E}} w_e\bigl[(x_j - x_i) - d_e\bigr]^2,
+\end{equation}
+其中 $d_e$ 为上述成对目标伸展量，$w_e > 0$ 是为刻画该组分音在相应音区的声辐射强弱与人耳听辨显著度而人为引入的“重要程度”权重。因音程网络连通且固定了 $x_{69}=0$，$\mathcal{L}$ 是其余 $87$ 个键偏移量的正定二次型，由极值条件 $\partial\mathcal{L}/\partial x_i = 0$ 求解线性方程组即得唯一全局最优调律曲线\footnote{这本质上是一个类似力学“选取广义质心系”的参考标架问题：权重 $w_e$ 扮演广义质量，各键偏移 $\{x_i\}$ 是一组待选全局坐标标架，极值条件 $\partial\mathcal{L}/\partial x_i = 0$ 要求每个节点处加权残差“合力”平衡为零，使全局标架相对物理输入差值 $d_e$ 的加权平方误差最小。}（图~\ref{fig:railsback-mechanism}）。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig_railsback_mechanism.pdf}
+\caption{雷尔斯巴克调律曲线的形成机制。(a) 实琴刚度分布下 $2:1, 4:2, 6:3$ 单八度无拍拉伸量在各音区的分化；(b) 极小化损失函数 $\mathcal{L}(\{x_i\})$ 所得的 88 键调律曲线：仅按 $2:1$ 优化（虚线）缺少低音下弯支，计入低音高阶分音权重后（实线）复现高音偏高、低音偏低的实琴 S 形分布带~\cite{Railsback1938}。}
+\label{fig:railsback-mechanism}
+\end{figure}
+
+结合图~\ref{fig:railsback-mechanism} 可归结雷尔斯巴克曲线在三个音区的物理机制：
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.2em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{中音区平缓锚定}：围绕 $\mathrm{A}_4$ 的中音弦 $B\sim (1\text{--}4)\times 10^{-4}$ 较小，单步八度拉伸仅 $1\text{--}3$ 音分，曲线在 $0$ 音分附近平缓过渡。
+  \item \textbf{高音区显著偏高（短弦 $B\propto (d/L)^2$ 急剧上升主导）}：$\mathrm{C}_6\text{--}\mathrm{C}_8$ 短弦使 $B$ 跃升至 $5\times 10^{-3}\text{--}1.7\times 10^{-2}$。高音高次泛音极弱，调律主要对齐 $2:1$ 分音对，但此时仅 $2:1$ 单八度拉伸已达 $10\text{--}15$ 音分（图~\ref{fig:railsback-mechanism}(a) 右），从中音锚点逐八度向上累加，使高音端上扬 $+20$ 至 $+30$ 音分。
+  \item \textbf{低音区显著偏低（音板尺寸远小于低音波长，听辨转向 $4:2,\ 6:3$ 高阶分音）}：低音缠铜弦已将 $B$ 压回 $(1\text{--}5)\times 10^{-4}$；若在低音区仍只对齐 $2:1$，低音端仅微降约 $3$ 音分（图~\ref{fig:railsback-mechanism}(b) 虚线），无法形成 S 形下半支。实际物理原因在于：钢琴音板尺寸（约 $1\text{--}2\,\mathrm{m}$）远小于低音基频（$27.5\text{--}65\,\mathrm{Hz}$）在空气中的声波波长（$\lambda = c_{\mathrm{air}}/f \approx 5.3\text{--}12.5\,\mathrm{m}$），基频声辐射极弱且人耳在低频辨拍迟钝，调律师向下调低音八度时实际捕捉的是能量落在中频敏感区的 $4:2, 6:3, 8:4$ 高阶分音对（单八度拉伸 $6\text{--}15$ 音分），加上偏高泛音簇对主观音高感知的牵引~\cite{Giordano2015,Jaatinen2022}，自中音逐八度向下反向累加出 $-20$ 至 $-30$ 音分的下沉。
+\end{enumerate}
+总而言之，由色散偏高 $a_n(B)\propto B(n^2-1)$ 可见，雷尔斯巴克曲线两端的陡峭弯曲分别由两个因子主导：低音部分变陡峭是因为听辨调用了高阶分音（$n$ 大），而高音部分变陡峭则是因为短弦的色散系数本身很大（$B$ 大）。
+
+% ==================== SECTION 3 ====================
+\section{三类弦乐器的泛音机制对比}
+
+现在我们回答第三个问题：同样以受拉弹性弦为发声体，为何击弦乐器（钢琴）泛音显著偏离整数倍、拨弦乐器（吉他等）听感接近谐和、而持续激励的拉弦乐器（小提琴等）稳态泛音却严格构成整数倍谐波列？三者的本质区别在于发声过程中外力是否持续输入能量并维持非线性自激锁频周期运动（图~\ref{fig:three-instruments}）~\cite{FletcherRossing1991,McIntyre1983}。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>=Latex, font=\scriptsize, xscale=0.94, yscale=0.87]
+  \node[font=\footnotesize\bfseries, text=cNavy!90!black] at (2.15, 6.68) {空间激励与力学模型};
+  \node[font=\footnotesize\bfseries, text=cNavy!90!black] at (7.45, 6.68) {外力 / 弦速时域过程};
+  \node[font=\footnotesize\bfseries, text=cNavy!90!black] at (12.65, 6.68) {余音 / 稳态频谱特征};
+  \draw[semithick, cSlate!60] (-0.2, 6.40) -- (15.2, 6.40);
+
+  % Row 1: Struck
+  \begin{scope}[shift={(0,4.32)}]
+    \node[anchor=west, font=\footnotesize\bfseries, text=cNavy] at (-0.2, 1.72) {(a) 击弦（钢琴）};
+    \draw[dashed, cSlate!60] (0.1, 0.75) -- (4.2, 0.75);
+    \draw[very thick, cNavy] (0.1, 0.75) sin (1.35, 1.25) cos (2.7, 0.75) sin (3.55, 0.42) cos (4.2, 0.75);
+    \fill[cNavy] (0.1, 0.75) circle (1.8pt) (4.2, 0.75) circle (1.8pt);
+    \draw[thick, draw=cAmber!85!black, fill=cAmber!20, rounded corners=1.5pt] (0.95, 0.08) rectangle (1.45, 0.45);
+    \draw[->, thick, cAmber!90!black] (1.20, 0.46) -- (1.20, 0.72);
+    \node[right, text=cAmber!85!black] at (1.48, 0.25) {局域短击 $\hat{t}\le\hat{t}_{\mathrm{c}}$};
+
+    \draw[->, thin, cSlate] (5.2, 0.45) -- (9.6, 0.45) node[right] {$\hat{t}$};
+    \draw[very thick, cAmber!90!black] (5.3, 0.45) sin (5.55, 1.35) cos (5.8, 0.45);
+    \draw[dashed, cSlate!70] (5.8, 0.25) -- (5.8, 1.50);
+    \node[above, text=cAmber!85!black] at (5.58, 1.36) {$\hat{F}(\hat{t})$};
+    \draw[thick, cNavy, domain=5.8:9.4, samples=95]
+      plot (\x, {0.45 + 0.85*exp(-(\x-5.8)/1.8)*sin(420*(\x-5.8))});
+    \node[text=cNavy] at (7.85, 1.50) {$\hat{t}>\hat{t}_{\mathrm{c}}:\ \hat{F}=0$ 自由衰减};
+
+    \draw[->, thin, cSlate] (10.5, 0.35) -- (14.9, 0.35) node[right] {$f$};
+    \foreach \k in {1,...,6} {
+      \draw[dotted, cSlate!55, thick] ({10.65 + 0.64*\k}, 0.35) -- ({10.65 + 0.64*\k}, 1.46);
+    }
+    \foreach \k/\h/\sh in {1/1.08/0.00, 2/0.94/0.04, 3/0.78/0.11, 4/0.62/0.20, 5/0.46/0.32, 6/0.32/0.47} {
+      \draw[very thick, cNavy] ({10.65 + 0.64*\k + \sh}, 0.35) -- ({10.65 + 0.64*\k + \sh}, {0.35+\h});
+      \fill[cCrimson] ({10.65 + 0.64*\k + \sh}, {0.35+\h}) circle (1.5pt);
+    }
+    \node[text=cNavy] at (12.8, 1.72) {色散自由谱 $f_n = n f_*\sqrt{1+Bn^2}$（高阶显著右偏）};
+  \end{scope}
+
+  \draw[thin, cSlate!45, dashed] (-0.2, 4.20) -- (15.2, 4.20);
+
+  % Row 2: Plucked
+  \begin{scope}[shift={(0,2.14)}]
+    \node[anchor=west, font=\footnotesize\bfseries, text=cTeal!90!black] at (-0.2, 1.72) {(b) 拨弦（吉他等）};
+    \draw[dashed, cSlate!60] (0.1, 0.65) -- (4.2, 0.65);
+    \draw[very thick, cTeal, rounded corners=2pt] (0.1, 0.65) -- (1.45, 1.30) -- (4.2, 0.65);
+    \fill[cTeal] (0.1, 0.65) circle (1.8pt) (4.2, 0.65) circle (1.8pt);
+    \draw[->, thick, cAmber!90!black] (1.45, 1.44) -- (1.45, 1.06);
+    \node[right, text=cTeal!90!black] at (1.55, 1.36) {全弦折线初位移静态释放};
+
+    \draw[->, thin, cSlate] (5.2, 0.45) -- (9.6, 0.45) node[right] {$\hat{t}$};
+    \draw[thick, cTeal, domain=5.35:9.4, samples=95]
+      plot (\x, {0.45 + 0.85*exp(-(\x-5.35)/1.7)*cos(380*(\x-5.35))});
+    \node[text=cTeal!90!black] at (7.55, 1.50) {释放后 $\hat{F}\equiv 0$，自由模态衰减};
+
+    \draw[->, thin, cSlate] (10.5, 0.35) -- (14.9, 0.35) node[right] {$f$};
+    \foreach \k in {1,...,6} {
+      \draw[dotted, cSlate!55, thick] ({10.65 + 0.64*\k}, 0.35) -- ({10.65 + 0.64*\k}, 1.46);
+    }
+    \foreach \k/\h/\sh in {1/1.08/0.00, 2/0.55/0.008, 3/0.28/0.018, 4/0.16/0.03, 5/0.09/0.045, 6/0.05/0.06} {
+      \draw[very thick, cTeal] ({10.65 + 0.64*\k + \sh}, 0.35) -- ({10.65 + 0.64*\k + \sh}, {0.35+\h});
+      \fill[cTeal] ({10.65 + 0.64*\k + \sh}, {0.35+\h}) circle (1.5pt);
+    }
+    \node[text=cTeal!90!black] at (12.75, 1.72) {仍处 $f_n$，但 $B\sim 10^{-5}$ 极小且振幅按 $1/n^2$ 快衰};
+  \end{scope}
+
+  \draw[thin, cSlate!45, dashed] (-0.2, 2.00) -- (15.2, 2.00);
+
+  % Row 3: Bowed
+  \begin{scope}[shift={(0,-0.08)}]
+    \node[anchor=west, font=\footnotesize\bfseries, text=cCrimson] at (-0.2, 1.72) {(c) 拉弦（小提琴）};
+    \draw[dashed, cSlate!60] (0.1, 0.56) -- (4.2, 0.56);
+    \draw[very thick, cCrimson] (0.1, 0.56) -- (2.10, 1.18) -- (4.2, 0.56);
+    \fill[cCrimson] (2.10, 1.18) circle (2.0pt);
+    \node[below, text=cCrimson!90!black] at (1.90, 0.48) {Helmholtz 折角循环};
+    \fill[cCrimson] (0.1, 0.56) circle (1.8pt) (4.2, 0.56) circle (1.8pt);
+    \draw[ultra thick, cAmber!90!black] (3.32, 0.14) -- (3.32, 1.24);
+    \draw[->, thick, cAmber!90!black] (3.32, 1.27) -- (3.32, 1.54);
+    \node[right, text=cAmber!85!black] at (3.38, 1.40) {恒速运弓 $\hat{V}_b$};
+
+    \draw[->, thin, cSlate] (5.2, 0.35) -- (9.6, 0.35) node[right] {$\hat{t}$};
+    \draw[very thick, cCrimson]
+      (5.35, 0.42) -- (6.35, 1.28) -- (6.60, 0.42)
+      -- (7.60, 1.28) -- (7.85, 0.42)
+      -- (8.85, 1.28) -- (9.10, 0.42);
+    \draw[<->, thin, cSlate!95!black] (6.35, 1.40) -- node[above] {单周期极限环 $\hat{T}_{\mathrm{p}}=\frac{2\pi}{\hat{\Omega}}$} (7.60, 1.40);
+    \node[text=cCrimson!90!black] at (7.35, 0.11) {粘着随弓 ($\hat{v}_a=\hat{V}_b$) $\leftrightarrow$ 滑移回弹};
+
+    \draw[->, thin, cSlate] (10.5, 0.35) -- (14.9, 0.35) node[right] {$f$};
+    \foreach \k/\h in {1/1.08, 2/0.80, 3/0.58, 4/0.44, 5/0.33, 6/0.24} {
+      \draw[dotted, cSlate!55, thick] ({10.65 + 0.64*\k}, 0.35) -- ({10.65 + 0.64*\k}, 1.46);
+      \draw[very thick, cCrimson] ({10.65 + 0.64*\k}, 0.35) -- ({10.65 + 0.64*\k}, {0.35+\h});
+      \fill[cCrimson] ({10.65 + 0.64*\k}, {0.35+\h}) circle (1.5pt);
+    }
+    \node[text=cCrimson] at (12.75, 1.72) {严格锁入极限环基频整数倍 $m\hat{\Omega}$（真谐波列）};
+  \end{scope}
+\end{tikzpicture}
+\caption{击弦、拨弦与持续拉弦三类乐器的空间激励、时域演化与频谱对比（右栏点线为严格整数倍谐波格点）。}
+\label{fig:three-instruments}
+\end{figure}
+
+\subsection{短暂激励：击弦与拨弦的模态展开}
+
+下面对这一物理图像作简单定量化建模。在几何单位制下，考虑在刚性弦 $\hat{x}=\hat{a}\in(0,1)$ 处受集中横向外力 $\hat{F}(\hat{t})\delta(\hat{x}-\hat{a})$（无量纲力 $\hat{F} := F/T$）并计入线性耗散后的四阶受迫方程：
+\begin{equation}\label{eq:forced-stiff-pde}
+  \partial_{\hat{t}}^2\hat{y} + 2\hat{\gamma}_{\mathrm{d}}\partial_{\hat{t}}\hat{y} - \partial_{\hat{x}}^2\hat{y} + \frac{B}{\pi^2}\partial_{\hat{x}}^4\hat{y}
+  = \hat{F}(\hat{t})\,\delta(\hat{x}-\hat{a}),
+\end{equation}
+其中 $\hat{\gamma}_{\mathrm{d}}$ 表征内耗与琴桥辐射阻尼算符。在简支边界 $\hat{y}=\partial_{\hat{x}}^2\hat{y}=0$（$\hat{x}=0,1$）下，标准正交基 $\phi_n(\hat{x}) = \sqrt{2}\sin(n\pi\hat{x})$ 同时对角化二阶张力算符 $-\partial_{\hat{x}}^2$ 与四阶弯曲算符 $+\frac{B}{\pi^2}\partial_{\hat{x}}^4$（本征值分别为 $(n\pi)^2$ 与 $B n^4\pi^2$）。按 $\hat{y}(\hat{x},\hat{t}) = \sum_{n=1}^\infty q_n(\hat{t})\phi_n(\hat{x})$ 展开并作内积投影，四阶空间导数效应完全凝聚进各阶解耦模态的色散固有频率 $\hat{\omega}_n = n\pi\sqrt{1+Bn^2}$ 中：
+\begin{equation}\label{eq:modal-forced}
+  \ddot{q}_n(\hat{t}) + 2\hat{\gamma}_n\dot{q}_n(\hat{t}) + \hat{\omega}_n^2 q_n(\hat{t})
+  = \sqrt{2}\sin(n\pi\hat{a})\,\hat{F}(\hat{t}),\qquad
+  \hat{\omega}_n = n\pi\sqrt{1 + B n^2}.
+\end{equation}
+
+对击弦与拨弦，外力在短暂激励结束后恒为零（$\hat{F}\equiv 0$），各阶模态互不耦合，只能按各自色散频率作自由衰减 $q_n(\hat{t}) = A_n\ee^{-\hat{\gamma}_n\hat{t}}\cos(\hat{\omega}_n\hat{t}-\varphi_n)$（因 $\hat{\omega}_n/\hat{\omega}_1\notin\mathbb{Q}$，总波形实质上是准周期运动），激励方式只决定初值谱包络 $|A_n|$：
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.2em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{击弦（局域冲量激发）}：琴槌在 $[0,\hat{t}_{\mathrm{c}}]$ 内自静止（$q_n(0)=\dot{q}_n(0)=0$）施力后离弦，由谐振子格林函数知离弦后 $q_n(\hat{t}) = \frac{\sqrt{2}\sin(n\pi\hat{a})}{\hat{\omega}_n}\int_0^{\hat{t}_{\mathrm{c}}}\hat{F}(\tau)\sin[\hat{\omega}_n(\hat{t}-\tau)]\,\dd\tau$。在短接触冲量极限（$\hat{\omega}_n\hat{t}_{\mathrm{c}}\ll 1$，总冲量 $\hat{I}_0 = \int_0^{\hat{t}_{\mathrm{c}}}\hat{F}(\tau)\,\dd\tau$）下，初速度 $\dot{q}_n(0^+) = \sqrt{2}\hat{I}_0\sin(n\pi\hat{a})$，故位移振幅包络为
+  \begin{equation}\label{eq:amp-struck}
+    |A_n^{\mathrm{struck}}| = \frac{|\dot{q}_n(0^+)|}{\hat{\omega}_n}
+    = \frac{\sqrt{2}\hat{I}_0\,|\sin(n\pi\hat{a})|}{n\pi\sqrt{1 + B n^2}}
+  \end{equation}
+  （极高阶 $n\gtrsim\pi/\hat{t}_{\mathrm{c}}$ 再叠加毡槌有限接触时长的低通衰减，且在波节 $\sin(n\pi\hat{a})=0$ 如 $\hat{a}\approx 1/7$ 的第 $7$ 分音处消隐）。
+  \item \textbf{拨弦（非局域折线初位移释放）}：在 $\hat{x}=\hat{a}$ 处准静态拉出高度 $\hat{h}$ 的折线初位移 $\hat{y}_0(\hat{x})$（在 $[0,\hat{a}]$ 为 $\hat{h}\hat{x}/\hat{a}$，在 $[\hat{a},1]$ 为 $\hat{h}(1-\hat{x})/(1-\hat{a})$）后无初速释放（$\dot{q}_n(0)=0$），分部积分两次给出\footnote{这是因为折线初位移的二阶空间导数集中在拨弦点的 $\delta$ 函数上：$\partial_{\hat{x}}^2\hat{y}_0(\hat{x}) = -\frac{\hat{h}}{\hat{a}(1-\hat{a})}\delta(\hat{x}-\hat{a})$；对 $q_n(0)=\sqrt{2}\int_0^1 \hat{y}_0\sin(n\pi\hat{x})\,\dd\hat{x}$ 分部积分两次即得 $-(n\pi)^{-2}\sqrt{2}\int_0^1(\partial_{\hat{x}}^2\hat{y}_0)\sin(n\pi\hat{x})\,\dd\hat{x}\propto\sin(n\pi\hat{a})/n^2$（指尖有限宽度圆角化后滚降更快）。}：
+  \begin{equation}\label{eq:amp-plucked}
+    |A_n^{\mathrm{plucked}}| = |q_n(0)|
+    = \frac{\sqrt{2}\hat{h}}{\pi^2\hat{a}(1-\hat{a})}\,\frac{|\sin(n\pi\hat{a})|}{n^2}.
+  \end{equation}
+\end{enumerate}
+换言之，击弦起振在时空上高度\textbf{局域化}（$\partial_{\hat{t}}\hat{y}(\hat{x},0^+)\propto\delta(\hat{x}-\hat{a})$），高波矢分量按 $1/n$ 被充分激发；拨弦则是建立全弦连续平缓的\textbf{非局域}初位移后释放，主要激发基频与低阶激发态（按 $1/n^2$ 快衰）。再加上吉他整琴有效弦长较长（$L\approx 0.65\,\mathrm{m}$，无钢琴高音区数厘米的极短粗弦，使纵横比 $d/L$ 更小）且尼龙弦 $E/\sigma$ 更低，令 $B_{\mathrm{guitar}}\sim 10^{-5}$ 比钢琴小一至两个量级，故听感接近谐和。
+
+\subsection{持续激励：松香粘滑自激与单周期锁频}
+
+小提琴等拉弦乐器在动力学本质上与钢琴、吉他完全不同。设弓毛在 $\hat{x}=\hat{a}$ 处以恒定无量纲速度 $\hat{V}_b := V_b/c > 0$ 和无量纲正压力 $\hat{F}_N := F_N/T > 0$ 持续擦弦，记弓点横向弦速为 $\hat{v}_a(\hat{t}) := \partial_{\hat{t}}\hat{y}(\hat{a},\hat{t})$。松香干摩擦服从随相对滑速 $\Delta\hat{v} := \hat{V}_b - \hat{v}_a$ 增大而减小的 Stribeck 摩擦律~\cite{McIntyre1983}：
+\begin{equation}\label{eq:stribeck}
+  \hat{F}_{\mathrm{bow}}(\hat{v}_a) =
+  \begin{cases}
+    \in [-\hat{F}_N\mu_s,\, +\hat{F}_N\mu_s], & \hat{v}_a = \hat{V}_b\quad (\text{粘着段：静摩擦锁定弦速}), \\[3pt]
+    \hat{F}_N\,\mu_f(|\Delta\hat{v}|)\,\operatorname{sgn}(\Delta\hat{v}), & \hat{v}_a \neq \hat{V}_b\quad (\text{滑移段：}\mu_f'(|\Delta\hat{v}|) < 0,\ \mu_s > \mu_f > \mu_d).
+  \end{cases}
+\end{equation}
+由此可定量看清自激起振与非线性极限环锁频的两个阶段：
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.2em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{负阻尼线性失稳起振}：在纯滑移稳态（$\hat{v}_a \approx 0$）附近展开摩擦力，$\hat{F}_{\mathrm{bow}}(\hat{v}_a) \simeq \hat{F}_N\mu_f(\hat{V}_b) + \hat{F}_N|\mu_f'(\hat{V}_b)|\,\hat{v}_a$。将与弦速成正比的扰动力代回上述受迫模态方程（单模近似下 $\hat{v}_a \simeq \sqrt{2}\sin(n\pi\hat{a})\dot{q}_n$），第 $n$ 模态的有效阻尼率变为
+  \begin{equation}\label{eq:neg-damping}
+    \hat{\gamma}_{n,\mathrm{eff}} = \hat{\gamma}_n - \hat{F}_N\bigl|\mu_f'(\hat{V}_b)\bigr|\sin^2(n\pi\hat{a}).
+  \end{equation}
+  只要弓压满足 $\hat{F}_N > \hat{\gamma}_n/\bigl[|\mu_f'(\hat{V}_b)|\sin^2(n\pi\hat{a})\bigr]$，就有 $\hat{\gamma}_{n,\mathrm{eff}} < 0$，滑移摩擦等效为向琴弦注入能量的\textbf{负阻尼}，使静止态发生 Hopf 失稳而振幅指数增长。
+  \item \textbf{粘着—滑移饱和与严格单周期锁频}：当振幅增长至弦速触及弓速 $\hat{v}_a(\hat{t}) = \hat{V}_b$ 时，弓弦相对滑动消失，切入静摩擦\textbf{粘着段}从而截断发散；待弦上循环传播的 Helmholtz 折角经端点反射回到弓点、恢复剪力冲破最大静摩擦 $\hat{F}_N\mu_s$ 时，弦快速反向\textbf{滑移}回弹，闭合为严格单周期的\textbf{非线性自激极限环}（周期 $\hat{T}_{\mathrm{p}} = 2\pi/\hat{\Omega}$，图~\ref{fig:three-instruments}(c)）。这一自激极限环在物理意义上恰是真正的\textbf{强非线性（非简谐）弛豫型周期运动}：其周期 $\hat{T}_{\mathrm{p}}$ 以横波在弦上往返一周的渡越时间 $\hat{T}_0 = 2$（对应有量纲 $2L/\sqrt{T/\mu}$，保证按弦改变 $L$ 仍决定基本音高）为主导时钟，同时受弓压 $\hat{F}_N$、弓速 $\hat{V}_b$、弓位 $\hat{a}$、松香摩擦曲线 $\mu_f$ 以及弦色散 $B$ 与阻尼 $\hat{\gamma}_n$ 的共同微调（如大弓压迟滞引起的微弱压低效应~\cite{McIntyre1983}）。一旦严格周期极限环 $\hat{F}_{\mathrm{bow}}(\hat{t}+\hat{T}_{\mathrm{p}})=\hat{F}_{\mathrm{bow}}(\hat{t}) = \sum_{m\in\mathbb{Z}}\hat{F}_m\ee^{\ii m\hat{\Omega}\hat{t}}$ 建立，正阻尼 $\hat{\gamma}_n>0$ 将受迫模态方程中频率为 $\hat{\omega}_n$ 的齐次自由瞬态全部耗散殆尽，仅剩稳态周期响应：
+  \begin{equation}\label{eq:locked-fourier}
+    q_n(\hat{t}) = \sum_{m=-\infty}^{+\infty} \frac{\sqrt{2}\sin(n\pi\hat{a})\,\hat{F}_m}{\hat{\omega}_n^2 - m^2\hat{\Omega}^2 + 2\ii\hat{\gamma}_n m\hat{\Omega}}\,\ee^{\ii m\hat{\Omega}\hat{t}}.
+  \end{equation}
+  因此，拉弦乐器稳态泛音严格锁在极限环基频的整数倍 $\{m\hat{\Omega}\}$ 上，弦自身色散本征谱 $\{\hat{\omega}_n\}$ 不再作为独立谱峰出现，失谐量 $\hat{\omega}_n^2 - m^2\hat{\Omega}^2$ 仅留在分母中调节各次整数倍谐波的幅值与起振裕度（表~\ref{tab:three-instruments}）。
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\caption{击弦、拨弦与持续拉弦三类乐器的动力学机制与泛音谱对比}
+\label{tab:three-instruments}
+\footnotesize
+\begin{tabularx}{0.98\textwidth}{@{}lYYY@{}}
+\toprule
+\textbf{比较维度} & \textbf{击弦乐器（钢琴）} & \textbf{拨弦乐器（吉他、竖琴）} & \textbf{拉弦乐器（小提琴等）} \\
+\midrule
+动力学类型 & 线性色散自由衰减（准周期叠加） & 线性色散自由衰减（准周期叠加） & 驱动—耗散强非线性粘滑自激极限环（严格单周期） \\
+初始 / 持续激励 & 局域冲量 $\dot{\hat{y}}_0\propto\delta(\hat{x}-\hat{a})$，高波矢按 $1/n$ 激发 & 非局域折线初位移，高波矢按 $1/n^2$ 快衰 & 负阻尼 $\hat{\gamma}_{n,\mathrm{eff}}<0$ 起振，粘着 $\hat{v}_a=\hat{V}_b$ 饱和 \\
+余音 / 稳态谱线 & 弦自身色散谱 $f_n = n f_*\sqrt{1+Bn^2}$ & 弦自身色散谱 $f_n = n f_*\sqrt{1+Bn^2}$ & 极限环基频整数倍 $m\Omega/(2\pi)$（真谐波列） \\
+听感谐和性成因 & 显著偏离整数倍（$B\sim 10^{-4}\text{--}10^{-2}$），需拉伸调律 & $d/L$ 与 $E/\sigma$ 小使 $B\sim 10^{-5}$，且高阶能量极弱 & 非线性锁频消除独立非谐峰；$B$ 仅影响包络与起振 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==================== SECTION 4 ====================
+\section{实琴泛音谱测量与检验}
+
+我们实验测量的目标是：测定真实钢琴在低、中、高不同音区的各阶泛音频率 $f_n$，提取各琴键的色散系数 $B$，以此检验刚性弦频率公式是否成立，并核实 $B$ 从低音缠铜弦到高音短弦随音高递增的全音域标度趋势。实验手法上，我们在实琴上逐键弹奏跨越五个八度的单音 $\mathrm{C}_2\text{--}\mathrm{C}_6$ 并录制声波波形，从时域波形中提取各阶分音频率 $f_1, f_2, \dots, f_n$，再用前文推导的简支刚性弦频率关系
+\begin{equation*}
+  f_n = n f_*\sqrt{1 + B n^2}
+\end{equation*}
+拟合每个琴键的柔弦基准频率 $f_*$ 与色散系数 $B$。
+
+\begin{table}[H]
+\centering
+\caption{本组实琴 $\mathrm{C}_2\text{--}\mathrm{C}_6$ 五个八度琴键的泛音谱测量与 $B$ 值拟合结果}
+\label{tab:group1-phyphox}
+\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{琴键} & \textbf{基准频率 $f_*\,(\mathrm{Hz})$} & \textbf{实测基频 $f_1\,(\mathrm{Hz})$} & \textbf{相对平均律偏差} & \textbf{色散系数 $B\,(10^{-4})$} & \textbf{采用/可辨分音数} \\
+\midrule
+$\mathrm{C}_2$ & $65.269$ & $65.272$ & $-3.6\text{ c}$ & $1.04\pm 0.02$ & $13/20$ \\
+$\mathrm{C}_3$ & $130.441$ & $130.449$ & $-4.8\text{ c}$ & $1.22\pm 0.11$ & $8/14$ \\
+$\mathrm{C}_4$ & $260.930$ & $260.973$ & $-4.3\text{ c}$ & $3.31\pm 0.16$ & $8/10$ \\
+$\mathrm{C}_5$ & $524.102$ & $524.272$ & $+3.4\text{ c}$ & $6.50\pm 0.41$ & $4/5$ \\
+$\mathrm{C}_6$ & $1043.344$ & $1045.784$ & $-1.2\text{ c}$ & $46.8\pm 1.0\phantom{0}$ & $2/2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.60\textwidth]{figures/c3_phyphox_spectrum_fit.png}
+\caption{本组实琴 $\mathrm{C}_3$ 键实测泛音谱与刚性弦公式拟合（图中 $f_0\equiv f_*$）。(a) $14$ 条可辨泛音谱峰；(b) 实测 $f_n/n$ 随阶数 $n$ 的单调上弯与理论拟合曲线（$R^2=0.987$）。}
+\label{fig:c3-phyphox}
+\end{figure}
+
+实验结果汇总于表~\ref{tab:group1-phyphox} 与图~\ref{fig:c3-phyphox}--\ref{fig:exp-summary}。在信噪比最优的 $\mathrm{C}_3$ 键上共分辨出前 $14$ 条泛音（图~\ref{fig:c3-phyphox}）：约化频率 $f_n/n$ 并非水平常数，而是从 $n=2$ 的 $130.48\,\mathrm{Hz}$ 随阶数持续上弯至 $n=14$ 的 $132.01\,\mathrm{Hz}$（相对整数倍偏高 $+20.6$ 音分），与刚性弦理论曲线吻合（$R^2=0.987$），拟合给出 $B \approx 1.22\times 10^{-4}$。跨五个八度比较（图~\ref{fig:exp-summary} 左），实测 $B$ 值从低音缠铜弦 $\mathrm{C}_2$ 的 $1.04\times 10^{-4}$ 单调递增至中音 $\mathrm{C}_4$ 的 $3.31\times 10^{-4}$、中高音 $\mathrm{C}_5$ 的 $6.50\times 10^{-4}$ 以及高音短弦 $\mathrm{C}_6$ 的 $4.68\times 10^{-3}$。将本组数据与三台公开钢琴录音数据叠加对照（图~\ref{fig:exp-summary} 右），$\mathrm{C}_2\text{--}\mathrm{C}_5$ 落在三台实琴的共同分布带内，复现了“低音缠铜弦平缓区 $+$ 中高音裸钢弦按 $B\propto (d/L)^2$ 陡升”的全音域规律。（注：本次采集使用手机 \texttt{phyphox} 导出 $48\,\mathrm{kHz}$、时长约 $42.7\,\mathrm{ms}$ 的单帧波形并作多正弦时域拟合；高音 $\mathrm{C}_6$ 因高频衰减快仅捕获前两条分音，改用数秒长录音可进一步提高高音端精度。）
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[c]{0.415\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{figures/c2_c6_phyphox_deviations.png}
+\end{minipage}\hspace{0.03\textwidth}%
+\begin{minipage}[c]{0.415\textwidth}
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_B_multisource_side.pdf}
+\end{minipage}
+\caption{本组实测五键分音偏高与跨琴全音域标度律对照。（左）$\mathrm{C}_2\text{--}\mathrm{C}_6$ 各阶分音相对截距 $f_*$ 的偏高音分；（右）本组实测 $B$ 值与 MAPS Yamaha 立式琴~\cite{Emiya2010}、Iowa Steinway B 三角琴~\cite{IowaMIS2001} 及 Plath 音乐会三角琴~\cite{Plath2019} 全音域曲线叠加对照。}
+\label{fig:exp-summary}
+\end{figure}
+
+% ==================== SECTION 5 ====================
+\section{结论}
+
+\begin{enumerate}[label=（\arabic*）,leftmargin=2.2em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{有效作用量、本征谱与琴桥耦合}：在几何单位制（$S = S_0\hat{S}$，$S_0 = T L^2/c$）下，受拉细杆的最低阶高阶导数有效作用量由单一无量纲色散系数 $B = \frac{\pi^2 E I}{T L^2} = \frac{\pi^2 E}{16\sigma}(\frac{d}{L})^2$ 控制，简支（\texttt{DNDN}）谱为 $f_n = n f_*\sqrt{1+Bn^2}$。固支（\texttt{DDDD}）仅引入厚度 $\rho^{-1}\simeq\sqrt{B}/\pi$ 的准局域边界层并在定音时被张力吸收；为解释刚性边界无法刻画的声辐射阻尼与多弦余音，引入琴桥可动模型（\texttt{DNNN}），泛函变分给出声辐射衰减率及同音双弦 $|\hat{\Delta}|<\hat{\Gamma}$ 内的锁频与明暗双模长余音。
+  \item \textbf{雷尔斯巴克调律曲线}：色散按 $a_n(B)\propto (n^2-1)B$ 超线性增长，使同键对不同分音阶数及五度—四度—八度闭合回路无法同时达到目标。极小化整琴损失函数 $\mathcal{L}(\{x_i\})$ 表明：高音短弦 $B\propto (d/L)^2$ 剧增，仅对齐 $2:1$ 即驱使高音显著上扬；低音音板尺寸远小于空气声波长（$5.3\text{--}12.5\,\mathrm{m}$），调律转向听辨 $4:2, 6:3, 8:4$ 高阶分音而逐八度向下拉宽，共同形成 S 形雷尔斯巴克曲线。
+  \item \textbf{三类弦乐器的本质分界与实验验证}：击弦（局域冲量，高波矢按 $1/n$ 激发）与拨弦（非局域折线释放，按 $1/n^2$ 快衰且 $d/L, E/\sigma$ 更小）在施力后均作线性色散自由准周期衰减；拉弦则由松香速度弱化摩擦产生负阻尼起振并饱和为非线性粘滑自激极限环，将全部稳态泛音严格锁入极限环基频的整数倍。本组 $\mathrm{C}_2\text{--}\mathrm{C}_6$ 实琴测量与公开数据一致验证了上述理论。
+\end{enumerate}
+
+\vspace{2pt}
+\noindent{\footnotesize\textbf{数据与代码：}\url{https://github.com/lbotao399-stack/music-and-math-homework-piano-string-inharmonicity-and-tuning}。}
+
+% ==================== REFERENCES ====================
+\begin{thebibliography}{99}\footnotesize
+\setlength{\itemsep}{1pt}
+
+\bibitem{LandauElasticity}
+L.~D. Landau and E.~M. Lifshitz,
+\emph{Theory of Elasticity}, 3rd ed., Course of Theoretical Physics Vol.~7
+(Pergamon Press, Oxford, 1986), \S\S 17, 20, and 26 (Problem).
+
+\bibitem{FletcherRossing1991}
+N.~H. Fletcher and T.~D. Rossing,
+\emph{The Physics of Musical Instruments}
+(Springer-Verlag, New York, 1991), Chaps.~2, 5, 10, and 12.
+
+\bibitem{Fletcher1964}
+H.~Fletcher, ``Normal vibration frequencies of a stiff piano string,''
+\emph{J. Acoust. Soc. Am.} \textbf{36}(1), 203--209 (1964).
+
+\bibitem{Weinreich1977}
+G.~Weinreich, ``Coupled piano strings,''
+\emph{J. Acoust. Soc. Am.} \textbf{62}(6), 1474--1484 (1977).
+
+\bibitem{EgeChaigne2007}
+K.~Ege and A.~Chaigne, ``End conditions of piano strings: Modeling and experimental study,''
+in \emph{Proc. ISMA} (Barcelona, 2007), arXiv:1101.4511.
+
+\bibitem{LandauMechanics}
+L.~D. Landau and E.~M. Lifshitz,
+\emph{Mechanics}, 3rd ed., Course of Theoretical Physics Vol.~1
+(Butterworth-Heinemann, Oxford, 1976), \S 28.
+
+\bibitem{Railsback1938}
+O.~L. Railsback, ``Scale temperament as applied to piano tuning,''
+\emph{J. Acoust. Soc. Am.} \textbf{9}(3), 274 (1938); \textbf{10}(1), 86 (1938).
+
+\bibitem{Giordano2015}
+N.~Giordano, ``Explaining the Railsback stretch in terms of the inharmonicity of piano tones and sensory dissonance,''
+\emph{J. Acoust. Soc. Am.} \textbf{138}(4), 2359--2366 (2015).
+
+\bibitem{Jaatinen2022}
+J.~Jaatinen and J.~P\"atynen, ``Effect of inharmonicity on pitch perception and subjective tuning of piano tones,''
+\emph{J. Acoust. Soc. Am.} \textbf{152}(2), 1146--1157 (2022).
+
+\bibitem{McIntyre1983}
+M.~E. McIntyre, R.~T. Schumacher, and J.~Woodhouse, ``On the oscillations of musical instruments,''
+\emph{J. Acoust. Soc. Am.} \textbf{74}(5), 1325--1345 (1983).
+
+\bibitem{Emiya2010}
+V.~Emiya, R.~Badeau, and B.~David, ``Multipitch estimation of piano sounds using a new probabilistic spectral smoothness principle,''
+\emph{IEEE Trans. Audio Speech Lang. Process.} \textbf{18}(6), 1643--1654 (2010); MAPS Database \texttt{ENSTDkCl}.
+
+\bibitem{IowaMIS2001}
+L.~Fritts and E.~Mazunik, \emph{University of Iowa Musical Instrument Samples: Piano (Steinway B)} (2001), \url{https://theremin.music.uiowa.edu/MISpiano.html}.
+
+\bibitem{Plath2019}
+N.~Plath, ``Measurements on a concert grand piano: String vibrations and sound radiation,''
+in \emph{Proc. ISMA 2019} (Detmold, 2019), pp.~27--34.
+
+\end{thebibliography}
+
+\end{document}

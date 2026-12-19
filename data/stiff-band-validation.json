@@ -1,0 +1,666 @@
+{
+  "data/iowa-crosscheck.csv": {
+    "sha256": "1d643f7c4452c33060d48f4278ebd146e13b055a0a8a35d46136aa1b0a8f60cd",
+    "takes": {
+      "A1": {
+        "status": "insufficient",
+        "test_even": [
+          6
+        ],
+        "train_odd": []
+      },
+      "A2": {
+        "B_max": 0.000230785605,
+        "B_min": 0.000117836091,
+        "certificate_partials": [
+          2,
+          4,
+          7
+        ],
+        "f1_Hz_interval": [
+          109.913670941,
+          110.110075575
+        ],
+        "heldout": [
+          {
+            "gap_cent": 0.0,
+            "measured_Hz": [
+              220.215704304,
+              220.591965556
+            ],
+            "partial": 2,
+            "prediction_Hz": [
+              219.903410641,
+              220.259067947
+            ]
+          },
+          {
+            "gap_cent": 0.0,
+            "measured_Hz": [
+              440.510693166,
+              440.644045793
+            ],
+            "partial": 4,
+            "prediction_Hz": [
+              440.395305262,
+              440.829332852
+            ]
+          },
+          {
+            "gap_cent": 0.0,
+            "measured_Hz": [
+              661.944062586,
+              663.004837986
+            ],
+            "partial": 6,
+            "prediction_Hz": [
+              661.828933628,
+              662.295578694
+            ]
+          },
+          {
+            "gap_cent": 0.0,
+            "measured_Hz": [
+              883.583631993,
+              884.243715715
+            ],
+            "partial": 8,
+            "prediction_Hz": [
+              884.143860025,
+              885.677191442
+            ]
+          }
+        ],
+        "joint_compatible_at_zero": false,
+        "joint_extra_each_side_cent": 0.239104882,
+        "joint_required_scale_exact": "23798622857144000440137095607489405/23785478948862386621657518685170576",
+        "odd_extra_each_side_cent": 0.0,
+        "status": "odd_feasible",
+        "test_even": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "train_odd": [
+          3,
+          5,
+          7
+        ]
+      },
+      "A3": {
+        "B_max": 0.000336565921,
+        "B_min": 0.000136151798,
+        "f1_Hz_interval": [
+          219.816164602,
+          220.511407405
+        ],
+        "heldout": [
+          {
+            "gap_cent": 0.0,
+            "measured_Hz": [
+              1773.667365822,
+              1777.175701606
+            ],
+            "partial": 8,
+            "prediction_Hz": [
+              1771.639881026,
+              1777.068938158
+            ]
+          }
+        ],
+        "joint_compatible_at_zero": true,
+        "joint_extra_each_side_cent": 0.0,
+        "joint_required_scale_exact": "1",
+        "odd_extra_each_side_cent": 0.0,
+        "status": "odd_feasible",
+        "test_even": [
+          8
+        ],
+        "train_odd": [
+          3,
+          7
+        ]
+      },
+      "A4": {
+        "B_max": 0.000824251005,
+        "B_min": 0.000631584662,
+        "f1_Hz_interval": [
+          440.491632193,
+          441.251890909
+        ],
+        "heldout": [
+          {
+            "gap_cent": 0.0,
+            "measured_Hz": [
+              1772.327626823,
+              1774.225078036
+            ],
+            "partial": 4,
+            "prediction_Hz": [
+              1772.391128197,
+              1773.950446525
+            ]
+          }
+        ],
+        "joint_compatible_at_zero": true,
+        "joint_extra_each_side_cent": 0.0,
+        "joint_required_scale_exact": "1",
+        "odd_extra_each_side_cent": 0.0,
+        "status": "odd_feasible",
+        "test_even": [
+          4
+        ],
+        "train_odd": [
+          1,
+          3,
+          5
+        ]
+      },
+      "A5": {
+        "status": "insufficient",
+        "test_even": [
+          2
+        ],
+        "train_odd": [
+          1
+        ]
+      },
+      "A6": {
+        "status": "insufficient",
+        "test_even": [
+          2
+        ],
+        "train_odd": []
+      },
+      "A7": {
+        "status": "insufficient",
+        "test_even": [],
+        "train_odd": [
+          1
+        ]
+      }
+    }
+  },
+  "data/maps-crosscheck.csv": {
+    "sha256": "44247b53afefb1b2b64282a0b73a6e154ded66df7ad0680c50b909a6159ccb30",
+    "takes": {
+      "A2/F/1": {
+        "certificate_partials": [
+          1,
+          4,
+          8
+        ],
+        "joint_compatible_at_zero": false,
+        "joint_extra_each_side_cent": 1.822991912,
+        "joint_required_scale_exact": "10126851814641275399843056364043600/10084287161491744885810524277897541",
+        "odd_extra_each_side_cent": 1.514503656,
+        "status": "odd_infeasible",
+        "test_even": [
+          4,
+          6,
+          8
+        ],
+        "train_odd": [
+          1,
+          3,
+          5,
+          7
+        ]
+      },
+      "A2/M/1": {
+        "status": "insufficient",
+        "test_even": [],
+        "train_odd": []
+      },
+      "A2/P/0": {
+        "status": "insufficient",
+        "test_even": [],
+        "train_odd": []
+      },
+      "A3/F/0": {
+        "B_max": 0.000211357473,
+        "B_min": 0.000186582279,
+        "f1_Hz_interval": [
+          219.860841225,
+          219.902472508
+        ],
+        "heldout": [
+          {
+            "gap_cent": 0.0,
+            "measured_Hz": [
+              439.752070021,
+              439.880374894
+            ],
+            "partial": 2,
+            "prediction_Hz": [
+              439.853826012,
+              439.927994553
+            ]
+          },
+          {
+            "gap_cent": 0.0,
+            "measured_Hz": [
+              880.740020788,
+              880.790404994
+            ],
+            "partial": 4,
+            "prediction_Hz": [
+              880.764007488,
+              880.880787261
+            ]
+          },
+          {
+            "gap_cent": 0.0,
+            "measured_Hz": [
+              1323.668059299,
+              1324.00480396
+            ],
+            "partial": 6,
+            "prediction_Hz": [
+              1323.697862183,
+              1324.034299029
+            ]
+          },
+          {
+            "gap_cent": 0.0,
+            "measured_Hz": [
+              1770.128704308,
+              1770.671176298
+            ],
+            "partial": 8,
+            "prediction_Hz": [
+              1769.527191171,
+              1770.555793363
+            ]
+          }
+        ],
+        "joint_compatible_at_zero": true,
+        "joint_extra_each_side_cent": 0.0,
+        "joint_required_scale_exact": "1",
+        "odd_extra_each_side_cent": 0.0,
+        "status": "odd_feasible",
+        "test_even": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "train_odd": [
+          1,
+          3,
+          5,
+          7
+        ]
+      },
+      "A3/M/0": {
+        "B_max": 0.000215845686,
+        "B_min": 0.000200391393,
+        "certificate_partials": [
+          2,
+          7,
+          8
+        ],
+        "f1_Hz_interval": [
+          219.822535644,
+          219.86308636
+        ],
+        "heldout": [
+          {
+            "gap_cent": 0.0,
+            "measured_Hz": [
+              439.776394203,
+              439.839659114
+            ],
+            "partial": 2,
+            "prediction_Hz": [
+              439.787360783,
+              439.858302398
+            ]
+          },
+          {
+            "gap_cent": 0.0,
+            "measured_Hz": [
+              880.691971523,
+              880.78416104
+            ],
+            "partial": 4,
+            "prediction_Hz": [
+              880.712117984,
+              880.798026385
+            ]
+          },
+          {
+            "gap_cent": 0.0,
+            "measured_Hz": [
+              1323.716019703,
+              1323.952409153
+            ],
+            "partial": 6,
+            "prediction_Hz": [
+              1323.795671607,
+              1323.953442369
+            ]
+          },
+          {
+            "gap_cent": 0.080027384,
+            "measured_Hz": [
+              1770.576024321,
+              1772.490308508
+            ],
+            "partial": 8,
+            "prediction_Hz": [
+              1769.970442479,
+              1770.494180221
+            ]
+          }
+        ],
+        "joint_compatible_at_zero": false,
+        "joint_extra_each_side_cent": 0.024762755,
+        "joint_required_scale_exact": "15311606734997648681252456728221709/15310730720079259842634136740930624",
+        "odd_extra_each_side_cent": 0.0,
+        "status": "odd_feasible",
+        "test_even": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "train_odd": [
+          1,
+          3,
+          5,
+          7
+        ]
+      },
+      "A3/P/1": {
+        "B_max": 0.000251652364,
+        "B_min": 0.000198037412,
+        "f1_Hz_interval": [
+          219.75196488,
+          219.910931732
+        ],
+        "heldout": [
+          {
+            "gap_cent": 0.0,
+            "measured_Hz": [
+              439.646056534,
+              441.104060638
+            ],
+            "partial": 2,
+            "prediction_Hz": [
+              439.66976004,
+              439.952469979
+            ]
+          },
+          {
+            "gap_cent": 0.0,
+            "measured_Hz": [
+              880.675803373,
+              881.143956758
+            ],
+            "partial": 4,
+            "prediction_Hz": [
+              880.579596495,
+              880.949017542
+            ]
+          },
+          {
+            "gap_cent": 0.0,
+            "measured_Hz": [
+              1323.932911549,
+              1324.047225249
+            ],
+            "partial": 6,
+            "prediction_Hz": [
+              1323.81176686,
+              1324.363950754
+            ]
+          },
+          {
+            "gap_cent": 0.0,
+            "measured_Hz": [
+              1770.662590982,
+              1772.686749537
+            ],
+            "partial": 8,
+            "prediction_Hz": [
+              1770.226024092,
+              1771.893316315
+            ]
+          }
+        ],
+        "joint_compatible_at_zero": true,
+        "joint_extra_each_side_cent": 0.0,
+        "joint_required_scale_exact": "1",
+        "odd_extra_each_side_cent": 0.0,
+        "status": "odd_feasible",
+        "test_even": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "train_odd": [
+          1,
+          3,
+          5,
+          7
+        ]
+      },
+      "A4/F/1": {
+        "B_max": 0.000646696538,
+        "B_min": 0.000538059939,
+        "f1_Hz_interval": [
+          438.35113895,
+          439.101454241
+        ],
+        "heldout": [
+          {
+            "gap_cent": 0.0,
+            "measured_Hz": [
+              878.152153165,
+              878.648029914
+            ],
+            "partial": 2,
+            "prediction_Hz": [
+              877.55175722,
+              878.911030532
+            ]
+          },
+          {
+            "gap_cent": 0.0,
+            "measured_Hz": [
+              1762.716480316,
+              1766.202847053
+            ],
+            "partial": 4,
+            "prediction_Hz": [
+              1761.882966255,
+              1763.475663662
+            ]
+          },
+          {
+            "gap_cent": 0.0,
+            "measured_Hz": [
+              2658.385823527,
+              2659.650941587
+            ],
+            "partial": 6,
+            "prediction_Hz": [
+              2658.677014952,
+              2660.296836059
+            ]
+          },
+          {
+            "gap_cent": 0.0,
+            "measured_Hz": [
+              3575.015686537,
+              3581.226221596
+            ],
+            "partial": 8,
+            "prediction_Hz": [
+              3571.822217408,
+              3577.487692943
+            ]
+          }
+        ],
+        "joint_compatible_at_zero": true,
+        "joint_extra_each_side_cent": 0.0,
+        "joint_required_scale_exact": "1",
+        "odd_extra_each_side_cent": 0.0,
+        "status": "odd_feasible",
+        "test_even": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "train_odd": [
+          3,
+          5,
+          7
+        ]
+      },
+      "A4/M/1": {
+        "B_max": 0.000641069626,
+        "B_min": 0.000529303455,
+        "certificate_partials": [
+          2,
+          7,
+          8
+        ],
+        "f1_Hz_interval": [
+          438.418088142,
+          439.254905801
+        ],
+        "heldout": [
+          {
+            "gap_cent": 0.0,
+            "measured_Hz": [
+              878.070712585,
+              878.527997186
+            ],
+            "partial": 2,
+            "prediction_Hz": [
+              877.678401169,
+              879.206663649
+            ]
+          },
+          {
+            "gap_cent": 0.0,
+            "measured_Hz": [
+              1762.830782964,
+              1765.88539896
+            ],
+            "partial": 4,
+            "prediction_Hz": [
+              1762.078499085,
+              1763.977132164
+            ]
+          },
+          {
+            "gap_cent": 0.0,
+            "measured_Hz": [
+              2658.430408769,
+              2659.933080914
+            ],
+            "partial": 6,
+            "prediction_Hz": [
+              2658.978192791,
+              2660.67561522
+            ]
+          },
+          {
+            "gap_cent": 1.460355699,
+            "measured_Hz": [
+              3580.444381537,
+              3581.418586978
+            ],
+            "partial": 8,
+            "prediction_Hz": [
+              3572.118080648,
+              3577.425426546
+            ]
+          }
+        ],
+        "joint_compatible_at_zero": false,
+        "joint_extra_each_side_cent": 0.646767651,
+        "joint_required_scale_exact": "62223723992592551223017193247960779/62130809375413935581733026375872576",
+        "odd_extra_each_side_cent": 0.0,
+        "status": "odd_feasible",
+        "test_even": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "train_odd": [
+          3,
+          5,
+          7
+        ]
+      },
+      "A4/P/1": {
+        "B_max": 0.000610304203,
+        "B_min": 0.000338248469,
+        "f1_Hz_interval": [
+          438.750938972,
+          439.903546177
+        ],
+        "heldout": [
+          {
+            "gap_cent": 0.0,
+            "measured_Hz": [
+              877.68672825,
+              878.860257601
+            ],
+            "partial": 2,
+            "prediction_Hz": [
+              878.304335688,
+              880.253218408
+            ]
+          },
+          {
+            "gap_cent": 0.0,
+            "measured_Hz": [
+              1763.290163353,
+              1767.505231002
+            ],
+            "partial": 4,
+            "prediction_Hz": [
+              1762.547608444,
+              1764.536644918
+            ]
+          },
+          {
+            "gap_cent": 0.0,
+            "measured_Hz": [
+              2658.895366977,
+              2660.622366292
+            ],
+            "partial": 6,
+            "prediction_Hz": [
+              2654.993709555,
+              2660.456115571
+            ]
+          }
+        ],
+        "joint_compatible_at_zero": true,
+        "joint_extra_each_side_cent": 0.0,
+        "joint_required_scale_exact": "1",
+        "odd_extra_each_side_cent": 0.0,
+        "status": "odd_feasible",
+        "test_even": [
+          2,
+          4,
+          6
+        ],
+        "train_odd": [
+          3,
+          5
+        ]
+      }
+    }
+  }
+}
