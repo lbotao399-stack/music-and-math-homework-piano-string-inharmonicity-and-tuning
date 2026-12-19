@@ -67,6 +67,7 @@ STANDALONE_TIKZ_PREAMBLE = r"""\documentclass[border=6pt]{standalone}
 \newcommand{\dd}{\mathrm{d}}
 \newcommand{\ii}{\mathrm{i}}
 \newcommand{\ee}{\mathrm{e}}
+\DeclareMathOperator{\sech}{sech}
 \begin{document}
 """
 
@@ -412,8 +413,9 @@ def split_align_lines(align_body: str) -> list[str]:
 
 def split_units(body: str) -> list[tuple[str, str]]:
     pat = re.compile(
-        r"(\\subsection\*?\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}"
-        r"|\\begin\{equation\}.*?\\end\{equation\}"
+        r"(\\subsection\*?\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}(?:\s*\\label\{[^}]+\})?"
+        r"|\\begin\{syncedeqbox\}\{[^}]+\}\{(?:[^{}]|\{[^{}]*\})*\}.*?\\end\{syncedeqbox\}"
+        r"|\\begin\{equation\*?\}.*?\\end\{equation\*?\}"
         r"|\\begin\{align\}.*?\\end\{align\}"
         r"|\\\[.*?\\\]"
         r"|\\begin\{(?:itemize|enumerate)\})",
@@ -439,6 +441,10 @@ def split_units(body: str) -> list[tuple[str, str]]:
             continue
         if tok.startswith(r"\subsection"):
             units.append(("subsec", tok))
+        elif tok.startswith(r"\begin{syncedeqbox}"):
+            units.append(("syncedeq", tok))
+        elif tok.startswith(r"\begin{equation*}"):
+            units.append(("eqstar", tok))
         elif tok.startswith(r"\begin{equation}"):
             units.append(("eq", tok))
         elif tok.startswith(r"\begin{align}"):
@@ -497,7 +503,8 @@ def main() -> None:
     main_and_back = doc_body_no_bib[first_sec_idx:]
 
     m_tbox = re.search(r"\\begin\{tcolorbox\}\[[^\]]*\](.*?)\\end\{tcolorbox\}", front_matter, flags=re.S)
-    abs_raw = m_tbox.group(1).strip() if m_tbox else ""
+    m_abs = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", front_matter, flags=re.S)
+    abs_raw = m_tbox.group(1).strip() if m_tbox else (m_abs.group(1).strip() if m_abs else "")
 
     # Split sections
     sec_splits = re.split(r"(\\section\*?\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\})", main_and_back)
@@ -549,6 +556,11 @@ def main() -> None:
                         label_map[m_l.group(1).strip()] = (f"ps-eq-{global_eq_no:02d}", str(global_eq_no))
 
     for s_num, stitle, s_bid, s_body in sections_raw:
+        sub_scan_no = 0
+        for sub_m in re.finditer(r"\\subsection\*?\{(?:[^{}]|\{(?:[^{}]|\{[^{}]*\})*\})*\}(?:\s*\\label\{([^}]+)\})?", s_body):
+            sub_scan_no += 1
+            if sub_m.group(1):
+                label_map[sub_m.group(1).strip()] = (f"ps-sub-{s_num}-{sub_scan_no}", f"{s_num}.{sub_scan_no}")
         thm_no = 0
         pos = 0
         for m in env_pat.finditer(s_body):
@@ -606,7 +618,7 @@ def main() -> None:
         "source": "摘要与章节导览",
     })
     if abs_raw:
-        abs_parts = re.split(r"\\vspace\{[^}]+\}", abs_raw)
+        abs_parts = re.split(r"\\(?:vspace\{[^}]+\}|smallskip)", abs_raw)
         abs_main = re.sub(r"\{\\bfseries\\sffamily\s*摘\\quad\s*要：\}|摘\\quad\s*要：", "", abs_parts[0]).strip()
         blocks.append({
             "id": "ps-callout-abstract",
@@ -620,7 +632,7 @@ def main() -> None:
             "source": clean_prose(abs_main, label_map, bib_map),
         })
         if len(abs_parts) > 1:
-            kw_txt = re.sub(r"\{\\bfseries\\sffamily\s*关键词：\}|关键词：", "", abs_parts[1]).strip()
+            kw_txt = re.sub(r"\\textbf\{关键词：\}|\{\\bfseries\\sffamily\s*关键词：\}|关键词：", "", abs_parts[1]).strip()
             blocks.append({
                 "id": "ps-abstract-kw",
                 "type": "paragraph",
@@ -644,12 +656,36 @@ def main() -> None:
                 st = clean_prose(m_sub.group(1), label_map, bib_map) if m_sub else clean_prose(content, label_map, bib_map)
                 sub_state[0] += 1
                 num_p = f"{s_num}.{sub_state[0]}　" if s_num else ""
+                sub_id = f"ps-sub-{s_num}-{sub_state[0]}" if s_num else next_id("ps-sub")
                 blocks.append({
-                    "id": next_id("ps-sub"),
+                    "id": sub_id,
                     "type": "heading",
                     "level": 2,
                     "source": num_p + st,
                 })
+            elif kind == "syncedeq":
+                m_sy = re.match(
+                    r"\\begin\{syncedeqbox\}\{([^}]+)\}\{((?:[^{}]|\{[^{}]*\})*)\}(.*)\\end\{syncedeqbox\}$",
+                    content,
+                    flags=re.S,
+                )
+                if m_sy:
+                    sgid = m_sy.group(1).strip()
+                    stitle_sy = clean_prose(m_sy.group(2).strip(), label_map, bib_map)
+                    sbody_sy = m_sy.group(3).strip()
+                    cid_sy = next_id("ps-sync")
+                    cb = {"id": cid_sy, "type": "callout", "syncGroup": sgid, "source": f"<strong>{stitle_sy}</strong>"}
+                    if parent_id:
+                        cb["parentId"] = parent_id
+                    blocks.append(cb)
+                    emit_units_chunk(sbody_sy, cid_sy, s_num, sub_state)
+            elif kind == "eqstar":
+                inner = re.sub(r"^\\begin\{equation\*\}|\\end\{equation\*\}$", "", content).strip()
+                inner = expand_math_macros(inner)
+                b = {"id": next_id("ps-disp"), "type": "equation", "source": inner}
+                if parent_id:
+                    b["parentId"] = parent_id
+                blocks.append(b)
             elif kind == "para":
                 if "__BIB_PLACEHOLDER__" in content:
                     for bkey, btxt in bib_entries:
@@ -716,13 +752,26 @@ def main() -> None:
                     first_done = False
                     for sk, sc in split_units(it_raw):
                         if sk == "para":
-                            cl = clean_prose(sc, label_map, bib_map)
+                            sc_no_fn, fnotes_it = extract_footnotes(sc)
+                            cl = clean_prose(sc_no_fn, label_map, bib_map)
+                            for fno, _ in fnotes_it:
+                                cl = cl.replace(f"__FN_MARK_{fno}__", f'<sup><a href="#ps-fn-{fno:02d}">[注{fno}]</a></sup>')
                             if cl:
                                 b = {"id": next_id(), "type": "paragraph", "source": (pfx + cl) if not first_done else cl}
                                 first_done = True
                                 if parent_id:
                                     b["parentId"] = parent_id
                                 blocks.append(b)
+                            for fno, ftxt in fnotes_it:
+                                fb = {
+                                    "id": f"ps-fn-{fno:02d}",
+                                    "type": "paragraph",
+                                    "blockStyle": "quote",
+                                    "source": f"<strong>[注{fno}]</strong> {clean_prose(ftxt, label_map, bib_map)}",
+                                }
+                                if parent_id:
+                                    fb["parentId"] = parent_id
+                                blocks.append(fb)
                         elif sk == "eq":
                             eq_cnt += 1
                             inner = re.sub(r"^\\begin\{equation\}|\\end\{equation\}$", "", sc).strip()

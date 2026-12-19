@@ -39,12 +39,12 @@ plt.rcParams.update({
     "grid.alpha": 0.35,
 })
 
-NAVY = "#163E64"
-TEAL = "#1B7F79"
-CRIMSON = "#B8332A"
-AMBER = "#C87D16"
-PURPLE = "#6A3D9A"
-SLATE = "#5A6772"
+NAVY = "#1F3A52"
+TEAL = "#2F6B66"
+CRIMSON = "#8C2D27"
+AMBER = "#8C5A16"
+PURPLE = "#4A3B6B"
+SLATE = "#4A5560"
 
 
 def fig1_unison_and_nonlinear() -> None:
@@ -507,7 +507,10 @@ def copy_group1_phyphox_figures() -> None:
 
 
 def fig1_unison_bridge_split() -> None:
-    """Clean 2-panel figure for §1.4: (a) Unison frequency locking; (b) Bright/dark decay bifurcation."""
+    """Clean dimensionless 2-panel journal figure for §1.3:
+    (a) Unison frequency locking in dimensionless detuning hat_Delta / hat_Gamma;
+    (b) Bright/dark dimensionless decay-rate bifurcation hat_gamma / hat_Gamma.
+    """
     rows0, rows1 = [], []
     with (ROOT / "data" / "unison-bridge.csv").open(encoding="utf-8") as f:
         for r in csv.DictReader(f):
@@ -534,44 +537,157 @@ def fig1_unison_bridge_split() -> None:
     fdc0 = np.array([x[4] for x in rows0])
     fdc1 = np.array([x[4] for x in rows1])
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.4, 3.30))
-    fig.subplots_adjust(wspace=0.26, left=0.07, right=0.975, top=0.86, bottom=0.16)
+    # Recover Gamma (in rad/s) from frozen decay at df=0: fdc_fast(0) + fdc_slow(0) = 2*(gamma0 + Gamma);
+    # at df=0 with gamma0=0 in unison-bridge.csv, max(fdc0[0], fdc1[0]) = 2 * Gamma_s, so Gamma_s = 0.5 * max_decay(0)
+    gamma_sum0 = 0.5 * (fdc0[0] + fdc1[0])  # = gamma0 + Gamma (in s^-1), and locking df_crit = Gamma / pi
+    df_crit = gamma_sum0 / math.pi  # ~ 0.686 Hz => hat_Delta / hat_Gamma = df / df_crit
+    u = df / df_crit  # dimensionless ratio hat_Delta / hat_Gamma
 
-    df_split_exact = np.abs(sh1 - sh0)
-    df_split_frozen = np.abs(fsh1 - fsh0)
-    ax1.axvspan(0.0, 0.686, color="#E6EEF6", alpha=0.55, label="耦合锁频区 ($|\\Delta| < \\Gamma$)")
-    ax1.axvline(0.686, color=SLATE, lw=0.9, ls=":")
-    ax1.plot(df, df, color="#B0BAC5", lw=1.1, ls=":", label="无耦合裸频差基准 $\\Delta f_0$")
-    ax1.plot(df, df_split_frozen, color=TEAL, lw=2.2, ls="--", label="二模线性边界微扰解析解")
-    ax1.plot(df, df_split_exact, color=NAVY, lw=1.8, label="耦合边值数值解")
-    ax1.set_xlabel("双弦固定端裸频差 $\\Delta f_0$ (Hz)")
-    ax1.set_ylabel("耦合本征频率差 $|\\operatorname{Re}(z_+-z_-)|/(2\\pi)$ (Hz)")
-    ax1.set_xlim(0.0, 1.6)
-    ax1.set_ylim(-0.04, 1.62)
+    # Since Re(z_+ - z_-) = 2*pi*(sh1 - sh0) and 2*Gamma = 2*pi*df_crit, their ratio is |sh1 - sh0| / df_crit
+    split_exact_nd = np.abs(sh1 - sh0) / df_crit
+    split_frozen_nd = np.abs(fsh1 - fsh0) / df_crit
+    dc_fast_frozen_nd = np.maximum(fdc0, fdc1) / gamma_sum0
+    dc_slow_frozen_nd = np.minimum(fdc0, fdc1) / gamma_sum0
+    dc_fast_exact_nd = np.maximum(dc0, dc1) / gamma_sum0
+    dc_slow_exact_nd = np.minimum(dc0, dc1) / gamma_sum0
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.2, 3.15))
+    fig.subplots_adjust(wspace=0.25, left=0.07, right=0.975, top=0.86, bottom=0.17)
+
+    ax1.axvspan(0.0, 1.0, color="#ECEFF2", alpha=0.85, label="锁频区 ($|\\hat{\\Delta}|/\\hat{\\Gamma} < 1$)")
+    ax1.axvline(1.0, color=SLATE, lw=0.9, ls=":")
+    ax1.plot(u, u, color="#9AA5B1", lw=1.0, ls=":", label="无耦合裸频差 $\\hat{\\Delta}/\\hat{\\Gamma}$")
+    ax1.plot(u, split_frozen_nd, color="black", lw=1.9, ls="--", label="二能级微扰解析解")
+    ax1.plot(u, split_exact_nd, color=NAVY, lw=1.6, label="耦合边值数值解")
+    ax1.set_xlabel("无量纲裸失谐比 $\\hat{\\Delta}/\\hat{\\Gamma}$")
+    ax1.set_ylabel("无量纲耦合频差 $|\\operatorname{Re}(\\hat{z}_+-\\hat{z}_-)|/(2\\hat{\\Gamma})$")
+    ax1.set_xlim(0.0, 2.32)
+    ax1.set_ylim(-0.06, 2.35)
     ax1.grid(True)
-    ax1.set_title("(a) 同音双弦经琴桥阻性耦合的锁频平台")
-    ax1.legend(loc="upper left", framealpha=0.93, fontsize=7.9)
+    ax1.set_title("(a) 阻性琴桥耦合的锁频平台")
+    ax1.legend(loc="upper left", framealpha=0.94, fontsize=7.8)
 
-    ax2.axvspan(0.0, 0.686, color="#E6EEF6", alpha=0.55)
-    ax2.axvline(0.686, color=SLATE, lw=0.9, ls=":")
-    ax2.plot(df, np.maximum(fdc0, fdc1), color=AMBER, lw=2.1, ls="--", label="线性微扰：快衰减明模支 $\\gamma_{\\mathrm{fast}}$")
-    ax2.plot(df, np.minimum(fdc0, fdc1), color=CRIMSON, lw=2.1, ls="--", label="线性微扰：慢衰减余音支 $\\gamma_{\\mathrm{slow}}$")
-    ax2.plot(df, np.maximum(dc0, dc1), color=NAVY, lw=1.3, alpha=0.85, label="耦合边值数值解（两支）")
-    ax2.plot(df, np.minimum(dc0, dc1), color=NAVY, lw=1.3, alpha=0.85)
-    ax2.scatter([0.0], [0.0], color=CRIMSON, s=36, zorder=6)
-    ax2.annotate("反相暗模 ($A_1=-A_2$)\n琴桥静止 $q=0,\\ \\gamma_{\\mathrm{bridge}}=0$",
-                 xy=(0.02, 0.04), xytext=(0.24, 0.52),
-                 arrowprops=dict(arrowstyle="->", color=CRIMSON, lw=0.85),
-                 fontsize=7.9, color=CRIMSON)
-    ax2.set_xlabel("双弦固定端裸频差 $\\Delta f_0$ (Hz)")
-    ax2.set_ylabel("振幅衰减率 $\\gamma$ ($\\mathrm{s}^{-1}$)")
-    ax2.set_xlim(0.0, 1.6)
-    ax2.set_ylim(-0.18, 4.65)
+    ax2.axvspan(0.0, 1.0, color="#ECEFF2", alpha=0.85)
+    ax2.axvline(1.0, color=SLATE, lw=0.9, ls=":")
+    ax2.plot(u, dc_fast_frozen_nd, color="black", lw=1.8, ls="--", label="微扰快衰减明模 $\\hat{\\gamma}_{\\mathrm{fast}}/\\hat{\\Gamma}$")
+    ax2.plot(u, dc_slow_frozen_nd, color=CRIMSON, lw=1.9, ls="--", label="微扰慢衰减暗模 $\\hat{\\gamma}_{\\mathrm{slow}}/\\hat{\\Gamma}$")
+    ax2.plot(u, dc_fast_exact_nd, color=NAVY, lw=1.3, alpha=0.85, label="耦合边值数值解")
+    ax2.plot(u, dc_slow_exact_nd, color=NAVY, lw=1.3, alpha=0.85)
+    ax2.scatter([0.0], [0.0], color=CRIMSON, s=30, zorder=6)
+    ax2.annotate("反对称暗模 ($A_1=-A_2$)\n桥位移为 0，辐射阻尼抵消",
+                 xy=(0.02, 0.02), xytext=(0.14, 0.56),
+                 arrowprops=dict(arrowstyle="->", color=CRIMSON, lw=0.8),
+                 fontsize=7.8, color=CRIMSON)
+    ax2.set_xlabel("无量纲裸失谐比 $\\hat{\\Delta}/\\hat{\\Gamma}$")
+    ax2.set_ylabel("无量纲衰减率 $(-\\operatorname{Im}\\hat{z}_{\\pm})/\\hat{\\Gamma}$")
+    ax2.set_xlim(0.0, 2.32)
+    ax2.set_ylim(-0.08, 2.18)
     ax2.grid(True)
-    ax2.set_title("(b) 明暗模态阻尼分岔与钢琴长余音机制")
-    ax2.legend(loc="upper right", framealpha=0.93, fontsize=7.8)
+    ax2.set_title("(b) 明暗模态阻尼分岔与长余音机制")
+    ax2.legend(loc="upper right", framealpha=0.94, fontsize=7.7)
 
     fig.savefig(FIG_DIR / "fig_unison_bridge.pdf")
+    plt.close(fig)
+
+
+def fig_octave_beat_stretch() -> None:
+    """2-panel journal figure for §2.1 (Comments 21 & 22):
+    (a) Physical schematic of octave partial misalignment, beat generation, and residual 4:2 conflict;
+    (b) Quantitative curves of single-octave beatless stretch Delta_{2k:k}(B, B) vs dispersion B.
+    """
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.6, 3.30))
+    fig.subplots_adjust(wspace=0.25, left=0.115, right=0.975, top=0.86, bottom=0.17)
+
+    # Panel (a): Schematic partial alignment diagram (exaggerated shifts for visual clarity)
+    ax1.set_xlim(0.68, 4.98)
+    ax1.set_ylim(0.28, 3.72)
+    ax1.set_yticks([3.0, 2.0, 1.0])
+    ax1.set_yticklabels(["低音键 $i$\n分音谱", "未拉伸高音键\n($F_j = 2F_i$)", "按 $2:1$ 拉伸\n($+\\Delta_{2:1}$)"])
+    ax1.set_xticks([1.0, 2.0, 3.0, 4.0])
+    ax1.set_xticklabels(["$F_i$", "$2F_i$", "$3F_i$", "$4F_i$"])
+    ax1.set_xlabel("归一化频率轴（色散频移放大示意）")
+
+    for k in (1.0, 2.0, 3.0, 4.0):
+        ax1.axvline(k, color="#CBD2D9", lw=0.9, ls=":")
+    for y0 in (1.0, 2.0, 3.0):
+        ax1.axhline(y0, color="#E4E7EB", lw=0.8)
+
+    # Exaggerated shifts: a2 -> +0.18, a3 -> +0.40, a4 -> +0.74
+    s2, s3, s4 = 0.19, 0.41, 0.74
+    # Row y=3.0: Low key i partials (n=1, 2, 3, 4)
+    low_pos = [(1.0, "$f_{i,1}$"), (2.0 + s2, "$f_{i,2}$"), (3.0 + s3, "$f_{i,3}$"), (4.0 + s4, "$f_{i,4}$")]
+    for xp, lbl in low_pos:
+        ax1.plot([xp, xp], [3.0, 3.42], color="black", lw=2.2)
+        ax1.scatter([xp], [3.42], color="black", s=22, zorder=5)
+        ax1.text(xp, 3.47, lbl, ha="center", va="bottom", fontsize=8.0)
+
+    # Row y=2.0: Unstretched high key j (Fj = 2 Fi): fj,1 = 2.0, fj,2 = 4.0 + 2*0.11 (say s2_hi ~ s2)
+    hi_unstretched = [(2.0, "$f_{j,1}$"), (4.0 + s2, "$f_{j,2}$")]
+    for xp, lbl in hi_unstretched:
+        ax1.plot([xp, xp], [2.0, 2.40], color=SLATE, lw=2.0, ls="--")
+        ax1.scatter([xp], [2.40], color=SLATE, s=20, zorder=5)
+        ax1.text(xp - 0.08, 2.44, lbl, ha="center", va="bottom", fontsize=7.9, color=SLATE)
+    # Highlight 2:1 beat gap between 2.0 and 2.0+s2
+    ax1.axvline(2.0 + s2, ymin=0.22, ymax=0.84, color=CRIMSON, lw=0.85, ls="--", alpha=0.65)
+    ax1.annotate("", xy=(2.0 + s2, 2.22), xytext=(2.0, 2.22),
+                 arrowprops=dict(arrowstyle="<->", color=CRIMSON, lw=1.1))
+    ax1.text(2.0 + 0.5 * s2 + 0.34, 2.18, "产生拍频 $|f_{i,2}-f_{j,1}|$", fontsize=7.6, color=CRIMSON, va="center")
+
+    # Row y=1.0: Stretched high key j by Delta_{2:1}: fj,1 = 2.0 + s2 (aligned!), fj,2 = 4.0 + 2*s2 + s2_own ~ 4.0 + 0.42 < 4.0 + s4
+    xp_j2_st = 4.0 + 0.40
+    ax1.plot([2.0 + s2, 2.0 + s2], [1.0, 1.42], color=NAVY, lw=2.2)
+    ax1.scatter([2.0 + s2], [1.42], color=NAVY, s=22, zorder=5)
+    ax1.text(2.0 + s2, 1.46, "$f_{j,1}=f_{i,2}$（无拍）", ha="center", va="bottom", fontsize=7.7, color=NAVY)
+
+    ax1.plot([xp_j2_st, xp_j2_st], [1.0, 1.42], color=NAVY, lw=2.2)
+    ax1.scatter([xp_j2_st], [1.42], color=NAVY, s=22, zorder=5)
+    ax1.axvline(4.0 + s4, ymin=0.22, ymax=0.84, color=CRIMSON, lw=0.85, ls="--", alpha=0.65)
+    ax1.annotate("", xy=(4.0 + s4, 1.24), xytext=(xp_j2_st, 1.24),
+                 arrowprops=dict(arrowstyle="<->", color=CRIMSON, lw=1.1))
+    ax1.text(0.5 * (xp_j2_st + 4.0 + s4), 0.72, "$4:2$ 仍差 $\\Delta_{4:2}-\\Delta_{2:1}>0$",
+             ha="center", va="top", fontsize=7.6, color=CRIMSON)
+    ax1.set_title("(a) 八度分音偏高失配与拉伸冲突示意")
+
+    # Panel (b): Quantitative curves Delta_{2k:k}(B, B) vs B (matching Table 2)
+    b_grid = np.logspace(-4.3, -2.15, 250)
+    def a_n(b_arr: np.ndarray, n: int) -> np.ndarray:
+        return 600.0 * np.log2((1.0 + b_arr * (n ** 2)) / (1.0 + b_arr))
+
+    styles = [
+        (1, "$2:1$（高音主导）", "black", "-"),
+        (2, "$4:2$（中音常用）", NAVY, "--"),
+        (3, "$6:3$（低音常用）", TEAL, "-."),
+        (4, "$8:4$（极低音辅助）", CRIMSON, ":"),
+    ]
+    b_marks = np.array([1.0e-4, 4.0e-4, 1.0e-3, 5.0e-3])
+    for k_idx, lbl, col, ls in styles:
+        curve = a_n(b_grid, 2 * k_idx) - a_n(b_grid, k_idx)
+        ax2.plot(b_grid, curve, color=col, lw=1.8, ls=ls, label=lbl)
+        pts = a_n(b_marks, 2 * k_idx) - a_n(b_marks, k_idx)
+        ax2.scatter(b_marks, pts, color=col, s=18, zorder=5)
+
+    for bm, rlbl, ypos in [
+        (1.0e-4, "低音缠铜", 0.14),
+        (4.0e-4, "中音区", 0.14),
+        (1.0e-3, "中高音", 0.14),
+        (5.0e-3, "高音短弦", 0.14),
+    ]:
+        ax2.axvline(bm, color="#CBD2D9", lw=0.85, ls="--")
+        ax2.text(bm * 1.05, ypos, rlbl, rotation=90, ha="left", va="bottom", fontsize=7.3, color=SLATE)
+
+    ax2.set_xscale("log")
+    ax2.set_yscale("log")
+    ax2.set_xlim(6e-5, 8.2e-3)
+    ax2.set_ylim(0.11, 260.0)
+    ax2.set_yticks([0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200])
+    ax2.set_yticklabels(["0.2", "0.5", "1", "2", "5", "10", "20", "50", "100", "200"])
+    ax2.set_xlabel("色散系数 $B$（对数刻度）")
+    ax2.set_ylabel("单八度无拍拉伸 $\\Delta_{2k:k}(B,B)$ (音分)")
+    ax2.grid(True, which="major", alpha=0.32)
+    ax2.set_title("(b) 不同分音对的单八度无拍拉伸量（双对数）")
+    ax2.legend(loc="upper left", framealpha=0.94, fontsize=7.5)
+
+    fig.savefig(FIG_DIR / "fig_octave_beat_stretch.pdf")
     plt.close(fig)
 
 
@@ -758,6 +874,7 @@ def fig_B_multisource_side() -> None:
 
 if __name__ == "__main__":
     fig1_unison_bridge_split()
+    fig_octave_beat_stretch()
     fig1_unison_and_nonlinear()
     fig2_tuning_optimization()
     fig_railsback_mechanism()
